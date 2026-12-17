@@ -1,0 +1,404 @@
+{
+  "status": "ALL_LOO_ABLATION_VARIANTS_VERIFIED",
+  "mode": "seed1",
+  "ordinals_count": 100,
+  "librtlsim_sha256": "1a868cd647315fdb9c451db89be4a5b785a8dff13494fc39178893c403ea0fd1",
+  "golden_vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+  "r1a_source_sha256": "00cc632eed1ed72e07293cbe4c73be3751b9b2120d53848d7a8ec6fb564d6976",
+  "full_r1a_same_subset_summary": {
+    "completed": 100,
+    "overall_geomean_speedup": 1.087584,
+    "overall_geomean_gain_pct": 8.758,
+    "by_operator": {
+      "p1": {
+        "count": 33,
+        "geomean_speedup": 1.050165,
+        "geomean_gain_pct": 5.016
+      },
+      "p2": {
+        "count": 34,
+        "geomean_speedup": 1.059729,
+        "geomean_gain_pct": 5.973
+      },
+      "p3": {
+        "count": 33,
+        "geomean_speedup": 1.156851,
+        "geomean_gain_pct": 15.685
+      }
+    },
+    "ok_count": 77,
+    "ok_instruction_ratio": 0.86452,
+    "ok_instruction_change_pct": -13.548,
+    "ok_dma_beats_change_pct": 9.47,
+    "regressions_gt_0_count": 27,
+    "regressions_gt_5_count": 0,
+    "max_cycle_regression_pct": 2.302
+  },
+  "variants": {
+    "ablate_no_scale_hoist": {
+      "status": "LOO_VARIANT_COMPLETE",
+      "variant": "ablate_no_scale_hoist",
+      "disabled_factor": "Scale pre-unpacking hoist & O(1) shift RNE (scale_q511_fast / rq8_fast)",
+      "pre_registered_prediction": {
+        "primary_target": "P3 (and minor P1/P2)",
+        "expected_p3_gain_drop_pp": "10.0 to 16.0 pp (largest single contributor)",
+        "expected_p1_p2_gain_drop_pp": "0.5 to 2.5 pp",
+        "expected_dma_effect": "Smaller .text when hoist helpers removed -> slight DMA beat decrease",
+        "mechanism": "P3 invokes scale_to_q5_11 32x and rq8 16x per row inside the 16-channel loop; hoisting IEEE-754 exponent/mantissa unpacking and replacing O(b) shift-scan eliminates thousands of scalar ALU/branch instructions."
+      },
+      "source_sha256": "530d6f893a5730f3e4ad02fba138710ca6975cc577831f36570a74196e888fb6",
+      "diff_vs_r1a_sha256": "b036e1bb03029c509bca09d464199b1cbbbb1b1a5b1b6140f358b012c8ce3113",
+      "exe_sha256": "69a965ce911e307360c7b9dd2b47df81bb6b048913efb9772bd7f980629ac5ae",
+      "elapsed_seconds": 880.62,
+      "summary": {
+        "completed": 100,
+        "overall_geomean_speedup": 1.008065,
+        "overall_geomean_gain_pct": 0.806,
+        "by_operator": {
+          "p1": {
+            "count": 33,
+            "geomean_speedup": 1.024322,
+            "geomean_gain_pct": 2.432
+          },
+          "p2": {
+            "count": 34,
+            "geomean_speedup": 1.003459,
+            "geomean_gain_pct": 0.346
+          },
+          "p3": {
+            "count": 33,
+            "geomean_speedup": 0.996758,
+            "geomean_gain_pct": -0.324
+          }
+        },
+        "ok_count": 77,
+        "ok_instruction_ratio": 0.99064,
+        "ok_instruction_change_pct": -0.936,
+        "ok_dma_beats_change_pct": 5.314,
+        "regressions_gt_0_count": 50,
+        "regressions_gt_5_count": 0,
+        "max_cycle_regression_pct": 1.04
+      },
+      "marginal_contribution_when_enabled": {
+        "overall_gain_pp": 7.952,
+        "p1_gain_pp": 2.584,
+        "p2_gain_pp": 5.627,
+        "p3_gain_pp": 16.009,
+        "ok_dma_beats_delta_vs_r1a_pp": -4.156
+      }
+    },
+    "ablate_no_rne15": {
+      "status": "LOO_VARIANT_COMPLETE",
+      "variant": "ablate_no_rne15",
+      "disabled_factor": "Fixed-denominator shift rounding rne15() in online softmax update/merge",
+      "pre_registered_prediction": {
+        "primary_target": "P1 & P2 only (zero impact on P3)",
+        "expected_p3_gain_drop_pp": "-0.3 to +0.3 pp (zero call sites in P3)",
+        "expected_p1_p2_gain_drop_pp": "2.5 to 5.5 pp (RV32IM lacks 64-bit hardware divider)",
+        "expected_dma_effect": "Near-zero or slight change from helper size",
+        "mechanism": "Each softmax update/merge executes 9-18 calls to rne(..., 32768); replacing 64-bit software division with right-shift-15 eliminates __udivdi3/__umoddi3 overhead exclusively in P1 and P2."
+      },
+      "source_sha256": "04adf7e649361b2c54ae94c54f5f584ee69eb668dc6a920f90e79ad7e78f3869",
+      "diff_vs_r1a_sha256": "87a749f80c083a373b7454ab1706ddb3d805a6885bea552de18b90da2e0ed822",
+      "exe_sha256": "882c82265819564abaf5a6a3601b540bab1d832b7ebb1f84921230830599b991",
+      "elapsed_seconds": 316.4,
+      "summary": {
+        "completed": 100,
+        "overall_geomean_speedup": 1.081964,
+        "overall_geomean_gain_pct": 8.196,
+        "by_operator": {
+          "p1": {
+            "count": 33,
+            "geomean_speedup": 1.03412,
+            "geomean_gain_pct": 3.412
+          },
+          "p2": {
+            "count": 34,
+            "geomean_speedup": 1.060398,
+            "geomean_gain_pct": 6.04
+          },
+          "p3": {
+            "count": 33,
+            "geomean_speedup": 1.155749,
+            "geomean_gain_pct": 15.575
+          }
+        },
+        "ok_count": 77,
+        "ok_instruction_ratio": 0.86761,
+        "ok_instruction_change_pct": -13.239,
+        "ok_dma_beats_change_pct": 5.253,
+        "regressions_gt_0_count": 27,
+        "regressions_gt_5_count": 0,
+        "max_cycle_regression_pct": 2.464
+      },
+      "marginal_contribution_when_enabled": {
+        "overall_gain_pp": 0.562,
+        "p1_gain_pp": 1.604,
+        "p2_gain_pp": -0.067,
+        "p3_gain_pp": 0.11,
+        "ok_dma_beats_delta_vs_r1a_pp": -4.217
+      }
+    },
+    "ablate_no_dot_unroll": {
+      "status": "LOO_VARIANT_COMPLETE",
+      "variant": "ablate_no_dot_unroll",
+      "disabled_factor": "Manually unrolled dot8/dot12/dot16 helpers",
+      "pre_registered_prediction": {
+        "primary_target": "P1, P2, P3 (all three operators)",
+        "expected_p3_gain_drop_pp": "1.0 to 4.5 pp",
+        "expected_p1_p2_gain_drop_pp": "0.5 to 2.5 pp",
+        "expected_dma_effect": "Smaller .text -> noticeable reduction in I-Cache cold-fetch DMA beats",
+        "mechanism": "Unrolling removes loop counter/branch instructions across 8/12/16-element INT8 dot products, trading larger .text footprint (higher I-Cache cold DMA beats) for fewer executed instructions."
+      },
+      "source_sha256": "86ec768a01c7a1d5dad6425cd89560da2491ef9f9e355b2d02bb8ecace2eb524",
+      "diff_vs_r1a_sha256": "4c2b42d326f46f59ce466c0d7b5b32569159e4201dbf6dccd7c0ca9c534a88d5",
+      "exe_sha256": "f2914008a6debcbb365cab1010f7cece589532e551dd26f348b5b83e434ed052",
+      "elapsed_seconds": 316.82,
+      "summary": {
+        "completed": 100,
+        "overall_geomean_speedup": 1.087615,
+        "overall_geomean_gain_pct": 8.762,
+        "by_operator": {
+          "p1": {
+            "count": 33,
+            "geomean_speedup": 1.050165,
+            "geomean_gain_pct": 5.016
+          },
+          "p2": {
+            "count": 34,
+            "geomean_speedup": 1.059729,
+            "geomean_gain_pct": 5.973
+          },
+          "p3": {
+            "count": 33,
+            "geomean_speedup": 1.156952,
+            "geomean_gain_pct": 15.695
+          }
+        },
+        "ok_count": 77,
+        "ok_instruction_ratio": 0.86452,
+        "ok_instruction_change_pct": -13.548,
+        "ok_dma_beats_change_pct": 9.47,
+        "regressions_gt_0_count": 27,
+        "regressions_gt_5_count": 0,
+        "max_cycle_regression_pct": 2.292
+      },
+      "marginal_contribution_when_enabled": {
+        "overall_gain_pp": -0.004,
+        "p1_gain_pp": 0.0,
+        "p2_gain_pp": 0.0,
+        "p3_gain_pp": -0.01,
+        "ok_dma_beats_delta_vs_r1a_pp": 0.0
+      }
+    },
+    "ablate_no_topk_select": {
+      "status": "LOO_VARIANT_COMPLETE",
+      "variant": "ablate_no_topk_select",
+      "disabled_factor": "Partial selection Top-K in P1 (replacing full O(N^2) sort)",
+      "pre_registered_prediction": {
+        "primary_target": "P1 only (zero impact on P2/P3)",
+        "expected_p3_gain_drop_pp": "-0.2 to +0.2 pp",
+        "expected_p1_p2_gain_drop_pp": "P1 drops 0.1 to 1.0 pp; P2 ~0 pp",
+        "expected_dma_effect": "Negligible",
+        "mechanism": "P1 has visible <= 8 and k <= 4, so partial selection avoids unnecessary trailing comparisons only on P1."
+      },
+      "source_sha256": "099c54132fc8cebb3a38d50243ceb055e6602111b34edaa3ebc4d25e2180bcc2",
+      "diff_vs_r1a_sha256": "f27e0d5a5c2aecb14d4af6c6959e7ee0980f402a8527f6be61006cfb932c2d95",
+      "exe_sha256": "57f23a83b79683689f49fb24e2df75c895d20bde6ac871bdc9755747be1f6fcc",
+      "elapsed_seconds": 10.97,
+      "summary": {
+        "completed": 100,
+        "overall_geomean_speedup": 1.08405,
+        "overall_geomean_gain_pct": 8.405,
+        "by_operator": {
+          "p1": {
+            "count": 33,
+            "geomean_speedup": 1.043726,
+            "geomean_gain_pct": 4.373
+          },
+          "p2": {
+            "count": 34,
+            "geomean_speedup": 1.056415,
+            "geomean_gain_pct": 5.642
+          },
+          "p3": {
+            "count": 33,
+            "geomean_speedup": 1.156289,
+            "geomean_gain_pct": 15.629
+          }
+        },
+        "ok_count": 77,
+        "ok_instruction_ratio": 0.86476,
+        "ok_instruction_change_pct": -13.524,
+        "ok_dma_beats_change_pct": 10.965,
+        "regressions_gt_0_count": 27,
+        "regressions_gt_5_count": 0,
+        "max_cycle_regression_pct": 2.219
+      },
+      "marginal_contribution_when_enabled": {
+        "overall_gain_pp": 0.353,
+        "p1_gain_pp": 0.643,
+        "p2_gain_pp": 0.331,
+        "p3_gain_pp": 0.056,
+        "ok_dma_beats_delta_vs_r1a_pp": 1.495
+      }
+    },
+    "ablate_no_word_zero": {
+      "status": "LOO_VARIANT_COMPLETE",
+      "variant": "ablate_no_word_zero",
+      "disabled_factor": "32-bit word zeroing of student_mini_result (replacing byte-by-byte loop)",
+      "pre_registered_prediction": {
+        "primary_target": "Short/error cases across P1/P2/P3",
+        "expected_p3_gain_drop_pp": "0.1 to 1.0 pp",
+        "expected_p1_p2_gain_drop_pp": "0.1 to 1.0 pp",
+        "expected_dma_effect": "Negligible",
+        "mechanism": "Result struct is 88 bytes; 22 word stores vs 88 byte stores saves ~66 loop iterations on every single invocation, proportionally largest on short early-exit cases."
+      },
+      "source_sha256": "f23d0352441710144739d4f6ae70135d15274055b7180c0372903974e9acdae0",
+      "diff_vs_r1a_sha256": "b09e9dce6ff9952180856e29a08287863fee9e265f5eb3d7294b382e4b8db886",
+      "exe_sha256": "99cec0973abe35bcb3d5e28e142d937b54b63a5895651f1f0eb069e8b2dab874",
+      "elapsed_seconds": 415.74,
+      "summary": {
+        "completed": 100,
+        "overall_geomean_speedup": 1.096355,
+        "overall_geomean_gain_pct": 9.636,
+        "by_operator": {
+          "p1": {
+            "count": 33,
+            "geomean_speedup": 1.058498,
+            "geomean_gain_pct": 5.85
+          },
+          "p2": {
+            "count": 34,
+            "geomean_speedup": 1.068234,
+            "geomean_gain_pct": 6.823
+          },
+          "p3": {
+            "count": 33,
+            "geomean_speedup": 1.166379,
+            "geomean_gain_pct": 16.638
+          }
+        },
+        "ok_count": 77,
+        "ok_instruction_ratio": 0.86386,
+        "ok_instruction_change_pct": -13.614,
+        "ok_dma_beats_change_pct": 4.928,
+        "regressions_gt_0_count": 4,
+        "regressions_gt_5_count": 0,
+        "max_cycle_regression_pct": 2.01
+      },
+      "marginal_contribution_when_enabled": {
+        "overall_gain_pp": -0.878,
+        "p1_gain_pp": -0.834,
+        "p2_gain_pp": -0.85,
+        "p3_gain_pp": -0.953,
+        "ok_dma_beats_delta_vs_r1a_pp": -4.542
+      }
+    },
+    "ablate_no_route_zero_skip": {
+      "status": "LOO_VARIANT_COMPLETE",
+      "variant": "ablate_no_route_zero_skip",
+      "disabled_factor": "P3 zero route-weight fast-path skipping 16x16 down-projection",
+      "pre_registered_prediction": {
+        "primary_target": "P3 route==0 boundary cases only",
+        "expected_p3_gain_drop_pp": "0.2 to 2.0 pp (concentrated on route==0 cases)",
+        "expected_p1_p2_gain_drop_pp": "-0.2 to +0.2 pp (zero call sites in P1/P2)",
+        "expected_dma_effect": "Negligible",
+        "mechanism": "When route==0.0f in P3, skipping the 16x16 INT8 down-projection avoids 256 MACs and 16 BF16 conversions with bit-exact 0 output."
+      },
+      "source_sha256": "f40539244f233e403e712b9661616ffaa275dd7e122845c1d436e425abf5dcf0",
+      "diff_vs_r1a_sha256": "bcfcfc78adab7bd0cc4d44607105c4623993426f1d919bd97ea25eaf4a100075",
+      "exe_sha256": "3597982cfb9ee2dfc10adc4d9752abd9241248772c1423fde7127ef82c9c4233",
+      "elapsed_seconds": 307.68,
+      "summary": {
+        "completed": 100,
+        "overall_geomean_speedup": 1.096317,
+        "overall_geomean_gain_pct": 9.632,
+        "by_operator": {
+          "p1": {
+            "count": 33,
+            "geomean_speedup": 1.059513,
+            "geomean_gain_pct": 5.951
+          },
+          "p2": {
+            "count": 34,
+            "geomean_speedup": 1.068962,
+            "geomean_gain_pct": 6.896
+          },
+          "p3": {
+            "count": 33,
+            "geomean_speedup": 1.16432,
+            "geomean_gain_pct": 16.432
+          }
+        },
+        "ok_count": 77,
+        "ok_instruction_ratio": 0.86548,
+        "ok_instruction_change_pct": -13.452,
+        "ok_dma_beats_change_pct": 5.021,
+        "regressions_gt_0_count": 4,
+        "regressions_gt_5_count": 0,
+        "max_cycle_regression_pct": 2.241
+      },
+      "marginal_contribution_when_enabled": {
+        "overall_gain_pp": -0.874,
+        "p1_gain_pp": -0.935,
+        "p2_gain_pp": -0.923,
+        "p3_gain_pp": -0.747,
+        "ok_dma_beats_delta_vs_r1a_pp": -4.449
+      }
+    },
+    "ablate_no_static_inline": {
+      "status": "LOO_VARIANT_COMPLETE",
+      "variant": "ablate_no_static_inline",
+      "disabled_factor": "Helper function inlining (forcing noinline on helper routines while keeping all algorithmic optimizations)",
+      "pre_registered_prediction": {
+        "primary_target": "All operators (call/return overhead vs .text I-Cache footprint)",
+        "expected_p3_gain_drop_pp": "1.0 to 6.0 pp",
+        "expected_p1_p2_gain_drop_pp": "1.0 to 5.0 pp",
+        "expected_dma_effect": "Significantly lower DMA beats than full r1a, proving +9.47% DMA increase comes from larger inlined .text cold fetches",
+        "mechanism": "Controls for compiler-inlining / I-Cache hypothesis: proves algorithmic gains persist even without helper inlining, while isolating the exact DMA beat cost of code expansion."
+      },
+      "source_sha256": "f4932cb44410c4c2d7fb3113826fa57334473fc85e86b080928081559c32a83f",
+      "diff_vs_r1a_sha256": "a70b4d8c5d2f153fa6451d6dfa2edf40a469638974be729cb10c8b48f4afdd4b",
+      "exe_sha256": "e6a062995d60f79c364b5c25a6495f01b0a48dbac2b182913b9276529dc82b1b",
+      "elapsed_seconds": 310.36,
+      "summary": {
+        "completed": 100,
+        "overall_geomean_speedup": 1.081899,
+        "overall_geomean_gain_pct": 8.19,
+        "by_operator": {
+          "p1": {
+            "count": 33,
+            "geomean_speedup": 1.04573,
+            "geomean_gain_pct": 4.573
+          },
+          "p2": {
+            "count": 34,
+            "geomean_speedup": 1.052806,
+            "geomean_gain_pct": 5.281
+          },
+          "p3": {
+            "count": 33,
+            "geomean_speedup": 1.151201,
+            "geomean_gain_pct": 15.12
+          }
+        },
+        "ok_count": 77,
+        "ok_instruction_ratio": 0.86531,
+        "ok_instruction_change_pct": -13.469,
+        "ok_dma_beats_change_pct": 14.443,
+        "regressions_gt_0_count": 27,
+        "regressions_gt_5_count": 0,
+        "max_cycle_regression_pct": 2.717
+      },
+      "marginal_contribution_when_enabled": {
+        "overall_gain_pp": 0.568,
+        "p1_gain_pp": 0.443,
+        "p2_gain_pp": 0.692,
+        "p3_gain_pp": 0.565,
+        "ok_dma_beats_delta_vs_r1a_pp": 4.973
+      }
+    }
+  },
+  "completed_epoch": 1797393175.1409497
+}

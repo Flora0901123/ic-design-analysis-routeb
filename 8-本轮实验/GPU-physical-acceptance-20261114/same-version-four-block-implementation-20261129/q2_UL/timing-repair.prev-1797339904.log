@@ -1,0 +1,61 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+ROUTEB_PIN_GEOMETRY_PASS moved=16221
+ROUTEB_SWAP_ISOBUFSRC_16 count=0
+[INFO ORD-0030] Using 1 thread(s).
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |    240632
+    final |     +0.4% |    1567 |    1480 |          1439 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1695 slew violations.
+[INFO RSZ-0036] Found 218 capacitance violations.
+[INFO RSZ-0039] Resized 1567 instances.
+[INFO RSZ-0038] Inserted 1480 buffers in 1439 nets.
+ROUTEB_SNAP_OUT_OF_MACROS moved=484
+[INFO DPL-0006] Core area: 15243557.28 um^2, Instances area: 2667458.30 um^2, Utilization: 17.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 1086 sites horizontally, +/- 183 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                  230373
+Diamond Move Success:         230373 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement     429907.0 u
+average displacement        1.4 u
+max displacement         1279.8 u
+original HPWL        37462937.5 u
+legalized HPWL       37514620.4 u
+delta HPWL                    0 %
+
+ROUTEB_BLOCK_PRE_REPAIR
+worst slack max -3.57
+worst slack min -0.28
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 1836 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 1836 out of 1836 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -3.566 |     -697.9 |     -644.1 |   1836 | _629441_/D
+    3600* |       0 |    1314 |      374 |     32 |   292 |    +0.1% |   -0.681 |      -26.3 |      -19.2 |   1836 | _431882_/D
+    3600+ |       0 |    1314 |      374 |     32 |   292 |    +0.1% |   -0.681 |      -26.3 |      -19.2 |    748 | _431882_/D
+    final |       0 |    1388 |      374 |     32 |   292 |    +0.1% |   -0.681 |      -25.0 |      -19.1 |    745 | _431882_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 374 buffers.
+[INFO RSZ-0051] Resized 1388 instances: 1388 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 292 instances.
+[INFO RSZ-0049] Cloned 32 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+ROUTEB_USEFUL_SKEW_CANDIDATES violating=844 internal=740 groups=87
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1437_clk_i_regs flops=4 cell=sky130_fd_sc_hd__dlygate4sd3_1 setup=-0.681->-0.077 hold=-0.017 q=7.935

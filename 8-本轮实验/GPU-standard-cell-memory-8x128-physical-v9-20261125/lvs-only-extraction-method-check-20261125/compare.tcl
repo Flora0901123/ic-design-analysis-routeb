@@ -1,0 +1,2 @@
+lvs {/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-standard-cell-memory-8x128-physical-v9-20261125/lvs-only-extraction-method-check-20261125/routeb_sc_memory_8x128.spice routeb_sc_memory_8x128} {/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-standard-cell-memory-8x128-physical-v9-20261125/native-full-gds-check-v2/routeb_sc_memory_8x128.spice routeb_sc_memory_8x128} setup.tcl equivalence.report -full -json
+quit

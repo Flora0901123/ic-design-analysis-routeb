@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py", line 346, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py", line 338, in main
+    raw=run(tag,t);m=re.findall(r'ROUTEB_BLOCK_ROUND drc=(\d+) antenna=(\d+)',raw);assert len(m)==1;drc,ant=map(int,m[0]);rounds.append({'tag':tag,'drc':drc,'antenna':ant,'closed_odb_sha256':sha(D/odb)});persist();assert drc==0
+        ^^^^^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py", line 157, in run
+    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+'.log')));state['active_openroad_pid']=None;persist();save(D/'status.json',rec);assert proc.returncode==0,(tag,row)
+                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^
+AssertionError: ('detail-000', {'tag': 'detail-000', 'script_sha256': '122bb95d7876640705a0079dbf97f8a184f563647f2ad3100ebde7e2f2599848', 'start_epoch': 1797346812.0951293, 'pid': 2111, 'bounded_memory_stop': True, 'exit_code': -15, 'end_epoch': 1797347789.4604878, 'log_sha256': 'ad1db794f92b812c56fd16033672f1de23bfb84ea739ed580c740b5f2023077e'})

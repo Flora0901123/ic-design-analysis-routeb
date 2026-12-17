@@ -1,0 +1,384 @@
+{
+  "schema": "course_theory_vs_tool_4models_v1_20261214",
+  "liberty_source": "9-GPU复现\\downloads\\openram-b2b069c\\pdk\\sky130A\\libs.ref\\sky130_fd_sc_hd\\lib\\sky130_fd_sc_hd__tt_025C_1v80.lib",
+  "liberty_sha256": "8725d472becbb2d016ee59cdc0207e1102f24a5c6f5fb4ed194cecc278372575",
+  "c_inv1_pF": 0.002302,
+  "model1_logical_effort_gpu_8x1024_v8": {
+    "path": "_55725_ (clk1) -> _47428_ (clk1') [6 compound cells, N_eff=8 inverting stages]",
+    "stages": [
+      {
+        "inst": "_33121_",
+        "cell": "sky130_fd_sc_hd__a22oi_4",
+        "g": 2.0,
+        "p": 4.0,
+        "sta_delay_ns": 0.32
+      },
+      {
+        "inst": "_33123_",
+        "cell": "sky130_fd_sc_hd__nand4_4",
+        "g": 2.0,
+        "p": 4.0,
+        "sta_delay_ns": 0.56
+      },
+      {
+        "inst": "_33134_",
+        "cell": "sky130_fd_sc_hd__nor4_4",
+        "g": 3.0,
+        "p": 4.0,
+        "sta_delay_ns": 2.5
+      },
+      {
+        "inst": "_33156_",
+        "cell": "sky130_fd_sc_hd__and4_4",
+        "g": 2.0,
+        "p": 5.0,
+        "sta_delay_ns": 0.71
+      },
+      {
+        "inst": "_33157_",
+        "cell": "sky130_fd_sc_hd__nand4_4",
+        "g": 2.0,
+        "p": 4.0,
+        "sta_delay_ns": 0.21
+      },
+      {
+        "inst": "_33387_",
+        "cell": "sky130_fd_sc_hd__o22a_4",
+        "g": 2.0,
+        "p": 5.0,
+        "sta_delay_ns": 0.31
+      }
+    ],
+    "G_path": 96.0,
+    "P_parasitic": 26.0,
+    "C_in_first_pF": 0.008452,
+    "C_load_last_pF": 0.001678,
+    "H_gate_only": 0.1985,
+    "tau_inv_ns": 0.035,
+    "D_le_gate_only_tau": 37.56,
+    "D_le_gate_only_ns": 1.315,
+    "sta_measured_comb_ns": 4.61,
+    "pct_error_gate_only_vs_sta": -71.48,
+    "root_cause_of_gap": "Pure textbook Logical Effort ignores long-interconnect wire capacitance & Elmore RC, input slew degradation (especially into _33134_ sky130_fd_sc_hd__nor4_4 where 4-series PMOS drives long met3 capacitance for 2.50 ns alone = 54.2% of combinational delay!), and non-equal stage efforts."
+  },
+  "model2_elmore_and_cpu_wire_delay": {
+    "cpu_synth15_v2_critical_path_stages": 27,
+    "cpu_total_gate_delay_ns": 8.535,
+    "cpu_total_wire_delay_ns": 1.136,
+    "cpu_top3_wire_stages": [
+      {
+        "slew_ns": 1.1352,
+        "wire_delay_ns": 0.5567,
+        "pin": "place15276/A",
+        "cell": "sky130_fd_sc_hd__buf_12"
+      },
+      {
+        "slew_ns": 0.7654,
+        "wire_delay_ns": 0.3808,
+        "pin": "place15306/A",
+        "cell": "sky130_fd_sc_hd__buf_12"
+      },
+      {
+        "slew_ns": 0.3596,
+        "wire_delay_ns": 0.1232,
+        "pin": "place15270/A",
+        "cell": "sky130_fd_sc_hd__buf_16"
+      }
+    ]
+  },
+  "model3_alpha_CV2f_power": {
+    "8x128_v13": {
+      "spef": {
+        "spef_path": "8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\rcx-tt-timing\\routed.spef",
+        "spef_sha256": "cf450fce24ffe3283c6ebc1538c7473dea612cf13c05a36a5c45f0326bf8e612",
+        "signal_nets": 3876,
+        "clock_nets": 147,
+        "total_wire_cap_pF": 18.629,
+        "clock_wire_cap_pF": 1.905,
+        "data_wire_cap_pF": 16.723,
+        "note": "SPEF *D_NET totals report routed interconnect wire capacitance only; full-macro switching power also charges Liberty input pin capacitances (see wire_plus_pin_model for 32x256).",
+        "top5_elmore_nets": [
+          {
+            "net": "addr1_r[1]",
+            "R_ohm": 9775.51,
+            "C_pF": 0.75888,
+            "elmore_0p5RC_ps": 3709.221,
+            "lumped_RC_ps": 7418.442
+          },
+          {
+            "net": "addr1_r[0]",
+            "R_ohm": 6397.82,
+            "C_pF": 0.59427,
+            "elmore_0p5RC_ps": 1901.019,
+            "lumped_RC_ps": 3802.039
+          },
+          {
+            "net": "din0_r[2]",
+            "R_ohm": 4605.52,
+            "C_pF": 0.32484,
+            "elmore_0p5RC_ps": 748.022,
+            "lumped_RC_ps": 1496.044
+          },
+          {
+            "net": "din0_r[4]",
+            "R_ohm": 4567.14,
+            "C_pF": 0.32137,
+            "elmore_0p5RC_ps": 733.868,
+            "lumped_RC_ps": 1467.736
+          },
+          {
+            "net": "din0_r[6]",
+            "R_ohm": 4547.21,
+            "C_pF": 0.31666,
+            "elmore_0p5RC_ps": 719.953,
+            "lumped_RC_ps": 1439.906
+          }
+        ]
+      },
+      "power_log_path": "8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\activity-power\\power.log",
+      "power_log_sha256": "aca211dff360b2ace1f7892de93b2d5e9b89c0cdad25faa34894ce957ba53250",
+      "measured_internal_mW": 7.33,
+      "measured_switching_mW": 4.14,
+      "measured_leakage_uW": 0.0211,
+      "measured_total_mW": 11.5,
+      "internal_share_pct": 63.74,
+      "switching_share_pct": 36.0,
+      "wire_only_uniform_a015_CV2f_mW": 0.9054,
+      "error_wire_only_a015_vs_switching_pct": -78.13,
+      "wire_only_split_aclk1_adata010_CV2f_mW": 1.159,
+      "error_wire_only_split_vs_switching_pct": -72.0,
+      "implied_effective_alpha_wire_only": 0.68591
+    },
+    "20x64_v4": {
+      "spef": {
+        "spef_path": "8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\rcx-tt-timing\\routed.spef",
+        "spef_sha256": "7e0877cad76177bba1136bb5bbcecfe239f25ae7fbd7b7eb90b57fbd89baba3f",
+        "signal_nets": 4728,
+        "clock_nets": 183,
+        "total_wire_cap_pF": 22.475,
+        "clock_wire_cap_pF": 2.57,
+        "data_wire_cap_pF": 19.905,
+        "note": "SPEF *D_NET totals report routed interconnect wire capacitance only; full-macro switching power also charges Liberty input pin capacitances (see wire_plus_pin_model for 32x256).",
+        "top5_elmore_nets": [
+          {
+            "net": "addr1_r[1]",
+            "R_ohm": 12162.34,
+            "C_pF": 0.91933,
+            "elmore_0p5RC_ps": 5590.615,
+            "lumped_RC_ps": 11181.229
+          },
+          {
+            "net": "addr1_r[0]",
+            "R_ohm": 8875.62,
+            "C_pF": 0.77259,
+            "elmore_0p5RC_ps": 3428.608,
+            "lumped_RC_ps": 6857.216
+          },
+          {
+            "net": "addr1_r[2]",
+            "R_ohm": 4283.07,
+            "C_pF": 0.39999,
+            "elmore_0p5RC_ps": 856.587,
+            "lumped_RC_ps": 1713.173
+          },
+          {
+            "net": "addr1_r[3]",
+            "R_ohm": 3769.9,
+            "C_pF": 0.38815,
+            "elmore_0p5RC_ps": 731.647,
+            "lumped_RC_ps": 1463.294
+          },
+          {
+            "net": "din0_r[2]",
+            "R_ohm": 2320.17,
+            "C_pF": 0.17623,
+            "elmore_0p5RC_ps": 204.442,
+            "lumped_RC_ps": 408.883
+          }
+        ]
+      },
+      "power_log_path": "8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\activity-power\\power.log",
+      "power_log_sha256": "0d78e4a843dcd31ce8e442039e51c15e9d9aca6445e3eb8faff71b5a68e475d9",
+      "measured_internal_mW": 9.45,
+      "measured_switching_mW": 5.01,
+      "measured_leakage_uW": 0.0254,
+      "measured_total_mW": 14.5,
+      "internal_share_pct": 65.17,
+      "switching_share_pct": 34.55,
+      "wire_only_uniform_a015_CV2f_mW": 1.0923,
+      "error_wire_only_a015_vs_switching_pct": -78.2,
+      "wire_only_split_aclk1_adata010_CV2f_mW": 1.4776,
+      "error_wire_only_split_vs_switching_pct": -70.51,
+      "implied_effective_alpha_wire_only": 0.68801
+    },
+    "32x256_v5r14": {
+      "spef": {
+        "spef_path": "8-本轮实验\\GPU-used-port-memory-32x256-physical-v5-20261129\\rcx-tt-timing-v5r14-20261211\\routed.spef",
+        "spef_sha256": "d7f3b09ca0d0c1a52e40b951c249eb271a802d8c3d851f792b20d2bb622bbad1",
+        "signal_nets": 33197,
+        "clock_nets": 1295,
+        "total_wire_cap_pF": 271.487,
+        "clock_wire_cap_pF": 20.718,
+        "data_wire_cap_pF": 250.769,
+        "note": "SPEF *D_NET totals report routed interconnect wire capacitance only; full-macro switching power also charges Liberty input pin capacitances (see wire_plus_pin_model for 32x256).",
+        "top5_elmore_nets": [
+          {
+            "net": "data_r[2]",
+            "R_ohm": 3157.22,
+            "C_pF": 0.4643,
+            "elmore_0p5RC_ps": 732.947,
+            "lumped_RC_ps": 1465.895
+          },
+          {
+            "net": "_21609_",
+            "R_ohm": 2904.61,
+            "C_pF": 0.45835,
+            "elmore_0p5RC_ps": 665.662,
+            "lumped_RC_ps": 1331.323
+          },
+          {
+            "net": "data_r[0]",
+            "R_ohm": 3104.55,
+            "C_pF": 0.42662,
+            "elmore_0p5RC_ps": 662.237,
+            "lumped_RC_ps": 1324.474
+          },
+          {
+            "net": "data_r[18]",
+            "R_ohm": 2925.87,
+            "C_pF": 0.44664,
+            "elmore_0p5RC_ps": 653.408,
+            "lumped_RC_ps": 1306.815
+          },
+          {
+            "net": "data_r[4]",
+            "R_ohm": 2720.42,
+            "C_pF": 0.44641,
+            "elmore_0p5RC_ps": 607.212,
+            "lumped_RC_ps": 1214.424
+          }
+        ]
+      },
+      "power_log_path": "8-本轮实验\\GPU-used-port-memory-32x256-physical-v5-20261129\\activity-power-v5r14-20261212\\power.log",
+      "power_log_sha256": "23f17f457a10c97ac229b03bcc9c6ed3e983ec952d480277c9bc4b5c2bed6a3e",
+      "measured_internal_mW": 57.2,
+      "measured_switching_mW": 36.2,
+      "measured_leakage_uW": 0.153,
+      "measured_total_mW": 93.3,
+      "internal_share_pct": 61.31,
+      "switching_share_pct": 38.8,
+      "wire_only_uniform_a015_CV2f_mW": 13.1943,
+      "error_wire_only_a015_vs_switching_pct": -63.55,
+      "wire_only_split_aclk1_adata010_CV2f_mW": 14.8375,
+      "error_wire_only_split_vs_switching_pct": -59.01,
+      "implied_effective_alpha_wire_only": 0.41154,
+      "wire_plus_pin_split_domain_model": {
+        "clock_cap_wire_plus_pin_pF": 69.015,
+        "data_cap_wire_plus_pin_pF": 396.496,
+        "alpha_clk": 1.0,
+        "alpha_data": 0.1,
+        "predicted_switching_mW": 35.207,
+        "error_vs_v5r14_switching_pct": -2.74,
+        "error_vs_v5r14_total_pct": -62.26,
+        "v5_vs_v5r14_note": "Pre-diode v5 measured 93.2 mW (57.1 int / 36.1 sw, 111,905 pins); final sealed v5r14 measured 93.3 mW (57.2 int / 36.2 sw, 111,980 pins) after single-diode antenna ECO."
+      }
+    },
+    "8x1024_v8": {
+      "spef": {
+        "spef_path": "8-本轮实验\\GPU-used-port-memory-8x1024-physical-v8-20261212\\rcx-tt-timing\\routed.spef",
+        "spef_sha256": "002af94c00e3937e987a8f457a4788d1f119e2262f4e97a5d657aea5699c6013",
+        "signal_nets": 37082,
+        "clock_nets": 1512,
+        "total_wire_cap_pF": 366.229,
+        "clock_wire_cap_pF": 26.906,
+        "data_wire_cap_pF": 339.322,
+        "note": "SPEF *D_NET totals report routed interconnect wire capacitance only; full-macro switching power also charges Liberty input pin capacitances (see wire_plus_pin_model for 32x256).",
+        "top5_elmore_nets": [
+          {
+            "net": "data_r[5]",
+            "R_ohm": 5417.45,
+            "C_pF": 0.87284,
+            "elmore_0p5RC_ps": 2364.285,
+            "lumped_RC_ps": 4728.57
+          },
+          {
+            "net": "data_r[0]",
+            "R_ohm": 5965.91,
+            "C_pF": 0.77073,
+            "elmore_0p5RC_ps": 2299.045,
+            "lumped_RC_ps": 4598.091
+          },
+          {
+            "net": "data_r[7]",
+            "R_ohm": 5484.48,
+            "C_pF": 0.79771,
+            "elmore_0p5RC_ps": 2187.522,
+            "lumped_RC_ps": 4375.043
+          },
+          {
+            "net": "data_r[1]",
+            "R_ohm": 5531.21,
+            "C_pF": 0.75799,
+            "elmore_0p5RC_ps": 2096.315,
+            "lumped_RC_ps": 4192.629
+          },
+          {
+            "net": "data_r[6]",
+            "R_ohm": 5507.26,
+            "C_pF": 0.71612,
+            "elmore_0p5RC_ps": 1971.92,
+            "lumped_RC_ps": 3943.84
+          }
+        ]
+      },
+      "power_log_path": "8-本轮实验\\GPU-used-port-memory-8x1024-physical-v8-20261212\\activity-power\\power.log",
+      "power_log_sha256": "1044a8a8da140684487b5d6f8c5e7e6455d9e83eee59da24a97477d95bb75a01",
+      "measured_internal_mW": 66.9,
+      "measured_switching_mW": 45.0,
+      "measured_leakage_uW": 0.179,
+      "measured_total_mW": 112.0,
+      "internal_share_pct": 59.73,
+      "switching_share_pct": 40.18,
+      "wire_only_uniform_a015_CV2f_mW": 17.7987,
+      "error_wire_only_a015_vs_switching_pct": -60.45,
+      "wire_only_split_aclk1_adata010_CV2f_mW": 19.7116,
+      "error_wire_only_split_vs_switching_pct": -56.2,
+      "implied_effective_alpha_wire_only": 0.37924
+    }
+  },
+  "model4_timing_equations": {
+    "cpu_synth15_v2_sys_clk_100MHz": {
+      "T_clk_ns": 10.0,
+      "T_launch_clk_ns": 2.1425,
+      "T_capture_clk_ns": 2.1265,
+      "T_skew_ns": -0.016,
+      "T_cq_ns": 0.3216,
+      "T_comb_total_ns": 9.3494,
+      "T_wire_sum_ns": 1.136,
+      "T_setup_ns": 0.1538,
+      "eq_setup_slack_ns": 0.1592,
+      "sta_setup_slack_ns": 0.1592,
+      "sta_hold_slack_ns": 0.3503,
+      "discrepancy_ns": 0.0
+    },
+    "gpu_8x1024_v8_clk1_halfcycle_5ns": {
+      "T_halfcycle_ns": 5.0,
+      "T_launch_clk_ns": 1.24,
+      "T_capture_clk_ns_with_useful_skew": 1.62,
+      "useful_skew_cell": "sky130_fd_sc_hd__clkdlybuf4s50_1 (+0.46 ns)",
+      "T_skew_ns": 0.38,
+      "T_cq_ns": 0.49,
+      "T_comb_total_ns": 4.62,
+      "T_setup_ns": 0.11,
+      "eq_setup_slack_ns_intermediate_eco": 0.16,
+      "intermediate_eco_setup_slack_ns": 0.1677,
+      "intermediate_eco_hold_slack_ns": 0.0923,
+      "final_sealed_setup_slack_ns": 0.215245,
+      "final_sealed_hold_slack_ns": 0.072552,
+      "final_sealed_receipt": "8-本轮实验\\GPU-used-port-memory-8x1024-physical-v8-20261212\\nominal-acceptance-20261129.json",
+      "final_sealed_receipt_sha256": "96ee0e28355227ca6d7c2d9e5f5d6bd74f89b658ad4129166f6d0095b15b80ef",
+      "pre_eco_setup_slack_ns": -1.9869,
+      "improvement_total_ns": 2.2021
+    }
+  }
+}

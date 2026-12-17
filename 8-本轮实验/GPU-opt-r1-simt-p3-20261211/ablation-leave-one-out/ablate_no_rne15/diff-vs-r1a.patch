@@ -1,0 +1,24 @@
+--- r1a-scalar-hoist/student_mini.cu
++++ ablate_no_rne15/student_mini.cu
+@@ -301,8 +301,8 @@
+     }
+     int32_t m = s->max > score ? s->max : score;
+     int32_t a = course_gpu_exp_neg_q15(s->max - m), b = course_gpu_exp_neg_q15(score - m);
+-    s->sum = (int32_t)rne15((int64_t)s->sum * a) + b;
+-    for (unsigned j = 0; j < 8; ++j) s->value[j] = rne15(s->value[j] * a) + (int32_t)v[j] * b;
++    s->sum = (int32_t)rne((int64_t)s->sum * a, 32768) + b;
++    for (unsigned j = 0; j < 8; ++j) s->value[j] = rne(s->value[j] * a, 32768) + (int32_t)v[j] * b;
+     s->max = m;
+ }
+ __device__ static inline void merge(state *a, const state *b) {
+@@ -310,8 +310,8 @@
+     if (!a->valid) { *a = *b; return; }
+     int32_t m = a->max > b->max ? a->max : b->max;
+     int32_t x = course_gpu_exp_neg_q15(a->max - m), y = course_gpu_exp_neg_q15(b->max - m);
+-    a->sum = (int32_t)(rne15((int64_t)a->sum * x) + rne15((int64_t)b->sum * y));
+-    for (unsigned j = 0; j < 8; ++j) a->value[j] = rne15(a->value[j] * x) + rne15(b->value[j] * y);
++    a->sum = (int32_t)(rne((int64_t)a->sum * x, 32768) + rne((int64_t)b->sum * y, 32768));
++    for (unsigned j = 0; j < 8; ++j) a->value[j] = rne(a->value[j] * x, 32768) + rne(b->value[j] * y, 32768);
+     a->max = m;
+ }
+ 

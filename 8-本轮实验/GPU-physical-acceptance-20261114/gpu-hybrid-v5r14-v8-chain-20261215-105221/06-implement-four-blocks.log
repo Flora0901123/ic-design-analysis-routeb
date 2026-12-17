@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py", line 251, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py", line 213, in main
+    raw=run('timing-global-route',t);assert 'ROUTEB_BLOCK_GRT_EXPORTED' in raw;tail=raw.split('ROUTEB_BLOCK_GRT_FINAL',1)[1];su=float(re.findall(r'worst slack max\s+([-\d.]+)',tail)[-1]);ho=float(re.findall(r'worst slack min\s+([-\d.]+)',tail)[-1]);rec.update(estimated_setup_ns=su,estimated_hold_ns=ho,global_route_sha256=sha(D/'global-route.odb'));persist();assert su>=0 and ho>=0,('GRT timing requires further real repair',q,su,ho)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py", line 157, in run
+    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+'.log')));state['active_openroad_pid']=None;persist();save(D/'status.json',rec);assert proc.returncode==0,(tag,row)
+                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^
+AssertionError: ('timing-global-route', {'tag': 'timing-global-route', 'script_sha256': 'bf68f97fa33fce88627b25b9a43794bcac155e597d5b4220ced77559bd137233', 'start_epoch': 1797331972.5853407, 'pid': 722, 'exit_code': 1, 'end_epoch': 1797332323.6890996, 'log_sha256': 'a6f6cd4597efdb6b638c09d009dea4f144003ded687c635c00ebcd03480a4d41'})

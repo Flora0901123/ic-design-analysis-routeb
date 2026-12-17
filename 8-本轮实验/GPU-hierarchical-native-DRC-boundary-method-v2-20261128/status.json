@@ -1,0 +1,75 @@
+{
+  "status": "HIERARCHICAL_NATIVE_DRC_METHOD_REPAIR_REQUIRED",
+  "pid": 816,
+  "source_sha256": "eb1d5df13b07dbe567a90f26a665a3af3f7108f94ce10b884ef72be44677f297",
+  "source_gds_sha256": "20ef45b1eacd4f643bab10985d7137e268b4732b895719c37a9f99a5eef435fd",
+  "tech_sha256": "8f4debca9f51ced32dd24666168ea039363a8e35afda951e39646ffa4bd33aab",
+  "magic_sha256": "c1c4d238035472e8f1f0bd1e0122a8d9f64cf8b3d499bbd6e5d9264e4de9da34",
+  "tests": {
+    "positive": {
+      "gds_sha256": "20ef45b1eacd4f643bab10985d7137e268b4732b895719c37a9f99a5eef435fd",
+      "script_sha256": "b81e9be96c70d167fb398841524fc9c1b994435e24b74fdc913bb43546bdd655",
+      "start_epoch": 1795871633.8421319,
+      "pid": 817,
+      "exit_code": 0,
+      "drc_counts": [
+        0
+      ],
+      "end_epoch": 1795871819.1324532,
+      "log_sha256": "252375d4407c12a80be3f8ae95b201508c59ced97ddb902fca99108309ce9119"
+    },
+    "parent-only": {
+      "gds_sha256": "145ba5fa5e7b7f95a29e218fd7d06f44754a53710adf27352b2e0718c3ecda98",
+      "script_sha256": "fd899a01915cf02ba50a99e05433c1305f52af2a51d7a73ed8491598f2a6092e",
+      "start_epoch": 1795871819.3387644,
+      "pid": 845,
+      "exit_code": 0,
+      "drc_counts": [
+        0
+      ],
+      "end_epoch": 1795871829.4787605,
+      "log_sha256": "88e7988d59e1d363cbc55a33338b45be012fb2e39bb4970f45414106ff87b95f"
+    },
+    "boundary-negative": {
+      "gds_sha256": "8b9b33417a1ad746462b4dc9b32a6712ad7889cf4701c54f1b5e2976c44d7880",
+      "script_sha256": "b81e9be96c70d167fb398841524fc9c1b994435e24b74fdc913bb43546bdd655",
+      "start_epoch": 1795871830.1036136,
+      "pid": 853,
+      "exit_code": 0,
+      "drc_counts": [
+        2
+      ],
+      "end_epoch": 1795872010.379152,
+      "log_sha256": "607aace26072d7889996391634f96f7a1d9d08696114d510b0ecb96456956cd4"
+    },
+    "internal-negative": {
+      "gds_sha256": "0118271c6c9540272a1a55ed0ad30f1600ea3f824c34506346c2c4c9b0a33a97",
+      "script_sha256": "b81e9be96c70d167fb398841524fc9c1b994435e24b74fdc913bb43546bdd655",
+      "start_epoch": 1795872010.9329574,
+      "pid": 879,
+      "exit_code": 0,
+      "drc_counts": [
+        0
+      ],
+      "end_epoch": 1795872191.2213602,
+      "log_sha256": "d97c6d98e5b2a09148a508d683b68644e19af0dd0b2ecaf76f98dad8737ad064"
+    }
+  },
+  "full_gpu_signoff": false,
+  "parent_metal_negative": {
+    "layer": "met4",
+    "rectangle_dbu": "(8470,191840;9470,199840)",
+    "gap_um": 0.05,
+    "width_um": 1.0,
+    "height_um": 8.0,
+    "new_parent_metal_disjoint_from_qualified_child": true
+  },
+  "internal_negative": {
+    "master": "sky130_fd_sc_hd__dfxtp_1",
+    "layer": "met5",
+    "rectangle_dbu": "(-10000,-10000;-9999,-9999)"
+  },
+  "active_test": "internal-negative",
+  "error": "AssertionError(('internal-negative', {'gds_sha256': '0118271c6c9540272a1a55ed0ad30f1600ea3f824c34506346c2c4c9b0a33a97', 'script_sha256': 'b81e9be96c70d167fb398841524fc9c1b994435e24b74fdc913bb43546bdd655', 'start_epoch': 1795872010.9329574, 'pid': 879, 'exit_code': 0, 'drc_counts': [0], 'end_epoch': 1795872191.2213602, 'log_sha256': 'd97c6d98e5b2a09148a508d683b68644e19af0dd0b2ecaf76f98dad8737ad064'}))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/7-\u5ba1\u8ba1\u4e0e\u9a8c\u6536/verify_hierarchical_native_drc_boundaries_v2_20261128.py\", line 56, in <module>\n    assert (counts==[0] if tag in ('positive','parent-only') else counts[0]>0),(tag,row)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('internal-negative', {'gds_sha256': '0118271c6c9540272a1a55ed0ad30f1600ea3f824c34506346c2c4c9b0a33a97', 'script_sha256': 'b81e9be96c70d167fb398841524fc9c1b994435e24b74fdc913bb43546bdd655', 'start_epoch': 1795872010.9329574, 'pid': 879, 'exit_code': 0, 'drc_counts': [0], 'end_epoch': 1795872191.2213602, 'log_sha256': 'd97c6d98e5b2a09148a508d683b68644e19af0dd0b2ecaf76f98dad8737ad064'})\n"
+}

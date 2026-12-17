@@ -1,0 +1,95 @@
+{
+  "status": "FULL_1000_GPU_R1A_RTLSIM_INDEPENDENTLY_SEALED",
+  "variant": "r1a-scalar-hoist",
+  "records": 1000,
+  "cases": 100,
+  "seeds_per_case": 10,
+  "zero_rtl_change": true,
+  "exact_numeric_status_selected_primitive_pass": 1000,
+  "real_DMA_fault_records": 30,
+  "expected_status_counts": {
+    "OK": 770,
+    "BAD_LENGTH": 20,
+    "NUMERIC_ERROR": 150,
+    "BUS_ERROR": 30,
+    "BAD_DESCRIPTOR": 30
+  },
+  "equal_weight_record_geomean_speedup": 1.095697,
+  "equal_weight_record_gain_pct": 9.57,
+  "equal_weight_record_cycle_reduction_pct": 8.734,
+  "two_level_operator_geomean_speedup": 1.096073,
+  "two_level_operator_gain_pct": 9.607,
+  "ok_only_records": 770,
+  "ok_only_geomean_gain_pct": 13.048,
+  "ok_only_instruction_ratio": 0.8507,
+  "ok_only_dma_beats_change_pct": 9.47,
+  "by_operator": {
+    "p1": {
+      "records": 330,
+      "geomean_speedup": 1.05078,
+      "geomean_gain_pct": 5.078,
+      "geomean_cycle_reduction_pct": 4.833
+    },
+    "p2": {
+      "records": 340,
+      "geomean_speedup": 1.059124,
+      "geomean_gain_pct": 5.912,
+      "geomean_cycle_reduction_pct": 5.582
+    },
+    "p3": {
+      "records": 330,
+      "geomean_speedup": 1.183205,
+      "geomean_gain_pct": 18.32,
+      "geomean_cycle_reduction_pct": 15.484
+    }
+  },
+  "two_level_by_operator": {
+    "p1": {
+      "cases": 33,
+      "geomean_speedup": 1.05078,
+      "geomean_gain_pct": 5.078
+    },
+    "p2": {
+      "cases": 34,
+      "geomean_speedup": 1.059124,
+      "geomean_gain_pct": 5.912
+    },
+    "p3": {
+      "cases": 33,
+      "geomean_speedup": 1.183205,
+      "geomean_gain_pct": 18.32
+    }
+  },
+  "regressions_gt_0_count": 270,
+  "regressions_gt_5_count": 0,
+  "regressions_gt_5_cases": [],
+  "max_cycle_regression_pct": 2.302,
+  "worst_case": {
+    "ordinal": 750,
+    "case_id": "P3-MINI-10",
+    "seed": 1,
+    "status": "OK",
+    "speedup": 0.9775
+  },
+  "best_case": {
+    "ordinal": 780,
+    "case_id": "P3-MINI-13",
+    "seed": 1,
+    "status": "OK",
+    "speedup": 1.7636
+  },
+  "source_status_sha256": "a92a8df3474eaeca540d53dc442d3401df63e9f10ceba916e5b4343c174f5f7e",
+  "bindings": {
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-opt-r1-simt-p3-20261211/scripts/run_r1_board.py": "ad7d541af80b9f448d32c5595787463f0c2db47ff8e5aaec4caee8c96defd432",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-opt-r1-simt-p3-20261211/r1a-scalar-hoist/student_mini.cu": "00cc632eed1ed72e07293cbe4c73be3751b9b2120d53848d7a8ec6fb564d6976",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-opt-r1-simt-p3-20261211/r1a-scalar-hoist/student_mini": "a249bf4311d388b9326ba2f7f78ab10eceb712260b251da2ef96eb53add2eef9",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU同硬件全1000-20261108/status.json": "9400f9b593467d197b1c1ae2d354959fd0601882b8a29b95af23b07676628ba5",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU同硬件全1000-20261108/验收结论.json": "c5ea2ec03a819a1b99239bac201cac617cec30dfdfcebccde2a1d3ae1dadb4db",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/全100案例双后端-20261104T134332Z/gpu-simx/input-images/bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU单轮多类计数运行库-20261108/runtime/libvortex.so": "5ecc049752034fd2f6e3a28953c5965a403941f39f612da30a6c21bfd5c16907",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU单轮多类计数运行库-20261108/runtime/librtlsim.so": "1a868cd647315fdb9c451db89be4a5b785a8dff13494fc39178893c403ea0fd1",
+    "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU单轮多类计数运行库-20261108/runtime/libvortex-rtlsim.so": "9a55437cacc1e60a231dac5da1b9d07a455ba00797f1dd375f372e38642c5b35"
+  },
+  "scope": "Official locked Vortex librtlsim.so 1000/1000 comparison against sealed baseline GPU同硬件全1000-20261108; zero RTL change. Whole-chip physical signoff and official teacher frozen weights tracked separately."
+}

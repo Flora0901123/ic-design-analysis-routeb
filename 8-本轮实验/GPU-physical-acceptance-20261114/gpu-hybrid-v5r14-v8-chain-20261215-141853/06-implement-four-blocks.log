@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py", line 318, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py", line 280, in main
+    raw=run('global-route',t_grt);assert 'ROUTEB_BLOCK_GRT_EXPORTED' in raw;tail=raw.split('ROUTEB_BLOCK_GRT_FINAL',1)[1];r2r_su=float(re.findall(r'ROUTEB_BLOCK_GRT_R2R_SETUP\s+([-\d.]+)',tail)[-1]);su=float(re.findall(r'worst slack max\s+([-\d.]+)',tail)[-1]);ho=float(re.findall(r'worst slack min\s+([-\d.]+)',tail)[-1]);rec.update(estimated_r2r_setup_ns=r2r_su,estimated_budget_setup_ns=su,estimated_hold_ns=ho,global_route_sha256=sha(D/'global-route.odb'));persist();assert r2r_su>=0 and ho>=0,('GRT internal r2r or hold timing requires further real repair',q,r2r_su,su,ho)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^
+AssertionError: ('GRT internal r2r or hold timing requires further real repair', 'q2_UL', 0.0, -2.67, -0.2)

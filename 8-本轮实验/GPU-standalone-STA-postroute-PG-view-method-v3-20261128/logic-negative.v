@@ -1,0 +1,1 @@
+sky130_fd_sc_hd__dfxtp_1 u (.D(x),.CLK(clk),.Q(q),.VPWR(VDD),.VGND(VSS));

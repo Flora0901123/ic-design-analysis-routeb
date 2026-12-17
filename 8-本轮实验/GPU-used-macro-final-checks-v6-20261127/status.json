@@ -1,0 +1,35 @@
+{
+  "status": "USED_MACRO_REPORTS_READY_FOR_REVIEW",
+  "pid": 542,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "script": "rcx_used_port_32x256_20261125.py",
+      "source_sha256": "c7f0264f5edbc0e8a7678cc8182c0fc1702a1834df99b8c2ec2bc7f6d03f56e8",
+      "start_epoch": 1795773854.8559852,
+      "pid": 1184,
+      "exit_code": 0,
+      "end_epoch": 1795773908.3861
+    },
+    {
+      "script": "native_used_port_32x256_20261125.py",
+      "source_sha256": "d2a470db20ffc021078d6afb4f3353f33d46d7a1bae5b144891c13529face986",
+      "start_epoch": 1795773908.426295,
+      "pid": 1193,
+      "exit_code": 1,
+      "end_epoch": 1795776601.316056
+    }
+  ],
+  "macros": {
+    "32x256": {
+      "status": "MACRO_REPAIR_REQUIRED",
+      "error": "AssertionError(('native_used_port_32x256_20261125.py', 1))",
+      "full_gpu_signoff": false
+    },
+    "8x1024": {
+      "status": "MACRO_REPAIR_REQUIRED",
+      "error": "AssertionError({'status': 'DETAILED_ROUTE_REPAIR_REQUIRED', 'active_phase': 'detailed-route', 'controller_pid': 530, 'whole_gpu_signoff': False, 'source_global_route_sha256': '1d565ec103c03b4a7d0b6df77ccb322ff2b64df6ba637e457b316065c7c9b0c8', 'source_route_tcl_sha256': 'b567dbe80497e69b8707c60724d84f385f172aa420eacffeb5920d444dd75dde', 'active_pid': None, 'checkpoint': {'source': 'drt_iter5.odb', 'sha256': '0ebc9cf060782b39c2ea970ccfc48bafa5baf7690ae99d288029d229ec4b06b7'}, 'tool_exit_code': -15, 'files': {}})",
+      "full_gpu_signoff": false
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "status": "FAILED",
+  "scope": "whole FMA pipeline differential only; not independent IEEE oracle, integrated LLM or PPA signoff",
+  "physical_signoff": false,
+  "source_sha256": {
+    "8-本轮实验/GPU新身份物理输入准备-20261110/snapshot/project-physical.v": "ce93aaba3171155f57c42f73112eccd221a96d71444fef423e12d4f525033709",
+    "8-本轮实验/GPU-FMA分组进位候选-20261112/project-physical-fma.v": "b03509698ed1c1d26836d61f21d3bf6fb71101dc89053f7ed2fad7cdd7858b4c"
+  },
+  "stages": [
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-s",
+        "tb",
+        "-o",
+        "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-FMA完整流水线差分-20261120/test.vvp",
+        "ref_fma.v",
+        "dut_fma.v",
+        "tb.sv"
+      ],
+      "log": "compile.log",
+      "exit_code": 6,
+      "seconds": 0.3240031619970978,
+      "log_sha256": "e6bec9b128ac12b74bcabd235955aeddd24e2b4f206f1c2eae8206c835733f46"
+    }
+  ],
+  "ref_modules": [
+    "FullAdder",
+    "VX_csa_32",
+    "VX_csa_42",
+    "VX_csa_block",
+    "VX_csa_tree",
+    "VX_find_first",
+    "VX_fma_unit_rtl",
+    "VX_fp_classifier",
+    "VX_ks_adder",
+    "VX_lzc",
+    "VX_pipe_register",
+    "VX_wallace_mul",
+    "counter_5to3"
+  ],
+  "dut_modules": [
+    "FullAdder",
+    "VX_csa_32",
+    "VX_csa_42",
+    "VX_csa_block",
+    "VX_csa_tree",
+    "VX_find_first",
+    "VX_fma_unit_rtl",
+    "VX_fp_classifier",
+    "VX_ks_adder",
+    "VX_lzc",
+    "VX_pipe_register",
+    "VX_wallace_mul",
+    "counter_5to3",
+    "routeb_fma_accumulate",
+    "routeb_fma_prefix_add"
+  ],
+  "resources": {
+    "path": "/sys/fs/cgroup/routeb-course-qualification",
+    "observed_epoch": 1795170267.1675,
+    "limits": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 34103800866\nuser_usec 34050730729\nsystem_usec 53070137\nnice_usec 0\nnr_periods 172596\nnr_throttled 45151\nthrottled_usec 135061741\nnr_bursts 0\nburst_usec 0",
+      "memory.max": "8589934592",
+      "memory.current": "6533849088",
+      "memory.peak": "6656765952",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0",
+      "cgroup.procs": "408\n411\n493\n1760\n2178\n2179\n2204"
+    }
+  },
+  "error": "AssertionError(('compile.log', 6))"
+}

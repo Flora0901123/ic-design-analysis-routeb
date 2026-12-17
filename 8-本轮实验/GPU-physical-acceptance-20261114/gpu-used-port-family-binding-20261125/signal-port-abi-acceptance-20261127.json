@@ -1,0 +1,1164 @@
+{
+  "status": "ALL_164_MEMORY_SIGNAL_PORT_NAMES_AND_WIDTHS_MATCH_CANDIDATES",
+  "source_sha256": "9a14a4670c4517fb0fe3c7bbfbc38547f66842374bcf1a53946355dd36b54a89",
+  "source_netlist_sha256": "735a1010810d758bf9d5f0408914e16f06c16702717fc2991dfea541054b9f83",
+  "connection_parser_sha256": "6f8679bb1534d7238bed1eafa52f4ced7e196131adaf4711ad01f7632342ba40",
+  "models": {
+    "32x256": {
+      "path": "8-\u672c\u8f6e\u5b9e\u9a8c/GPU-used-port-memory-32x256-physical-v2-20261127/routed.v",
+      "sha256": "97ffbdb921c676bede89cc752f9436e9f0512618b87b1bb30c5dbed9ffae2b96",
+      "master": "routeb_sc_gpu_memory_32x256",
+      "ports": {
+        "clk0": {
+          "direction": "input",
+          "width": 1
+        },
+        "clk1": {
+          "direction": "input",
+          "width": 1
+        },
+        "csb0": {
+          "direction": "input",
+          "width": 1
+        },
+        "csb1": {
+          "direction": "input",
+          "width": 1
+        },
+        "addr0": {
+          "direction": "input",
+          "width": 8
+        },
+        "addr1": {
+          "direction": "input",
+          "width": 8
+        },
+        "din0": {
+          "direction": "input",
+          "width": 32
+        },
+        "dout1": {
+          "direction": "output",
+          "width": 32
+        }
+      },
+      "phase": "exported_gate_view"
+    },
+    "8x1024": {
+      "path": "8-\u672c\u8f6e\u5b9e\u9a8c/GPU-used-port-memory-8x1024-physical-v7-20261127/preroute.v",
+      "sha256": "153fb445efdcc6c36d308092b216e315765232b2a766d0efbefa80301410bb64",
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "ports": {
+        "clk0": {
+          "direction": "input",
+          "width": 1
+        },
+        "clk1": {
+          "direction": "input",
+          "width": 1
+        },
+        "csb0": {
+          "direction": "input",
+          "width": 1
+        },
+        "csb1": {
+          "direction": "input",
+          "width": 1
+        },
+        "addr0": {
+          "direction": "input",
+          "width": 10
+        },
+        "addr1": {
+          "direction": "input",
+          "width": 10
+        },
+        "din0": {
+          "direction": "input",
+          "width": 8
+        },
+        "dout1": {
+          "direction": "output",
+          "width": 8
+        }
+      },
+      "phase": "preroute_gate_view"
+    },
+    "8x128": {
+      "path": "8-\u672c\u8f6e\u5b9e\u9a8c/GPU-standard-cell-memory-8x128-physical-v13-20261125/routed.v",
+      "sha256": "6896cf7bdaabb687802b9e7f8f280f97ec7d1448352bfce49183b53d312d2546",
+      "master": "routeb_sc_memory_8x128",
+      "ports": {
+        "clk0": {
+          "direction": "input",
+          "width": 1
+        },
+        "clk1": {
+          "direction": "input",
+          "width": 1
+        },
+        "csb0": {
+          "direction": "input",
+          "width": 1
+        },
+        "csb1": {
+          "direction": "input",
+          "width": 1
+        },
+        "addr0": {
+          "direction": "input",
+          "width": 7
+        },
+        "addr1": {
+          "direction": "input",
+          "width": 7
+        },
+        "din0": {
+          "direction": "input",
+          "width": 8
+        },
+        "dout1": {
+          "direction": "output",
+          "width": 8
+        }
+      },
+      "phase": "exported_gate_view"
+    },
+    "20x64": {
+      "path": "8-\u672c\u8f6e\u5b9e\u9a8c/GPU-standard-cell-memory-20x64-physical-v4-20261125/routed.v",
+      "sha256": "6f87322a7101d7136fe06e694e88c1154e7a9f087d7c116fee3cb691cea5c5da",
+      "master": "routeb_sc_memory_20x64",
+      "ports": {
+        "clk0": {
+          "direction": "input",
+          "width": 1
+        },
+        "clk1": {
+          "direction": "input",
+          "width": 1
+        },
+        "csb0": {
+          "direction": "input",
+          "width": 1
+        },
+        "csb1": {
+          "direction": "input",
+          "width": 1
+        },
+        "addr0": {
+          "direction": "input",
+          "width": 6
+        },
+        "addr1": {
+          "direction": "input",
+          "width": 6
+        },
+        "din0": {
+          "direction": "input",
+          "width": 20
+        },
+        "dout1": {
+          "direction": "output",
+          "width": 20
+        }
+      },
+      "phase": "exported_gate_view"
+    }
+  },
+  "macro_counts": {
+    "routeb_sc_memory_8x128": 128,
+    "routeb_sc_gpu_memory_8x1024": 16,
+    "routeb_sc_gpu_memory_32x256": 16,
+    "routeb_sc_memory_20x64": 4
+  },
+  "instances_checked": 164,
+  "signal_bit_bindings": 6560,
+  "instances": [
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[4].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[5].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[6].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_memory_8x128",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.dcache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[1].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro.g_slice[7].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 34
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[0].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[0].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[1].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[0].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[2].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[0].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[3].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[1].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[1].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[1].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[1].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[2].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[1].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[3].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[2].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[2].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[1].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[2].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[2].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[2].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[3].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[3].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[3].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[1].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[3].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[2].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_8x1024",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.g_cores[0].core.mem_unit.local_mem.g_data_store[3].lmem_store.g_asic.sp_ram_asic.genblk1.g_vortex_sp_32x1024_w4.u_macro.g_slice[3].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 40
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[10].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[11].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[12].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[13].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[14].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[15].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[1].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[2].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[3].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[5].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[6].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[7].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[8].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_gpu_memory_32x256",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[9].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem",
+      "signal_groups": 8,
+      "signal_bit_bindings": 84
+    },
+    {
+      "master": "routeb_sc_memory_20x64",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro.g_slice[0].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 56
+    },
+    {
+      "master": "routeb_sc_memory_20x64",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro.g_slice[1].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 56
+    },
+    {
+      "master": "routeb_sc_memory_20x64",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro.g_slice[2].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 56
+    },
+    {
+      "master": "routeb_sc_memory_20x64",
+      "instance": "\\core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_tags.tag_store.g_asic.dp_ram_asic.g_vortex_dp_80x64_w4.u_macro.g_slice[3].u_raw",
+      "signal_groups": 8,
+      "signal_bit_bindings": 56
+    }
+  ],
+  "full_gpu_signoff": false,
+  "scope": "Exact named signal port ABI and expression widths; PG binding, clock timing, functional memory semantics and full-chip PPA remain separately checked."
+}

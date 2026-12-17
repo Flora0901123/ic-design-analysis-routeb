@@ -1,0 +1,57 @@
+{
+  "status": "GPU_V5R14_V7_WHOLE_CHAIN_REPAIR_REQUIRED",
+  "pid": 303,
+  "source_sha256": "1b2dbc03469b6425cfc5edd9a39ffc98dfb5d2946ecb6b748ac7f9780e9a80fb",
+  "start_epoch": 1797303550.8688478,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "stage": "02-four-macro-gate-clock-boundary",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/verify_gate_used_family_shared_clock_boundary_v8_20261213.py",
+      "source_sha256": "cdd98f7f5c90408e67f21770da6320dde1d5dbdda8c2437e94d633a25e34cf89",
+      "start_epoch": 1797303551.1128116,
+      "pid": 401,
+      "exit_code": 0,
+      "end_epoch": 1797306298.5691266,
+      "log_sha256": "64df224f8c1dcc80f786327a6fb17baa6e6a8643fd8da1af44898ede7d88c29c"
+    },
+    {
+      "stage": "03-164-macro-floorplan",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_qualified_used_family_floorplan_20261212.py",
+      "source_sha256": "98d1ad7aeeffd199c9b7dfe8f040b6719175be5e5265422ce63e8156853c545d",
+      "start_epoch": 1797306298.800582,
+      "pid": 507,
+      "exit_code": 0,
+      "end_epoch": 1797306470.249004,
+      "log_sha256": "67fd537a861c60707095b558c30ee196ce9005b00ff27572fae5c460dda3be8b"
+    },
+    {
+      "stage": "04b-four-quadrant-partition",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/gpu-v5r14-v8-whole-chain-20261215-025910/partition-same-version.py",
+      "source_sha256": "ab0c9502d78484f7c0c162b603ff6edaea5c77ae642db843dcecc3f4d4963723",
+      "start_epoch": 1797307059.1182342,
+      "pid": 512,
+      "exit_code": 0,
+      "end_epoch": 1797307655.444866,
+      "log_sha256": "0eae68d7ae4840de740221368dae76dcd4d0b3ac57d31026f823205c83ac01a8"
+    },
+    {
+      "stage": "05-prepare-four-block-inputs",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/prepare_same_version_gpu_blocks_20261129.py",
+      "source_sha256": "f3c99edb0b9088416709752427fe4a9866f4b79cb5751535f0df863d051ecb1f",
+      "start_epoch": 1797307655.6989276,
+      "pid": 541,
+      "exit_code": 1,
+      "end_epoch": 1797307671.1094773,
+      "log_sha256": "21cbf684a233bf7f994a9a33a5ab1aea6c7d234045d8ec467e78e6f0f642bf24"
+    }
+  ],
+  "macro_8x1024_nominal_sha256": "96ee0e28355227ca6d7c2d9e5f5d6bd74f89b658ad4129166f6d0095b15b80ef",
+  "shared_clock_acceptance_sha256": "4747b2bf2a1cd40be3fa755ca092c8641c7332e1fb23f3bb012a33d1070bc3cd",
+  "floorplan_directory": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-same-version-floorplan-20261215-034459",
+  "placement_directory": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-standard-cell-placement-20261215-025910",
+  "partition_directory": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-partitions-20261215-025910",
+  "end_epoch": 1797307671.2092805,
+  "error": "AssertionError(('05-prepare-four-block-inputs', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/prepare_same_version_gpu_blocks_20261129.py\", line 67, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/prepare_same_version_gpu_blocks_20261129.py\", line 29, in main\\n    assert p.returncode==0,(O/\\'prepare.log\\').read_text()[-2000:]\\n           ^^^^^^^^^^^^^^^\\nAssertionError: ROUTEB_PIN_SPILL LL vert=561 horz=3998 far=0 reassigned=1038\\nROUTEB_PIN_SPILL LR vert=267 horz=4676 far=0 reassigned=1244\\nROUTEB_PIN_SPILL UL vert=5568 horz=2688 far=5392 reassigned=0\\nTraceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py\", line 512, in <module>\\n    main()\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py\", line 380, in main\\n    px_far=legalize([w/2 for _ in far],margin,w-margin,args.pin_pitch[1]/2,forbid_far)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py\", line 137, in legalize\\n    raise ValueError(f\\'{len(order)} pins do not fit {len(slots)} slots\\')\\nValueError: 11003 pins do not fit 8229 slots\\n\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_v5r14_v8_whole_chain_20261213.py\", line 191, in main\n    run_py(\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_v5r14_v8_whole_chain_20261213.py\", line 71, in run_py\n    assert code == 0, (tag, code, log_path.read_text(errors=\"replace\")[-2000:])\n           ^^^^^^^^^\nAssertionError: ('05-prepare-four-block-inputs', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/prepare_same_version_gpu_blocks_20261129.py\", line 67, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/prepare_same_version_gpu_blocks_20261129.py\", line 29, in main\\n    assert p.returncode==0,(O/\\'prepare.log\\').read_text()[-2000:]\\n           ^^^^^^^^^^^^^^^\\nAssertionError: ROUTEB_PIN_SPILL LL vert=561 horz=3998 far=0 reassigned=1038\\nROUTEB_PIN_SPILL LR vert=267 horz=4676 far=0 reassigned=1244\\nROUTEB_PIN_SPILL UL vert=5568 horz=2688 far=5392 reassigned=0\\nTraceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py\", line 512, in <module>\\n    main()\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py\", line 380, in main\\n    px_far=legalize([w/2 for _ in far],margin,w-margin,args.pin_pitch[1]/2,forbid_far)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py\", line 137, in legalize\\n    raise ValueError(f\\'{len(order)} pins do not fit {len(slots)} slots\\')\\nValueError: 11003 pins do not fit 8229 slots\\n\\n')\n"
+}

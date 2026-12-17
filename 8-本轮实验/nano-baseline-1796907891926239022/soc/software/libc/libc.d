@@ -1,0 +1,20 @@
+libc.a: \
+ /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/soc/software/libc/missing.c \
+ /usr/lib/gcc/riscv64-unknown-elf/13.2.0/include/stddef.h \
+ /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/errno.h \
+ /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/sys/errno.h \
+ /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/sys/config.h \
+ /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/machine/ieeefp.h \
+ /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/nano-baseline-1796907891926239022/soc/software/include/../libc/picolibc.h \
+ /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/sys/features.h \
+ /usr/lib/gcc/riscv64-unknown-elf/13.2.0/include/float.h \
+ /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/newlib.h
+/usr/lib/gcc/riscv64-unknown-elf/13.2.0/include/stddef.h:
+/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/errno.h:
+/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/sys/errno.h:
+/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/sys/config.h:
+/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/machine/ieeefp.h:
+/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/nano-baseline-1796907891926239022/soc/software/include/../libc/picolibc.h:
+/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/sys/features.h:
+/usr/lib/gcc/riscv64-unknown-elf/13.2.0/include/float.h:
+/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/pythondata_software_picolibc/data/newlib/libc/include/newlib.h:

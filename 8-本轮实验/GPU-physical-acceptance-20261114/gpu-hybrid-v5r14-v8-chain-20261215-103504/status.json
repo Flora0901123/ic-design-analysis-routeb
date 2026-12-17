@@ -1,0 +1,35 @@
+{
+  "status": "GPU_HYBRID_V5R14_V8_WHOLE_CHAIN_REPAIR_REQUIRED",
+  "pid": 650,
+  "source_sha256": "56fd5e137b3e9f9a6b0fe9d4dc1458b25f0626801a7d4cfe200ef1aabdf1ede4",
+  "start_epoch": 1797330904.8982203,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "stage": "05-prepare-four-block-inputs",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/prepare_same_version_gpu_blocks_20261129.py",
+      "source_sha256": "43d2c45ddb743343bd73ec7029cbfd89c6273f9334c07a8eadd8d15a081cf775",
+      "start_epoch": 1797330905.1399078,
+      "pid": 657,
+      "exit_code": 0,
+      "end_epoch": 1797331170.2195523,
+      "log_sha256": "f852b03d69e50de146b4356b0f3d163776456620c62583558367592f71493075"
+    },
+    {
+      "stage": "06-implement-four-blocks",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py",
+      "source_sha256": "a1714d0c291882dc16c81f725302d52fbcc763f29b6ad025703ff68f769bec6c",
+      "start_epoch": 1797331170.4262497,
+      "pid": 664,
+      "exit_code": 1,
+      "end_epoch": 1797331849.4386501,
+      "log_sha256": "dd9a4422bfcfaaa7c5ad147151b6d6a678df10f793332c050103810418a2614d"
+    }
+  ],
+  "floorplan_directory": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-same-version-floorplan-20261215-094618",
+  "partition_directory": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-partitions-20261215-101201",
+  "block_inputs_directory": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-103504",
+  "end_epoch": 1797331849.6123388,
+  "error": "AssertionError(('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 195, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 157, in main\\n    raw=run(\\'timing-global-route\\',t);assert \\'ROUTEB_BLOCK_GRT_EXPORTED\\' in raw;tail=raw.split(\\'ROUTEB_BLOCK_GRT_FINAL\\',1)[1];su=float(re.findall(r\\'worst slack max\\\\s+([-\\\\d.]+)\\',tail)[-1]);ho=float(re.findall(r\\'worst slack min\\\\s+([-\\\\d.]+)\\',tail)[-1]);rec.update(estimated_setup_ns=su,estimated_hold_ns=ho,global_route_sha256=sha(D/\\'global-route.odb\\'));persist();assert su>=0 and ho>=0,(\\'GRT timing requires further real repair\\',q,su,ho)\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 109, in run\\n    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+\\'.log\\')));state[\\'active_openroad_pid\\']=None;persist();save(D/\\'status.json\\',rec);assert proc.returncode==0,(tag,row)\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'timing-global-route\\', {\\'tag\\': \\'timing-global-route\\', \\'script_sha256\\': \\'ca02a77662cb0cf45c4b759176f8f7d8340c7345e51957c5acaad408fd276a8e\\', \\'start_epoch\\': 1797331749.9974976, \\'pid\\': 697, \\'exit_code\\': 1, \\'end_epoch\\': 1797331848.194558, \\'log_sha256\\': \\'3bbbb6de5f9d0cbde104d911c6d42b2aed48eec6fe219341565fb9286e3cfd60\\'})\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 232, in main\n    run_py(\"06-implement-four-blocks\", A / \"implement_same_version_gpu_blocks_20261129.py\")\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 61, in run_py\n    assert code == 0, (tag, code, log_path.read_text(errors=\"replace\")[-2000:])\n           ^^^^^^^^^\nAssertionError: ('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 195, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 157, in main\\n    raw=run(\\'timing-global-route\\',t);assert \\'ROUTEB_BLOCK_GRT_EXPORTED\\' in raw;tail=raw.split(\\'ROUTEB_BLOCK_GRT_FINAL\\',1)[1];su=float(re.findall(r\\'worst slack max\\\\s+([-\\\\d.]+)\\',tail)[-1]);ho=float(re.findall(r\\'worst slack min\\\\s+([-\\\\d.]+)\\',tail)[-1]);rec.update(estimated_setup_ns=su,estimated_hold_ns=ho,global_route_sha256=sha(D/\\'global-route.odb\\'));persist();assert su>=0 and ho>=0,(\\'GRT timing requires further real repair\\',q,su,ho)\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 109, in run\\n    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+\\'.log\\')));state[\\'active_openroad_pid\\']=None;persist();save(D/\\'status.json\\',rec);assert proc.returncode==0,(tag,row)\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'timing-global-route\\', {\\'tag\\': \\'timing-global-route\\', \\'script_sha256\\': \\'ca02a77662cb0cf45c4b759176f8f7d8340c7345e51957c5acaad408fd276a8e\\', \\'start_epoch\\': 1797331749.9974976, \\'pid\\': 697, \\'exit_code\\': 1, \\'end_epoch\\': 1797331848.194558, \\'log_sha256\\': \\'3bbbb6de5f9d0cbde104d911c6d42b2aed48eec6fe219341565fb9286e3cfd60\\'})\\n')\n"
+}

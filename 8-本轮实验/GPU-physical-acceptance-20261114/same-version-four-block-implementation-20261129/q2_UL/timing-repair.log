@@ -1,0 +1,261 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+ROUTEB_PIN_GEOMETRY_PASS moved=16221
+ROUTEB_SWAP_ISOBUFSRC_16 count=0
+[INFO ORD-0030] Using 1 thread(s).
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |    240632
+    final |     +0.4% |    1567 |    1480 |          1439 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1695 slew violations.
+[INFO RSZ-0036] Found 218 capacitance violations.
+[INFO RSZ-0039] Resized 1567 instances.
+[INFO RSZ-0038] Inserted 1480 buffers in 1439 nets.
+ROUTEB_SNAP_OUT_OF_MACROS moved=484
+[INFO DPL-0006] Core area: 15243557.28 um^2, Instances area: 2667458.30 um^2, Utilization: 17.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 1086 sites horizontally, +/- 183 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                  230373
+Diamond Move Success:         230373 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement     429907.0 u
+average displacement        1.4 u
+max displacement         1279.8 u
+original HPWL        37462937.5 u
+legalized HPWL       37514620.4 u
+delta HPWL                    0 %
+
+ROUTEB_BLOCK_PRE_REPAIR
+worst slack max -3.57
+worst slack min -0.28
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 1836 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 1836 out of 1836 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -3.566 |     -697.9 |     -644.1 |   1836 | _629441_/D
+    3600* |       0 |    1314 |      374 |     32 |   292 |    +0.1% |   -0.681 |      -26.3 |      -19.2 |   1836 | _431882_/D
+    3600+ |       0 |    1314 |      374 |     32 |   292 |    +0.1% |   -0.681 |      -26.3 |      -19.2 |    748 | _431882_/D
+    final |       0 |    1388 |      374 |     32 |   292 |    +0.1% |   -0.681 |      -25.0 |      -19.1 |    745 | _431882_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0040] Inserted 374 buffers.
+[INFO RSZ-0051] Resized 1388 instances: 1388 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 292 instances.
+[INFO RSZ-0049] Cloned 32 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+ROUTEB_USEFUL_SKEW_CANDIDATES violating=1305 internal=803 groups=105
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1437_clk_i_regs flops=4 d_est=1.22 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.681 q_before=8.558
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1401_clk_i_regs flops=2 d_est=1.22 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.680 q_before=8.446
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1426_clk_i_regs flops=7 d_est=1.22 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.607 q_before=8.988
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1438_clk_i_regs flops=5 d_est=1.05 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s25_1 setup_before=-0.532 q_before=8.527
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1433_clk_i_regs flops=1 d_est=1.05 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s25_1 setup_before=-0.467 q_before=8.481
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2176_clk_i_regs flops=1 d_est=1.05 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s25_1 setup_before=-0.460 q_before=8.898
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1439_clk_i_regs flops=1 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.395 q_before=8.593
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1425_clk_i_regs flops=9 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.394 q_before=8.557
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1431_clk_i_regs flops=3 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.383 q_before=8.564
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1429_clk_i_regs flops=2 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.360 q_before=8.479
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1430_clk_i_regs flops=4 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.330 q_before=8.526
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1802_clk_i_regs flops=3 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.315 q_before=8.795
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1768_clk_i_regs flops=3 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.265 q_before=8.764
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1946_clk_i_regs flops=1 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.255 q_before=8.576
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1847_clk_i_regs flops=1 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.254 q_before=8.873
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1432_clk_i_regs flops=1 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.252 q_before=8.484
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1831_clk_i_regs flops=2 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.207 q_before=8.820
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1356_clk_i_regs flops=3 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.198 q_before=9.281
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1801_clk_i_regs flops=7 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.197 q_before=8.757
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1424_clk_i_regs flops=1 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.191 q_before=8.988
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2757_clk_i_regs flops=9 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.185 q_before=9.193
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2750_clk_i_regs flops=1 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.181 q_before=9.318
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2749_clk_i_regs flops=6 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.179 q_before=9.136
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2758_clk_i_regs flops=2 d_est=0.88 chain=sky130_fd_sc_hd__dlygate4sd3_1 sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=-0.175 q_before=9.210
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1443_clk_i_regs flops=2 d_est=0.62 chain=sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.166 q_before=8.995
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2748_clk_i_regs flops=2 d_est=0.62 chain=sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.157 q_before=9.253
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1428_clk_i_regs flops=3 d_est=0.62 chain=sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.137 q_before=8.426
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1769_clk_i_regs flops=3 d_est=0.62 chain=sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.131 q_before=8.760
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2756_clk_i_regs flops=2 d_est=0.62 chain=sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.114 q_before=9.048
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1786_clk_i_regs flops=12 d_est=0.62 chain=sky130_fd_sc_hd__dlygate4sd3_1 setup_before=-0.114 q_before=8.753
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1799_clk_i_regs flops=5 d_est=0.54 chain=sky130_fd_sc_hd__clkdlybuf4s50_1 setup_before=-0.079 q_before=8.776
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1781_clk_i_regs flops=3 d_est=0.54 chain=sky130_fd_sc_hd__clkdlybuf4s50_1 setup_before=-0.051 q_before=8.910
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1355_clk_i_regs flops=2 d_est=0.54 chain=sky130_fd_sc_hd__clkdlybuf4s50_1 setup_before=-0.050 q_before=9.290
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1357_clk_i_regs flops=2 d_est=0.54 chain=sky130_fd_sc_hd__clkdlybuf4s50_1 setup_before=-0.042 q_before=9.283
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1354_clk_i_regs flops=1 d_est=0.54 chain=sky130_fd_sc_hd__clkdlybuf4s50_1 setup_before=-0.033 q_before=9.236
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1811_clk_i_regs flops=1 d_est=0.54 chain=sky130_fd_sc_hd__clkdlybuf4s50_1 setup_before=-0.013 q_before=8.763
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2646_clk_i_regs flops=1 d_est=0.46 chain=sky130_fd_sc_hd__clkdlybuf4s25_1 setup_before=0.023 q_before=6.501
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2647_clk_i_regs flops=1 d_est=0.46 chain=sky130_fd_sc_hd__clkdlybuf4s25_1 setup_before=0.035 q_before=5.401
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2406_clk_i_regs flops=1 d_est=0.46 chain=sky130_fd_sc_hd__clkdlybuf4s25_1 setup_before=0.044 q_before=6.783
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2649_clk_i_regs flops=3 d_est=0.46 chain=sky130_fd_sc_hd__clkdlybuf4s25_1 setup_before=0.055 q_before=5.654
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1352_clk_i_regs flops=1 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.079 q_before=9.304
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_224_clk_i_regs flops=1 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.089 q_before=8.807
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_53_clk_i_regs flops=1 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.103 q_before=3.313
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1632_clk_i_regs flops=4 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.107 q_before=8.435
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_549_clk_i_regs flops=4 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.119 q_before=8.446
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1805_clk_i_regs flops=2 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.130 q_before=8.755
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2399_clk_i_regs flops=1 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.132 q_before=6.419
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1800_clk_i_regs flops=1 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.137 q_before=8.807
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_863_clk_i_regs flops=7 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.137 q_before=8.441
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_49_clk_i_regs flops=1 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.139 q_before=3.351
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1784_clk_i_regs flops=4 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.141 q_before=8.834
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2400_clk_i_regs flops=2 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.142 q_before=6.352
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2075_clk_i_regs flops=2 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.164 q_before=9.241
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2067_clk_i_regs flops=10 d_est=0.38 chain=sky130_fd_sc_hd__clkdlybuf4s18_1 setup_before=0.165 q_before=9.240
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2064_clk_i_regs flops=3 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.171 q_before=9.289
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2066_clk_i_regs flops=4 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.171 q_before=9.276
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2065_clk_i_regs flops=3 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.173 q_before=9.311
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2068_clk_i_regs flops=2 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.181 q_before=9.222
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_78_clk_i_regs flops=4 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.182 q_before=4.125
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1600_clk_i_regs flops=8 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.189 q_before=8.433
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1771_clk_i_regs flops=5 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.195 q_before=8.771
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1601_clk_i_regs flops=5 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.200 q_before=8.431
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1785_clk_i_regs flops=7 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.226 q_before=8.709
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1297_clk_i_regs flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.229 q_before=4.510
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_865_clk_i_regs flops=9 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.253 q_before=8.426
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1106_clk_i_regs flops=5 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.260 q_before=8.462
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_864_clk_i_regs flops=3 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.261 q_before=8.437
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1104_clk_i_regs flops=6 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.263 q_before=8.460
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1103_clk_i_regs flops=2 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.264 q_before=8.474
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_551_clk_i_regs flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.266 q_before=8.486
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2077_clk_i_regs flops=2 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.269 q_before=9.278
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2114_clk_i_regs flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.272 q_before=9.300
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1783_clk_i_regs flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.284 q_before=8.860
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_77_clk_i_regs flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.300 q_before=3.448
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2112_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.304 q_before=9.305
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2056_clk_i_regs flops=5 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.307 q_before=9.275
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1770_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.307 q_before=8.850
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_143_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.310 q_before=8.630
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_82_clk_i_regs flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.313 q_before=4.013
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1298_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.318 q_before=4.861
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1999_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.318 q_before=4.445
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1772_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.318 q_before=8.922
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2006_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.322 q_before=4.851
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1767_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.328 q_before=8.786
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_57_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.328 q_before=3.202
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_912_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.343 q_before=8.755
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_51_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.348 q_before=4.107
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_145_clk_i_regs flops=4 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.352 q_before=8.328
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_79_clk_i_regs flops=4 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.353 q_before=2.243
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_141_clk_i_regs flops=5 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.353 q_before=8.331
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_223_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.355 q_before=8.345
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2105_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.355 q_before=6.265
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_226_clk_i_regs flops=6 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.356 q_before=8.342
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_50_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.368 q_before=4.779
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_579_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.373 q_before=8.846
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2648_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.393 q_before=5.972
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2469_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.401 q_before=9.140
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_72_clk_i_regs flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.402 q_before=2.469
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2401_clk_i_regs flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.405 q_before=6.176
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_731_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.405 q_before=8.959
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_66_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.414 q_before=4.874
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1099_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.414 q_before=8.844
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2357_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.415 q_before=9.300
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_2110_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.435 q_before=9.306
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_132_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.449 q_before=8.486
+ROUTEB_USEFUL_SKEW_CANDIDATES violating=1095 internal=592 groups=61
+ROUTEB_USEFUL_SKEW leaf=useful_skew_41_n1 flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.262 q_before=9.126
+ROUTEB_USEFUL_SKEW leaf=useful_skew_37_n1 flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.264 q_before=6.265
+ROUTEB_USEFUL_SKEW leaf=useful_skew_42_n1 flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.270 q_before=8.628
+ROUTEB_USEFUL_SKEW leaf=useful_skew_38_n1 flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.275 q_before=5.165
+ROUTEB_USEFUL_SKEW leaf=useful_skew_39_n1 flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.284 q_before=6.548
+ROUTEB_USEFUL_SKEW leaf=useful_skew_43_n1 flops=1 d_est=0.28 chain=sky130_fd_sc_hd__clkdlybuf4s15_1 setup_before=0.290 q_before=3.207
+ROUTEB_USEFUL_SKEW leaf=useful_skew_5_n2 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.310 q_before=7.711
+ROUTEB_USEFUL_SKEW leaf=useful_skew_6_n2 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.311 q_before=8.128
+ROUTEB_USEFUL_SKEW leaf=useful_skew_7_n2 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.312 q_before=7.893
+ROUTEB_USEFUL_SKEW leaf=useful_skew_47_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.315 q_before=6.241
+ROUTEB_USEFUL_SKEW leaf=useful_skew_4_n2 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.315 q_before=9.296
+ROUTEB_USEFUL_SKEW leaf=useful_skew_48_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.323 q_before=8.628
+ROUTEB_USEFUL_SKEW leaf=useful_skew_50_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.325 q_before=3.244
+ROUTEB_USEFUL_SKEW leaf=useful_skew_46_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.338 q_before=8.549
+ROUTEB_USEFUL_SKEW leaf=useful_skew_44_n1 flops=3 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.344 q_before=8.430
+ROUTEB_USEFUL_SKEW leaf=useful_skew_52_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.345 q_before=6.867
+ROUTEB_USEFUL_SKEW leaf=useful_skew_40_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.346 q_before=5.496
+ROUTEB_USEFUL_SKEW leaf=useful_skew_10_n2 flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.364 q_before=7.759
+ROUTEB_USEFUL_SKEW leaf=useful_skew_45_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.367 q_before=8.550
+ROUTEB_USEFUL_SKEW leaf=useful_skew_53_n1 flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.368 q_before=9.042
+ROUTEB_USEFUL_SKEW leaf=useful_skew_58_n1 flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.375 q_before=9.034
+ROUTEB_USEFUL_SKEW leaf=useful_skew_51_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.377 q_before=9.271
+ROUTEB_USEFUL_SKEW leaf=useful_skew_75_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.377 q_before=9.237
+ROUTEB_USEFUL_SKEW leaf=useful_skew_55_n1 flops=3 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.381 q_before=9.077
+ROUTEB_USEFUL_SKEW leaf=useful_skew_77_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.383 q_before=8.782
+ROUTEB_USEFUL_SKEW leaf=useful_skew_9_n2 flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.385 q_before=7.787
+ROUTEB_USEFUL_SKEW leaf=useful_skew_78_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.385 q_before=8.562
+ROUTEB_USEFUL_SKEW leaf=useful_skew_80_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.390 q_before=4.792
+ROUTEB_USEFUL_SKEW leaf=useful_skew_82_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.394 q_before=9.062
+ROUTEB_USEFUL_SKEW leaf=useful_skew_81_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.395 q_before=4.377
+ROUTEB_USEFUL_SKEW leaf=useful_skew_74_n1 flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.395 q_before=3.452
+ROUTEB_USEFUL_SKEW leaf=useful_skew_57_n1 flops=3 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.396 q_before=9.084
+ROUTEB_USEFUL_SKEW leaf=useful_skew_25_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.397 q_before=9.289
+ROUTEB_USEFUL_SKEW leaf=useful_skew_26_n1 flops=2 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.397 q_before=8.756
+ROUTEB_USEFUL_SKEW leaf=useful_skew_83_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.398 q_before=4.783
+ROUTEB_USEFUL_SKEW leaf=useful_skew_64_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.398 q_before=4.346
+ROUTEB_USEFUL_SKEW leaf=useful_skew_2_n2 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.401 q_before=7.364
+ROUTEB_USEFUL_SKEW leaf=useful_skew_85_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.404 q_before=3.206
+ROUTEB_USEFUL_SKEW leaf=useful_skew_84_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.405 q_before=8.718
+ROUTEB_USEFUL_SKEW leaf=useful_skew_56_n1 flops=4 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.407 q_before=9.034
+ROUTEB_USEFUL_SKEW leaf=useful_skew_79_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.410 q_before=4.717
+ROUTEB_USEFUL_SKEW leaf=useful_skew_86_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.418 q_before=8.686
+ROUTEB_USEFUL_SKEW leaf=useful_skew_87_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.421 q_before=4.287
+ROUTEB_USEFUL_SKEW leaf=useful_skew_11_n2 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.423 q_before=7.767
+ROUTEB_USEFUL_SKEW leaf=useful_skew_12_n2 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.425 q_before=8.119
+ROUTEB_USEFUL_SKEW leaf=useful_skew_91_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.426 q_before=8.460
+ROUTEB_USEFUL_SKEW leaf=useful_skew_92_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.428 q_before=6.196
+ROUTEB_USEFUL_SKEW leaf=useful_skew_49_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.428 q_before=8.595
+ROUTEB_USEFUL_SKEW leaf=useful_skew_35_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.431 q_before=8.777
+ROUTEB_USEFUL_SKEW leaf=useful_skew_62_n1 flops=5 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.436 q_before=8.424
+ROUTEB_USEFUL_SKEW leaf=useful_skew_59_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.437 q_before=4.879
+ROUTEB_USEFUL_SKEW leaf=clknet_leaf_1786_clk_i_regs flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.438 q_before=9.249
+ROUTEB_USEFUL_SKEW leaf=useful_skew_70_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.438 q_before=8.573
+ROUTEB_USEFUL_SKEW leaf=useful_skew_28_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.439 q_before=8.179
+ROUTEB_USEFUL_SKEW leaf=useful_skew_33_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.439 q_before=8.796
+ROUTEB_USEFUL_SKEW leaf=useful_skew_94_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.440 q_before=4.959
+ROUTEB_USEFUL_SKEW leaf=useful_skew_95_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.443 q_before=8.777
+ROUTEB_USEFUL_SKEW leaf=useful_skew_27_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.443 q_before=7.839
+ROUTEB_USEFUL_SKEW leaf=useful_skew_34_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.445 q_before=8.795
+ROUTEB_USEFUL_SKEW leaf=useful_skew_72_n1 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.446 q_before=9.135
+ROUTEB_USEFUL_SKEW leaf=useful_skew_15_n2 flops=1 d_est=0.15 chain=sky130_fd_sc_hd__clkbuf_1 setup_before=0.447 q_before=8.174
+ROUTEB_USEFUL_SKEW_MOVED pass1=291 pass2=80
+[INFO RSZ-0046] Found 190 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.278 |  -4.808 | _416824_/D
+    final |       0 |     189 |            0 |    +0.0% |   0.301 |   0.000 | _416827_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 189 hold buffers.
+ROUTEB_SNAP_OUT_OF_MACROS moved=1
+[INFO DPL-0006] Core area: 15243557.28 um^2, Instances area: 2678475.12 um^2, Utilization: 17.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 1086 sites horizontally, +/- 183 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                  231158
+Diamond Move Success:         231158 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement       9159.7 u
+average displacement        0.0 u
+max displacement          650.2 u
+original HPWL        37546118.3 u
+legalized HPWL       37550998.5 u
+delta HPWL                    0 %
+
+ROUTEB_BLOCK_REPAIR_R2R_WS 0.0
+worst slack max -0.22
+worst slack min 0.29
+ROUTEB_BLOCK_TIMING_REPAIRED_EXPORTED

@@ -1,0 +1,2162 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `synth.ys' --
+
+1. Executing Verilog-2005 frontend: memory.v
+Parsing Verilog input from `memory.v' to AST representation.
+Generating RTLIL representation for module `\routeb_sc_memory_8x1024'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \routeb_sc_memory_8x1024
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \routeb_sc_memory_8x1024
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$memory.v:5$5 in module routeb_sc_memory_8x1024.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 11 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~4 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\routeb_sc_memory_8x1024.$proc$memory.v:6$21'.
+     1/1: $0\dout1[7:0]
+Creating decoders for process `\routeb_sc_memory_8x1024.$proc$memory.v:5$5'.
+     1/12: $3$memwr$\mem$memory.v:5$2_EN[7:0]$19
+     2/12: $3$memwr$\mem$memory.v:5$2_DATA[7:0]$18
+     3/12: $3$memwr$\mem$memory.v:5$2_ADDR[9:0]$17
+     4/12: $2\k[31:0]
+     5/12: $2$memwr$\mem$memory.v:5$2_EN[7:0]$16
+     6/12: $2$memwr$\mem$memory.v:5$2_DATA[7:0]$15
+     7/12: $2$memwr$\mem$memory.v:5$2_ADDR[9:0]$14
+     8/12: $1$memwr$\mem$memory.v:5$2_EN[7:0]$12
+     9/12: $1$memwr$\mem$memory.v:5$2_DATA[7:0]$11
+    10/12: $1$memwr$\mem$memory.v:5$2_ADDR[9:0]$10
+    11/12: $1\k[31:0]
+    12/12: $0\dout0[7:0]
+Creating decoders for process `\routeb_sc_memory_8x1024.$proc$memory.v:4$4'.
+Creating decoders for process `\routeb_sc_memory_8x1024.$proc$memory.v:3$3'.
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\routeb_sc_memory_8x1024.\dout1' using process `\routeb_sc_memory_8x1024.$proc$memory.v:6$21'.
+  created $dff cell `$procdff$95' with negative edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\dout0' using process `\routeb_sc_memory_8x1024.$proc$memory.v:5$5'.
+  created $dff cell `$procdff$96' with negative edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\k' using process `\routeb_sc_memory_8x1024.$proc$memory.v:5$5'.
+  created $dff cell `$procdff$97' with negative edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.$memwr$\mem$memory.v:5$2_ADDR' using process `\routeb_sc_memory_8x1024.$proc$memory.v:5$5'.
+  created $dff cell `$procdff$98' with negative edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.$memwr$\mem$memory.v:5$2_DATA' using process `\routeb_sc_memory_8x1024.$proc$memory.v:5$5'.
+  created $dff cell `$procdff$99' with negative edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.$memwr$\mem$memory.v:5$2_EN' using process `\routeb_sc_memory_8x1024.$proc$memory.v:5$5'.
+  created $dff cell `$procdff$100' with negative edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\c1' using process `\routeb_sc_memory_8x1024.$proc$memory.v:4$4'.
+  created $dff cell `$procdff$101' with positive edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\a1' using process `\routeb_sc_memory_8x1024.$proc$memory.v:4$4'.
+  created $dff cell `$procdff$102' with positive edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\c0' using process `\routeb_sc_memory_8x1024.$proc$memory.v:3$3'.
+  created $dff cell `$procdff$103' with positive edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\w0' using process `\routeb_sc_memory_8x1024.$proc$memory.v:3$3'.
+  created $dff cell `$procdff$104' with positive edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\a0' using process `\routeb_sc_memory_8x1024.$proc$memory.v:3$3'.
+  created $dff cell `$procdff$105' with positive edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\d0' using process `\routeb_sc_memory_8x1024.$proc$memory.v:3$3'.
+  created $dff cell `$procdff$106' with positive edge clock.
+Creating register for signal `\routeb_sc_memory_8x1024.\mask' using process `\routeb_sc_memory_8x1024.$proc$memory.v:3$3'.
+  created $dff cell `$procdff$107' with positive edge clock.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\routeb_sc_memory_8x1024.$proc$memory.v:6$21'.
+Removing empty process `routeb_sc_memory_8x1024.$proc$memory.v:6$21'.
+Found and cleaned up 3 empty switches in `\routeb_sc_memory_8x1024.$proc$memory.v:5$5'.
+Removing empty process `routeb_sc_memory_8x1024.$proc$memory.v:5$5'.
+Removing empty process `routeb_sc_memory_8x1024.$proc$memory.v:4$4'.
+Removing empty process `routeb_sc_memory_8x1024.$proc$memory.v:3$3'.
+Cleaned up 4 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+<suppressed ~21 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 10 unused cells and 58 unused wires.
+<suppressed ~12 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module routeb_sc_memory_8x1024...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \routeb_sc_memory_8x1024..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$31.
+    dead port 1/2 on $mux $procmux$33.
+    dead port 1/2 on $mux $procmux$40.
+    dead port 1/2 on $mux $procmux$42.
+    dead port 1/2 on $mux $procmux$49.
+    dead port 1/2 on $mux $procmux$51.
+    dead port 1/2 on $mux $procmux$63.
+    dead port 1/2 on $mux $procmux$69.
+    dead port 1/2 on $mux $procmux$75.
+Removed 9 multiplexer ports.
+<suppressed ~5 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+    Consolidated identical input bits for $mux cell $procmux$29:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$29_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$29_Y [0]
+      New connections: $procmux$29_Y [7:1] = { $procmux$29_Y [0] $procmux$29_Y [0] $procmux$29_Y [0] $procmux$29_Y [0] $procmux$29_Y [0] $procmux$29_Y [0] $procmux$29_Y [0] }
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+    Consolidated identical input bits for $mux cell $procmux$61:
+      Old ports: A=$3$memwr$\mem$memory.v:5$2_EN[7:0]$19, B=8'00000000, Y=$procmux$61_Y
+      New ports: A=$procmux$29_Y [0], B=1'0, Y=$procmux$61_Y [0]
+      New connections: $procmux$61_Y [7:1] = { $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] $procmux$61_Y [0] }
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+    Consolidated identical input bits for $mux cell $procmux$78:
+      Old ports: A=$2$memwr$\mem$memory.v:5$2_EN[7:0]$16, B=8'00000000, Y=$0$memwr$\mem$memory.v:5$2_EN[7:0]$8
+      New ports: A=$procmux$61_Y [0], B=1'0, Y=$0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [0]
+      New connections: $0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [7:1] = { $0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [0] $0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [0] $0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [0] $0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [0] $0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [0] $0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [0] $0$memwr$\mem$memory.v:5$2_EN[7:0]$8 [0] }
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+Performed a total of 3 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \routeb_sc_memory_8x1024..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+2.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+Performed a total of 0 changes.
+
+2.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+
+2.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.6.16. Finished OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \routeb_sc_memory_8x1024..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$96 ($dff) from module routeb_sc_memory_8x1024 (D = $memrd$\mem$memory.v:5$20_DATA, Q = \dout0).
+Adding EN signal on $procdff$95 ($dff) from module routeb_sc_memory_8x1024 (D = $memrd$\mem$memory.v:6$23_DATA, Q = \dout1).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 3 unused cells and 3 unused wires.
+<suppressed ~4 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \routeb_sc_memory_8x1024..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.8.16. Finished OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module routeb_sc_memory_8x1024:
+  created 0 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \routeb_sc_memory_8x1024..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.14.9. Finished OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing routeb_sc_memory_8x1024.mem write port 0.
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\routeb_sc_memory_8x1024': merging output FF to cell.
+Checking read port `\mem'[1] in module `\routeb_sc_memory_8x1024': merging output FF to cell.
+    Write port 0: don't care on collision.
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 2 unused cells and 18 unused wires.
+<suppressed ~3 debug messages>
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory routeb_sc_memory_8x1024.mem by address:
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+<suppressed ~7 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem in module \routeb_sc_memory_8x1024:
+  created 1024 $dff cells and 0 static cells of width 8.
+Extracted data FF from read port 0 of routeb_sc_memory_8x1024.mem: $\mem$rdreg[0]
+Extracted data FF from read port 1 of routeb_sc_memory_8x1024.mem: $\mem$rdreg[1]
+  read interface: 2 $dff and 2046 $mux cells.
+  write interface: 1024 write mux blocks.
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+<suppressed ~22 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \routeb_sc_memory_8x1024..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1027 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+Performed a total of 0 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 1 unused cells and 3084 unused wires.
+<suppressed ~2 debug messages>
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \routeb_sc_memory_8x1024..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1027 debug messages>
+
+2.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+Performed a total of 0 changes.
+
+2.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.19.14. Executing OPT_SHARE pass.
+
+2.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\mem[9]$153 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[9]).
+Adding EN signal on $memory\mem[99]$333 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[99]).
+Adding EN signal on $memory\mem[999]$2133 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[999]).
+Adding EN signal on $memory\mem[998]$2131 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[998]).
+Adding EN signal on $memory\mem[997]$2129 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[997]).
+Adding EN signal on $memory\mem[996]$2127 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[996]).
+Adding EN signal on $memory\mem[995]$2125 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[995]).
+Adding EN signal on $memory\mem[994]$2123 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[994]).
+Adding EN signal on $memory\mem[993]$2121 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[993]).
+Adding EN signal on $memory\mem[992]$2119 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[992]).
+Adding EN signal on $memory\mem[991]$2117 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[991]).
+Adding EN signal on $memory\mem[990]$2115 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[990]).
+Adding EN signal on $memory\mem[98]$331 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[98]).
+Adding EN signal on $memory\mem[989]$2113 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[989]).
+Adding EN signal on $memory\mem[988]$2111 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[988]).
+Adding EN signal on $memory\mem[987]$2109 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[987]).
+Adding EN signal on $memory\mem[986]$2107 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[986]).
+Adding EN signal on $memory\mem[985]$2105 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[985]).
+Adding EN signal on $memory\mem[984]$2103 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[984]).
+Adding EN signal on $memory\mem[983]$2101 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[983]).
+Adding EN signal on $memory\mem[982]$2099 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[982]).
+Adding EN signal on $memory\mem[981]$2097 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[981]).
+Adding EN signal on $memory\mem[980]$2095 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[980]).
+Adding EN signal on $memory\mem[97]$329 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[97]).
+Adding EN signal on $memory\mem[979]$2093 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[979]).
+Adding EN signal on $memory\mem[978]$2091 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[978]).
+Adding EN signal on $memory\mem[977]$2089 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[977]).
+Adding EN signal on $memory\mem[976]$2087 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[976]).
+Adding EN signal on $memory\mem[975]$2085 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[975]).
+Adding EN signal on $memory\mem[974]$2083 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[974]).
+Adding EN signal on $memory\mem[973]$2081 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[973]).
+Adding EN signal on $memory\mem[972]$2079 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[972]).
+Adding EN signal on $memory\mem[971]$2077 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[971]).
+Adding EN signal on $memory\mem[970]$2075 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[970]).
+Adding EN signal on $memory\mem[96]$327 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[96]).
+Adding EN signal on $memory\mem[969]$2073 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[969]).
+Adding EN signal on $memory\mem[968]$2071 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[968]).
+Adding EN signal on $memory\mem[967]$2069 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[967]).
+Adding EN signal on $memory\mem[966]$2067 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[966]).
+Adding EN signal on $memory\mem[965]$2065 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[965]).
+Adding EN signal on $memory\mem[964]$2063 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[964]).
+Adding EN signal on $memory\mem[963]$2061 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[963]).
+Adding EN signal on $memory\mem[962]$2059 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[962]).
+Adding EN signal on $memory\mem[961]$2057 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[961]).
+Adding EN signal on $memory\mem[960]$2055 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[960]).
+Adding EN signal on $memory\mem[95]$325 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[95]).
+Adding EN signal on $memory\mem[959]$2053 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[959]).
+Adding EN signal on $memory\mem[958]$2051 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[958]).
+Adding EN signal on $memory\mem[957]$2049 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[957]).
+Adding EN signal on $memory\mem[956]$2047 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[956]).
+Adding EN signal on $memory\mem[955]$2045 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[955]).
+Adding EN signal on $memory\mem[954]$2043 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[954]).
+Adding EN signal on $memory\mem[953]$2041 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[953]).
+Adding EN signal on $memory\mem[952]$2039 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[952]).
+Adding EN signal on $memory\mem[951]$2037 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[951]).
+Adding EN signal on $memory\mem[950]$2035 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[950]).
+Adding EN signal on $memory\mem[94]$323 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[94]).
+Adding EN signal on $memory\mem[949]$2033 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[949]).
+Adding EN signal on $memory\mem[948]$2031 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[948]).
+Adding EN signal on $memory\mem[947]$2029 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[947]).
+Adding EN signal on $memory\mem[946]$2027 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[946]).
+Adding EN signal on $memory\mem[945]$2025 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[945]).
+Adding EN signal on $memory\mem[944]$2023 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[944]).
+Adding EN signal on $memory\mem[943]$2021 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[943]).
+Adding EN signal on $memory\mem[942]$2019 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[942]).
+Adding EN signal on $memory\mem[941]$2017 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[941]).
+Adding EN signal on $memory\mem[940]$2015 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[940]).
+Adding EN signal on $memory\mem[93]$321 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[93]).
+Adding EN signal on $memory\mem[939]$2013 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[939]).
+Adding EN signal on $memory\mem[938]$2011 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[938]).
+Adding EN signal on $memory\mem[937]$2009 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[937]).
+Adding EN signal on $memory\mem[936]$2007 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[936]).
+Adding EN signal on $memory\mem[935]$2005 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[935]).
+Adding EN signal on $memory\mem[934]$2003 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[934]).
+Adding EN signal on $memory\mem[933]$2001 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[933]).
+Adding EN signal on $memory\mem[932]$1999 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[932]).
+Adding EN signal on $memory\mem[931]$1997 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[931]).
+Adding EN signal on $memory\mem[930]$1995 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[930]).
+Adding EN signal on $memory\mem[92]$319 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[92]).
+Adding EN signal on $memory\mem[929]$1993 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[929]).
+Adding EN signal on $memory\mem[928]$1991 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[928]).
+Adding EN signal on $memory\mem[927]$1989 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[927]).
+Adding EN signal on $memory\mem[926]$1987 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[926]).
+Adding EN signal on $memory\mem[925]$1985 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[925]).
+Adding EN signal on $memory\mem[924]$1983 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[924]).
+Adding EN signal on $memory\mem[923]$1981 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[923]).
+Adding EN signal on $memory\mem[922]$1979 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[922]).
+Adding EN signal on $memory\mem[921]$1977 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[921]).
+Adding EN signal on $memory\mem[920]$1975 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[920]).
+Adding EN signal on $memory\mem[91]$317 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[91]).
+Adding EN signal on $memory\mem[919]$1973 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[919]).
+Adding EN signal on $memory\mem[918]$1971 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[918]).
+Adding EN signal on $memory\mem[917]$1969 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[917]).
+Adding EN signal on $memory\mem[916]$1967 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[916]).
+Adding EN signal on $memory\mem[915]$1965 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[915]).
+Adding EN signal on $memory\mem[914]$1963 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[914]).
+Adding EN signal on $memory\mem[913]$1961 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[913]).
+Adding EN signal on $memory\mem[912]$1959 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[912]).
+Adding EN signal on $memory\mem[911]$1957 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[911]).
+Adding EN signal on $memory\mem[910]$1955 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[910]).
+Adding EN signal on $memory\mem[90]$315 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[90]).
+Adding EN signal on $memory\mem[909]$1953 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[909]).
+Adding EN signal on $memory\mem[908]$1951 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[908]).
+Adding EN signal on $memory\mem[907]$1949 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[907]).
+Adding EN signal on $memory\mem[906]$1947 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[906]).
+Adding EN signal on $memory\mem[905]$1945 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[905]).
+Adding EN signal on $memory\mem[904]$1943 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[904]).
+Adding EN signal on $memory\mem[903]$1941 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[903]).
+Adding EN signal on $memory\mem[902]$1939 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[902]).
+Adding EN signal on $memory\mem[901]$1937 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[901]).
+Adding EN signal on $memory\mem[900]$1935 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[900]).
+Adding EN signal on $memory\mem[8]$151 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[8]).
+Adding EN signal on $memory\mem[89]$313 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[89]).
+Adding EN signal on $memory\mem[899]$1933 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[899]).
+Adding EN signal on $memory\mem[898]$1931 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[898]).
+Adding EN signal on $memory\mem[897]$1929 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[897]).
+Adding EN signal on $memory\mem[896]$1927 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[896]).
+Adding EN signal on $memory\mem[895]$1925 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[895]).
+Adding EN signal on $memory\mem[894]$1923 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[894]).
+Adding EN signal on $memory\mem[893]$1921 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[893]).
+Adding EN signal on $memory\mem[892]$1919 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[892]).
+Adding EN signal on $memory\mem[891]$1917 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[891]).
+Adding EN signal on $memory\mem[890]$1915 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[890]).
+Adding EN signal on $memory\mem[88]$311 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[88]).
+Adding EN signal on $memory\mem[889]$1913 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[889]).
+Adding EN signal on $memory\mem[888]$1911 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[888]).
+Adding EN signal on $memory\mem[887]$1909 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[887]).
+Adding EN signal on $memory\mem[886]$1907 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[886]).
+Adding EN signal on $memory\mem[885]$1905 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[885]).
+Adding EN signal on $memory\mem[884]$1903 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[884]).
+Adding EN signal on $memory\mem[883]$1901 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[883]).
+Adding EN signal on $memory\mem[882]$1899 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[882]).
+Adding EN signal on $memory\mem[881]$1897 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[881]).
+Adding EN signal on $memory\mem[880]$1895 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[880]).
+Adding EN signal on $memory\mem[87]$309 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[87]).
+Adding EN signal on $memory\mem[879]$1893 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[879]).
+Adding EN signal on $memory\mem[878]$1891 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[878]).
+Adding EN signal on $memory\mem[877]$1889 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[877]).
+Adding EN signal on $memory\mem[876]$1887 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[876]).
+Adding EN signal on $memory\mem[875]$1885 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[875]).
+Adding EN signal on $memory\mem[874]$1883 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[874]).
+Adding EN signal on $memory\mem[873]$1881 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[873]).
+Adding EN signal on $memory\mem[872]$1879 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[872]).
+Adding EN signal on $memory\mem[871]$1877 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[871]).
+Adding EN signal on $memory\mem[870]$1875 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[870]).
+Adding EN signal on $memory\mem[86]$307 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[86]).
+Adding EN signal on $memory\mem[869]$1873 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[869]).
+Adding EN signal on $memory\mem[868]$1871 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[868]).
+Adding EN signal on $memory\mem[867]$1869 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[867]).
+Adding EN signal on $memory\mem[866]$1867 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[866]).
+Adding EN signal on $memory\mem[865]$1865 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[865]).
+Adding EN signal on $memory\mem[864]$1863 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[864]).
+Adding EN signal on $memory\mem[863]$1861 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[863]).
+Adding EN signal on $memory\mem[862]$1859 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[862]).
+Adding EN signal on $memory\mem[861]$1857 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[861]).
+Adding EN signal on $memory\mem[860]$1855 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[860]).
+Adding EN signal on $memory\mem[85]$305 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[85]).
+Adding EN signal on $memory\mem[859]$1853 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[859]).
+Adding EN signal on $memory\mem[858]$1851 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[858]).
+Adding EN signal on $memory\mem[857]$1849 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[857]).
+Adding EN signal on $memory\mem[856]$1847 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[856]).
+Adding EN signal on $memory\mem[855]$1845 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[855]).
+Adding EN signal on $memory\mem[854]$1843 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[854]).
+Adding EN signal on $memory\mem[853]$1841 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[853]).
+Adding EN signal on $memory\mem[852]$1839 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[852]).
+Adding EN signal on $memory\mem[851]$1837 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[851]).
+Adding EN signal on $memory\mem[850]$1835 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[850]).
+Adding EN signal on $memory\mem[84]$303 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[84]).
+Adding EN signal on $memory\mem[849]$1833 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[849]).
+Adding EN signal on $memory\mem[848]$1831 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[848]).
+Adding EN signal on $memory\mem[847]$1829 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[847]).
+Adding EN signal on $memory\mem[846]$1827 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[846]).
+Adding EN signal on $memory\mem[845]$1825 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[845]).
+Adding EN signal on $memory\mem[844]$1823 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[844]).
+Adding EN signal on $memory\mem[843]$1821 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[843]).
+Adding EN signal on $memory\mem[842]$1819 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[842]).
+Adding EN signal on $memory\mem[841]$1817 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[841]).
+Adding EN signal on $memory\mem[840]$1815 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[840]).
+Adding EN signal on $memory\mem[83]$301 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[83]).
+Adding EN signal on $memory\mem[839]$1813 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[839]).
+Adding EN signal on $memory\mem[838]$1811 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[838]).
+Adding EN signal on $memory\mem[837]$1809 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[837]).
+Adding EN signal on $memory\mem[836]$1807 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[836]).
+Adding EN signal on $memory\mem[835]$1805 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[835]).
+Adding EN signal on $memory\mem[834]$1803 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[834]).
+Adding EN signal on $memory\mem[833]$1801 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[833]).
+Adding EN signal on $memory\mem[832]$1799 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[832]).
+Adding EN signal on $memory\mem[831]$1797 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[831]).
+Adding EN signal on $memory\mem[830]$1795 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[830]).
+Adding EN signal on $memory\mem[82]$299 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[82]).
+Adding EN signal on $memory\mem[829]$1793 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[829]).
+Adding EN signal on $memory\mem[828]$1791 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[828]).
+Adding EN signal on $memory\mem[827]$1789 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[827]).
+Adding EN signal on $memory\mem[826]$1787 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[826]).
+Adding EN signal on $memory\mem[825]$1785 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[825]).
+Adding EN signal on $memory\mem[824]$1783 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[824]).
+Adding EN signal on $memory\mem[823]$1781 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[823]).
+Adding EN signal on $memory\mem[822]$1779 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[822]).
+Adding EN signal on $memory\mem[821]$1777 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[821]).
+Adding EN signal on $memory\mem[820]$1775 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[820]).
+Adding EN signal on $memory\mem[81]$297 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[81]).
+Adding EN signal on $memory\mem[819]$1773 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[819]).
+Adding EN signal on $memory\mem[818]$1771 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[818]).
+Adding EN signal on $memory\mem[817]$1769 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[817]).
+Adding EN signal on $memory\mem[816]$1767 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[816]).
+Adding EN signal on $memory\mem[815]$1765 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[815]).
+Adding EN signal on $memory\mem[814]$1763 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[814]).
+Adding EN signal on $memory\mem[813]$1761 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[813]).
+Adding EN signal on $memory\mem[812]$1759 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[812]).
+Adding EN signal on $memory\mem[811]$1757 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[811]).
+Adding EN signal on $memory\mem[810]$1755 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[810]).
+Adding EN signal on $memory\mem[80]$295 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[80]).
+Adding EN signal on $memory\mem[809]$1753 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[809]).
+Adding EN signal on $memory\mem[808]$1751 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[808]).
+Adding EN signal on $memory\mem[807]$1749 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[807]).
+Adding EN signal on $memory\mem[806]$1747 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[806]).
+Adding EN signal on $memory\mem[805]$1745 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[805]).
+Adding EN signal on $memory\mem[804]$1743 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[804]).
+Adding EN signal on $memory\mem[803]$1741 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[803]).
+Adding EN signal on $memory\mem[802]$1739 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[802]).
+Adding EN signal on $memory\mem[801]$1737 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[801]).
+Adding EN signal on $memory\mem[800]$1735 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[800]).
+Adding EN signal on $memory\mem[7]$149 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[7]).
+Adding EN signal on $memory\mem[79]$293 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[79]).
+Adding EN signal on $memory\mem[799]$1733 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[799]).
+Adding EN signal on $memory\mem[798]$1731 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[798]).
+Adding EN signal on $memory\mem[797]$1729 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[797]).
+Adding EN signal on $memory\mem[796]$1727 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[796]).
+Adding EN signal on $memory\mem[795]$1725 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[795]).
+Adding EN signal on $memory\mem[794]$1723 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[794]).
+Adding EN signal on $memory\mem[793]$1721 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[793]).
+Adding EN signal on $memory\mem[792]$1719 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[792]).
+Adding EN signal on $memory\mem[791]$1717 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[791]).
+Adding EN signal on $memory\mem[790]$1715 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[790]).
+Adding EN signal on $memory\mem[78]$291 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[78]).
+Adding EN signal on $memory\mem[789]$1713 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[789]).
+Adding EN signal on $memory\mem[788]$1711 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[788]).
+Adding EN signal on $memory\mem[787]$1709 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[787]).
+Adding EN signal on $memory\mem[786]$1707 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[786]).
+Adding EN signal on $memory\mem[785]$1705 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[785]).
+Adding EN signal on $memory\mem[784]$1703 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[784]).
+Adding EN signal on $memory\mem[783]$1701 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[783]).
+Adding EN signal on $memory\mem[782]$1699 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[782]).
+Adding EN signal on $memory\mem[781]$1697 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[781]).
+Adding EN signal on $memory\mem[780]$1695 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[780]).
+Adding EN signal on $memory\mem[77]$289 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[77]).
+Adding EN signal on $memory\mem[779]$1693 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[779]).
+Adding EN signal on $memory\mem[778]$1691 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[778]).
+Adding EN signal on $memory\mem[777]$1689 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[777]).
+Adding EN signal on $memory\mem[776]$1687 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[776]).
+Adding EN signal on $memory\mem[775]$1685 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[775]).
+Adding EN signal on $memory\mem[774]$1683 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[774]).
+Adding EN signal on $memory\mem[773]$1681 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[773]).
+Adding EN signal on $memory\mem[772]$1679 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[772]).
+Adding EN signal on $memory\mem[771]$1677 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[771]).
+Adding EN signal on $memory\mem[770]$1675 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[770]).
+Adding EN signal on $memory\mem[76]$287 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[76]).
+Adding EN signal on $memory\mem[769]$1673 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[769]).
+Adding EN signal on $memory\mem[768]$1671 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[768]).
+Adding EN signal on $memory\mem[767]$1669 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[767]).
+Adding EN signal on $memory\mem[766]$1667 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[766]).
+Adding EN signal on $memory\mem[765]$1665 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[765]).
+Adding EN signal on $memory\mem[764]$1663 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[764]).
+Adding EN signal on $memory\mem[763]$1661 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[763]).
+Adding EN signal on $memory\mem[762]$1659 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[762]).
+Adding EN signal on $memory\mem[761]$1657 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[761]).
+Adding EN signal on $memory\mem[760]$1655 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[760]).
+Adding EN signal on $memory\mem[75]$285 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[75]).
+Adding EN signal on $memory\mem[759]$1653 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[759]).
+Adding EN signal on $memory\mem[758]$1651 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[758]).
+Adding EN signal on $memory\mem[757]$1649 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[757]).
+Adding EN signal on $memory\mem[756]$1647 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[756]).
+Adding EN signal on $memory\mem[755]$1645 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[755]).
+Adding EN signal on $memory\mem[754]$1643 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[754]).
+Adding EN signal on $memory\mem[753]$1641 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[753]).
+Adding EN signal on $memory\mem[752]$1639 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[752]).
+Adding EN signal on $memory\mem[751]$1637 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[751]).
+Adding EN signal on $memory\mem[750]$1635 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[750]).
+Adding EN signal on $memory\mem[74]$283 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[74]).
+Adding EN signal on $memory\mem[749]$1633 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[749]).
+Adding EN signal on $memory\mem[748]$1631 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[748]).
+Adding EN signal on $memory\mem[747]$1629 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[747]).
+Adding EN signal on $memory\mem[746]$1627 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[746]).
+Adding EN signal on $memory\mem[745]$1625 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[745]).
+Adding EN signal on $memory\mem[744]$1623 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[744]).
+Adding EN signal on $memory\mem[743]$1621 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[743]).
+Adding EN signal on $memory\mem[742]$1619 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[742]).
+Adding EN signal on $memory\mem[741]$1617 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[741]).
+Adding EN signal on $memory\mem[740]$1615 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[740]).
+Adding EN signal on $memory\mem[73]$281 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[73]).
+Adding EN signal on $memory\mem[739]$1613 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[739]).
+Adding EN signal on $memory\mem[738]$1611 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[738]).
+Adding EN signal on $memory\mem[737]$1609 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[737]).
+Adding EN signal on $memory\mem[736]$1607 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[736]).
+Adding EN signal on $memory\mem[735]$1605 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[735]).
+Adding EN signal on $memory\mem[734]$1603 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[734]).
+Adding EN signal on $memory\mem[733]$1601 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[733]).
+Adding EN signal on $memory\mem[732]$1599 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[732]).
+Adding EN signal on $memory\mem[731]$1597 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[731]).
+Adding EN signal on $memory\mem[730]$1595 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[730]).
+Adding EN signal on $memory\mem[72]$279 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[72]).
+Adding EN signal on $memory\mem[729]$1593 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[729]).
+Adding EN signal on $memory\mem[728]$1591 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[728]).
+Adding EN signal on $memory\mem[727]$1589 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[727]).
+Adding EN signal on $memory\mem[726]$1587 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[726]).
+Adding EN signal on $memory\mem[725]$1585 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[725]).
+Adding EN signal on $memory\mem[724]$1583 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[724]).
+Adding EN signal on $memory\mem[723]$1581 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[723]).
+Adding EN signal on $memory\mem[722]$1579 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[722]).
+Adding EN signal on $memory\mem[721]$1577 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[721]).
+Adding EN signal on $memory\mem[720]$1575 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[720]).
+Adding EN signal on $memory\mem[71]$277 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[71]).
+Adding EN signal on $memory\mem[719]$1573 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[719]).
+Adding EN signal on $memory\mem[718]$1571 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[718]).
+Adding EN signal on $memory\mem[717]$1569 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[717]).
+Adding EN signal on $memory\mem[716]$1567 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[716]).
+Adding EN signal on $memory\mem[715]$1565 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[715]).
+Adding EN signal on $memory\mem[714]$1563 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[714]).
+Adding EN signal on $memory\mem[713]$1561 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[713]).
+Adding EN signal on $memory\mem[712]$1559 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[712]).
+Adding EN signal on $memory\mem[711]$1557 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[711]).
+Adding EN signal on $memory\mem[710]$1555 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[710]).
+Adding EN signal on $memory\mem[70]$275 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[70]).
+Adding EN signal on $memory\mem[709]$1553 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[709]).
+Adding EN signal on $memory\mem[708]$1551 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[708]).
+Adding EN signal on $memory\mem[707]$1549 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[707]).
+Adding EN signal on $memory\mem[706]$1547 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[706]).
+Adding EN signal on $memory\mem[705]$1545 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[705]).
+Adding EN signal on $memory\mem[704]$1543 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[704]).
+Adding EN signal on $memory\mem[703]$1541 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[703]).
+Adding EN signal on $memory\mem[702]$1539 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[702]).
+Adding EN signal on $memory\mem[701]$1537 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[701]).
+Adding EN signal on $memory\mem[700]$1535 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[700]).
+Adding EN signal on $memory\mem[6]$147 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[6]).
+Adding EN signal on $memory\mem[69]$273 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[69]).
+Adding EN signal on $memory\mem[699]$1533 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[699]).
+Adding EN signal on $memory\mem[698]$1531 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[698]).
+Adding EN signal on $memory\mem[697]$1529 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[697]).
+Adding EN signal on $memory\mem[696]$1527 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[696]).
+Adding EN signal on $memory\mem[695]$1525 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[695]).
+Adding EN signal on $memory\mem[694]$1523 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[694]).
+Adding EN signal on $memory\mem[693]$1521 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[693]).
+Adding EN signal on $memory\mem[692]$1519 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[692]).
+Adding EN signal on $memory\mem[691]$1517 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[691]).
+Adding EN signal on $memory\mem[690]$1515 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[690]).
+Adding EN signal on $memory\mem[68]$271 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[68]).
+Adding EN signal on $memory\mem[689]$1513 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[689]).
+Adding EN signal on $memory\mem[688]$1511 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[688]).
+Adding EN signal on $memory\mem[687]$1509 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[687]).
+Adding EN signal on $memory\mem[686]$1507 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[686]).
+Adding EN signal on $memory\mem[685]$1505 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[685]).
+Adding EN signal on $memory\mem[684]$1503 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[684]).
+Adding EN signal on $memory\mem[683]$1501 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[683]).
+Adding EN signal on $memory\mem[682]$1499 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[682]).
+Adding EN signal on $memory\mem[681]$1497 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[681]).
+Adding EN signal on $memory\mem[680]$1495 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[680]).
+Adding EN signal on $memory\mem[67]$269 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[67]).
+Adding EN signal on $memory\mem[679]$1493 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[679]).
+Adding EN signal on $memory\mem[678]$1491 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[678]).
+Adding EN signal on $memory\mem[677]$1489 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[677]).
+Adding EN signal on $memory\mem[676]$1487 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[676]).
+Adding EN signal on $memory\mem[675]$1485 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[675]).
+Adding EN signal on $memory\mem[674]$1483 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[674]).
+Adding EN signal on $memory\mem[673]$1481 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[673]).
+Adding EN signal on $memory\mem[672]$1479 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[672]).
+Adding EN signal on $memory\mem[671]$1477 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[671]).
+Adding EN signal on $memory\mem[670]$1475 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[670]).
+Adding EN signal on $memory\mem[66]$267 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[66]).
+Adding EN signal on $memory\mem[669]$1473 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[669]).
+Adding EN signal on $memory\mem[668]$1471 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[668]).
+Adding EN signal on $memory\mem[667]$1469 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[667]).
+Adding EN signal on $memory\mem[666]$1467 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[666]).
+Adding EN signal on $memory\mem[665]$1465 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[665]).
+Adding EN signal on $memory\mem[664]$1463 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[664]).
+Adding EN signal on $memory\mem[663]$1461 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[663]).
+Adding EN signal on $memory\mem[662]$1459 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[662]).
+Adding EN signal on $memory\mem[661]$1457 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[661]).
+Adding EN signal on $memory\mem[660]$1455 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[660]).
+Adding EN signal on $memory\mem[65]$265 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[65]).
+Adding EN signal on $memory\mem[659]$1453 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[659]).
+Adding EN signal on $memory\mem[658]$1451 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[658]).
+Adding EN signal on $memory\mem[657]$1449 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[657]).
+Adding EN signal on $memory\mem[656]$1447 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[656]).
+Adding EN signal on $memory\mem[655]$1445 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[655]).
+Adding EN signal on $memory\mem[654]$1443 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[654]).
+Adding EN signal on $memory\mem[653]$1441 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[653]).
+Adding EN signal on $memory\mem[652]$1439 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[652]).
+Adding EN signal on $memory\mem[651]$1437 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[651]).
+Adding EN signal on $memory\mem[650]$1435 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[650]).
+Adding EN signal on $memory\mem[64]$263 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[64]).
+Adding EN signal on $memory\mem[649]$1433 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[649]).
+Adding EN signal on $memory\mem[648]$1431 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[648]).
+Adding EN signal on $memory\mem[647]$1429 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[647]).
+Adding EN signal on $memory\mem[646]$1427 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[646]).
+Adding EN signal on $memory\mem[645]$1425 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[645]).
+Adding EN signal on $memory\mem[644]$1423 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[644]).
+Adding EN signal on $memory\mem[643]$1421 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[643]).
+Adding EN signal on $memory\mem[642]$1419 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[642]).
+Adding EN signal on $memory\mem[641]$1417 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[641]).
+Adding EN signal on $memory\mem[640]$1415 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[640]).
+Adding EN signal on $memory\mem[63]$261 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[63]).
+Adding EN signal on $memory\mem[639]$1413 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[639]).
+Adding EN signal on $memory\mem[638]$1411 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[638]).
+Adding EN signal on $memory\mem[637]$1409 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[637]).
+Adding EN signal on $memory\mem[636]$1407 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[636]).
+Adding EN signal on $memory\mem[635]$1405 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[635]).
+Adding EN signal on $memory\mem[634]$1403 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[634]).
+Adding EN signal on $memory\mem[633]$1401 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[633]).
+Adding EN signal on $memory\mem[632]$1399 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[632]).
+Adding EN signal on $memory\mem[631]$1397 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[631]).
+Adding EN signal on $memory\mem[630]$1395 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[630]).
+Adding EN signal on $memory\mem[62]$259 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[62]).
+Adding EN signal on $memory\mem[629]$1393 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[629]).
+Adding EN signal on $memory\mem[628]$1391 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[628]).
+Adding EN signal on $memory\mem[627]$1389 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[627]).
+Adding EN signal on $memory\mem[626]$1387 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[626]).
+Adding EN signal on $memory\mem[625]$1385 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[625]).
+Adding EN signal on $memory\mem[624]$1383 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[624]).
+Adding EN signal on $memory\mem[623]$1381 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[623]).
+Adding EN signal on $memory\mem[622]$1379 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[622]).
+Adding EN signal on $memory\mem[621]$1377 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[621]).
+Adding EN signal on $memory\mem[620]$1375 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[620]).
+Adding EN signal on $memory\mem[61]$257 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[61]).
+Adding EN signal on $memory\mem[619]$1373 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[619]).
+Adding EN signal on $memory\mem[618]$1371 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[618]).
+Adding EN signal on $memory\mem[617]$1369 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[617]).
+Adding EN signal on $memory\mem[616]$1367 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[616]).
+Adding EN signal on $memory\mem[615]$1365 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[615]).
+Adding EN signal on $memory\mem[614]$1363 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[614]).
+Adding EN signal on $memory\mem[613]$1361 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[613]).
+Adding EN signal on $memory\mem[612]$1359 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[612]).
+Adding EN signal on $memory\mem[611]$1357 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[611]).
+Adding EN signal on $memory\mem[610]$1355 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[610]).
+Adding EN signal on $memory\mem[60]$255 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[60]).
+Adding EN signal on $memory\mem[609]$1353 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[609]).
+Adding EN signal on $memory\mem[608]$1351 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[608]).
+Adding EN signal on $memory\mem[607]$1349 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[607]).
+Adding EN signal on $memory\mem[606]$1347 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[606]).
+Adding EN signal on $memory\mem[605]$1345 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[605]).
+Adding EN signal on $memory\mem[604]$1343 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[604]).
+Adding EN signal on $memory\mem[603]$1341 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[603]).
+Adding EN signal on $memory\mem[602]$1339 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[602]).
+Adding EN signal on $memory\mem[601]$1337 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[601]).
+Adding EN signal on $memory\mem[600]$1335 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[600]).
+Adding EN signal on $memory\mem[5]$145 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[5]).
+Adding EN signal on $memory\mem[59]$253 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[59]).
+Adding EN signal on $memory\mem[599]$1333 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[599]).
+Adding EN signal on $memory\mem[598]$1331 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[598]).
+Adding EN signal on $memory\mem[597]$1329 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[597]).
+Adding EN signal on $memory\mem[596]$1327 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[596]).
+Adding EN signal on $memory\mem[595]$1325 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[595]).
+Adding EN signal on $memory\mem[594]$1323 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[594]).
+Adding EN signal on $memory\mem[593]$1321 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[593]).
+Adding EN signal on $memory\mem[592]$1319 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[592]).
+Adding EN signal on $memory\mem[591]$1317 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[591]).
+Adding EN signal on $memory\mem[590]$1315 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[590]).
+Adding EN signal on $memory\mem[58]$251 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[58]).
+Adding EN signal on $memory\mem[589]$1313 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[589]).
+Adding EN signal on $memory\mem[588]$1311 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[588]).
+Adding EN signal on $memory\mem[587]$1309 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[587]).
+Adding EN signal on $memory\mem[586]$1307 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[586]).
+Adding EN signal on $memory\mem[585]$1305 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[585]).
+Adding EN signal on $memory\mem[584]$1303 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[584]).
+Adding EN signal on $memory\mem[583]$1301 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[583]).
+Adding EN signal on $memory\mem[582]$1299 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[582]).
+Adding EN signal on $memory\mem[581]$1297 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[581]).
+Adding EN signal on $memory\mem[580]$1295 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[580]).
+Adding EN signal on $memory\mem[57]$249 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[57]).
+Adding EN signal on $memory\mem[579]$1293 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[579]).
+Adding EN signal on $memory\mem[578]$1291 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[578]).
+Adding EN signal on $memory\mem[577]$1289 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[577]).
+Adding EN signal on $memory\mem[576]$1287 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[576]).
+Adding EN signal on $memory\mem[575]$1285 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[575]).
+Adding EN signal on $memory\mem[574]$1283 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[574]).
+Adding EN signal on $memory\mem[573]$1281 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[573]).
+Adding EN signal on $memory\mem[572]$1279 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[572]).
+Adding EN signal on $memory\mem[571]$1277 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[571]).
+Adding EN signal on $memory\mem[570]$1275 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[570]).
+Adding EN signal on $memory\mem[56]$247 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[56]).
+Adding EN signal on $memory\mem[569]$1273 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[569]).
+Adding EN signal on $memory\mem[568]$1271 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[568]).
+Adding EN signal on $memory\mem[567]$1269 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[567]).
+Adding EN signal on $memory\mem[566]$1267 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[566]).
+Adding EN signal on $memory\mem[565]$1265 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[565]).
+Adding EN signal on $memory\mem[564]$1263 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[564]).
+Adding EN signal on $memory\mem[563]$1261 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[563]).
+Adding EN signal on $memory\mem[562]$1259 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[562]).
+Adding EN signal on $memory\mem[561]$1257 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[561]).
+Adding EN signal on $memory\mem[560]$1255 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[560]).
+Adding EN signal on $memory\mem[55]$245 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[55]).
+Adding EN signal on $memory\mem[559]$1253 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[559]).
+Adding EN signal on $memory\mem[558]$1251 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[558]).
+Adding EN signal on $memory\mem[557]$1249 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[557]).
+Adding EN signal on $memory\mem[556]$1247 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[556]).
+Adding EN signal on $memory\mem[555]$1245 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[555]).
+Adding EN signal on $memory\mem[554]$1243 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[554]).
+Adding EN signal on $memory\mem[553]$1241 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[553]).
+Adding EN signal on $memory\mem[552]$1239 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[552]).
+Adding EN signal on $memory\mem[551]$1237 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[551]).
+Adding EN signal on $memory\mem[550]$1235 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[550]).
+Adding EN signal on $memory\mem[54]$243 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[54]).
+Adding EN signal on $memory\mem[549]$1233 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[549]).
+Adding EN signal on $memory\mem[548]$1231 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[548]).
+Adding EN signal on $memory\mem[547]$1229 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[547]).
+Adding EN signal on $memory\mem[546]$1227 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[546]).
+Adding EN signal on $memory\mem[545]$1225 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[545]).
+Adding EN signal on $memory\mem[544]$1223 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[544]).
+Adding EN signal on $memory\mem[543]$1221 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[543]).
+Adding EN signal on $memory\mem[542]$1219 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[542]).
+Adding EN signal on $memory\mem[541]$1217 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[541]).
+Adding EN signal on $memory\mem[540]$1215 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[540]).
+Adding EN signal on $memory\mem[53]$241 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[53]).
+Adding EN signal on $memory\mem[539]$1213 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[539]).
+Adding EN signal on $memory\mem[538]$1211 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[538]).
+Adding EN signal on $memory\mem[537]$1209 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[537]).
+Adding EN signal on $memory\mem[536]$1207 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[536]).
+Adding EN signal on $memory\mem[535]$1205 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[535]).
+Adding EN signal on $memory\mem[534]$1203 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[534]).
+Adding EN signal on $memory\mem[533]$1201 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[533]).
+Adding EN signal on $memory\mem[532]$1199 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[532]).
+Adding EN signal on $memory\mem[531]$1197 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[531]).
+Adding EN signal on $memory\mem[530]$1195 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[530]).
+Adding EN signal on $memory\mem[52]$239 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[52]).
+Adding EN signal on $memory\mem[529]$1193 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[529]).
+Adding EN signal on $memory\mem[528]$1191 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[528]).
+Adding EN signal on $memory\mem[527]$1189 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[527]).
+Adding EN signal on $memory\mem[526]$1187 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[526]).
+Adding EN signal on $memory\mem[525]$1185 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[525]).
+Adding EN signal on $memory\mem[524]$1183 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[524]).
+Adding EN signal on $memory\mem[523]$1181 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[523]).
+Adding EN signal on $memory\mem[522]$1179 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[522]).
+Adding EN signal on $memory\mem[521]$1177 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[521]).
+Adding EN signal on $memory\mem[520]$1175 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[520]).
+Adding EN signal on $memory\mem[51]$237 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[51]).
+Adding EN signal on $memory\mem[519]$1173 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[519]).
+Adding EN signal on $memory\mem[518]$1171 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[518]).
+Adding EN signal on $memory\mem[517]$1169 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[517]).
+Adding EN signal on $memory\mem[516]$1167 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[516]).
+Adding EN signal on $memory\mem[515]$1165 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[515]).
+Adding EN signal on $memory\mem[514]$1163 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[514]).
+Adding EN signal on $memory\mem[513]$1161 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[513]).
+Adding EN signal on $memory\mem[512]$1159 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[512]).
+Adding EN signal on $memory\mem[511]$1157 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[511]).
+Adding EN signal on $memory\mem[510]$1155 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[510]).
+Adding EN signal on $memory\mem[50]$235 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[50]).
+Adding EN signal on $memory\mem[509]$1153 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[509]).
+Adding EN signal on $memory\mem[508]$1151 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[508]).
+Adding EN signal on $memory\mem[507]$1149 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[507]).
+Adding EN signal on $memory\mem[506]$1147 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[506]).
+Adding EN signal on $memory\mem[505]$1145 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[505]).
+Adding EN signal on $memory\mem[504]$1143 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[504]).
+Adding EN signal on $memory\mem[503]$1141 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[503]).
+Adding EN signal on $memory\mem[502]$1139 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[502]).
+Adding EN signal on $memory\mem[501]$1137 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[501]).
+Adding EN signal on $memory\mem[500]$1135 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[500]).
+Adding EN signal on $memory\mem[4]$143 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[4]).
+Adding EN signal on $memory\mem[49]$233 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[49]).
+Adding EN signal on $memory\mem[499]$1133 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[499]).
+Adding EN signal on $memory\mem[498]$1131 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[498]).
+Adding EN signal on $memory\mem[497]$1129 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[497]).
+Adding EN signal on $memory\mem[496]$1127 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[496]).
+Adding EN signal on $memory\mem[495]$1125 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[495]).
+Adding EN signal on $memory\mem[494]$1123 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[494]).
+Adding EN signal on $memory\mem[493]$1121 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[493]).
+Adding EN signal on $memory\mem[492]$1119 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[492]).
+Adding EN signal on $memory\mem[491]$1117 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[491]).
+Adding EN signal on $memory\mem[490]$1115 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[490]).
+Adding EN signal on $memory\mem[48]$231 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[48]).
+Adding EN signal on $memory\mem[489]$1113 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[489]).
+Adding EN signal on $memory\mem[488]$1111 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[488]).
+Adding EN signal on $memory\mem[487]$1109 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[487]).
+Adding EN signal on $memory\mem[486]$1107 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[486]).
+Adding EN signal on $memory\mem[485]$1105 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[485]).
+Adding EN signal on $memory\mem[484]$1103 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[484]).
+Adding EN signal on $memory\mem[483]$1101 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[483]).
+Adding EN signal on $memory\mem[482]$1099 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[482]).
+Adding EN signal on $memory\mem[481]$1097 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[481]).
+Adding EN signal on $memory\mem[480]$1095 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[480]).
+Adding EN signal on $memory\mem[47]$229 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[47]).
+Adding EN signal on $memory\mem[479]$1093 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[479]).
+Adding EN signal on $memory\mem[478]$1091 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[478]).
+Adding EN signal on $memory\mem[477]$1089 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[477]).
+Adding EN signal on $memory\mem[476]$1087 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[476]).
+Adding EN signal on $memory\mem[475]$1085 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[475]).
+Adding EN signal on $memory\mem[474]$1083 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[474]).
+Adding EN signal on $memory\mem[473]$1081 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[473]).
+Adding EN signal on $memory\mem[472]$1079 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[472]).
+Adding EN signal on $memory\mem[471]$1077 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[471]).
+Adding EN signal on $memory\mem[470]$1075 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[470]).
+Adding EN signal on $memory\mem[46]$227 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[46]).
+Adding EN signal on $memory\mem[469]$1073 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[469]).
+Adding EN signal on $memory\mem[468]$1071 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[468]).
+Adding EN signal on $memory\mem[467]$1069 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[467]).
+Adding EN signal on $memory\mem[466]$1067 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[466]).
+Adding EN signal on $memory\mem[465]$1065 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[465]).
+Adding EN signal on $memory\mem[464]$1063 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[464]).
+Adding EN signal on $memory\mem[463]$1061 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[463]).
+Adding EN signal on $memory\mem[462]$1059 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[462]).
+Adding EN signal on $memory\mem[461]$1057 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[461]).
+Adding EN signal on $memory\mem[460]$1055 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[460]).
+Adding EN signal on $memory\mem[45]$225 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[45]).
+Adding EN signal on $memory\mem[459]$1053 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[459]).
+Adding EN signal on $memory\mem[458]$1051 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[458]).
+Adding EN signal on $memory\mem[457]$1049 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[457]).
+Adding EN signal on $memory\mem[456]$1047 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[456]).
+Adding EN signal on $memory\mem[455]$1045 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[455]).
+Adding EN signal on $memory\mem[454]$1043 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[454]).
+Adding EN signal on $memory\mem[453]$1041 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[453]).
+Adding EN signal on $memory\mem[452]$1039 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[452]).
+Adding EN signal on $memory\mem[451]$1037 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[451]).
+Adding EN signal on $memory\mem[450]$1035 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[450]).
+Adding EN signal on $memory\mem[44]$223 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[44]).
+Adding EN signal on $memory\mem[449]$1033 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[449]).
+Adding EN signal on $memory\mem[448]$1031 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[448]).
+Adding EN signal on $memory\mem[447]$1029 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[447]).
+Adding EN signal on $memory\mem[446]$1027 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[446]).
+Adding EN signal on $memory\mem[445]$1025 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[445]).
+Adding EN signal on $memory\mem[444]$1023 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[444]).
+Adding EN signal on $memory\mem[443]$1021 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[443]).
+Adding EN signal on $memory\mem[442]$1019 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[442]).
+Adding EN signal on $memory\mem[441]$1017 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[441]).
+Adding EN signal on $memory\mem[440]$1015 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[440]).
+Adding EN signal on $memory\mem[43]$221 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[43]).
+Adding EN signal on $memory\mem[439]$1013 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[439]).
+Adding EN signal on $memory\mem[438]$1011 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[438]).
+Adding EN signal on $memory\mem[437]$1009 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[437]).
+Adding EN signal on $memory\mem[436]$1007 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[436]).
+Adding EN signal on $memory\mem[435]$1005 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[435]).
+Adding EN signal on $memory\mem[434]$1003 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[434]).
+Adding EN signal on $memory\mem[433]$1001 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[433]).
+Adding EN signal on $memory\mem[432]$999 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[432]).
+Adding EN signal on $memory\mem[431]$997 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[431]).
+Adding EN signal on $memory\mem[430]$995 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[430]).
+Adding EN signal on $memory\mem[42]$219 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[42]).
+Adding EN signal on $memory\mem[429]$993 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[429]).
+Adding EN signal on $memory\mem[428]$991 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[428]).
+Adding EN signal on $memory\mem[427]$989 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[427]).
+Adding EN signal on $memory\mem[426]$987 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[426]).
+Adding EN signal on $memory\mem[425]$985 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[425]).
+Adding EN signal on $memory\mem[424]$983 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[424]).
+Adding EN signal on $memory\mem[423]$981 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[423]).
+Adding EN signal on $memory\mem[422]$979 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[422]).
+Adding EN signal on $memory\mem[421]$977 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[421]).
+Adding EN signal on $memory\mem[420]$975 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[420]).
+Adding EN signal on $memory\mem[41]$217 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[41]).
+Adding EN signal on $memory\mem[419]$973 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[419]).
+Adding EN signal on $memory\mem[418]$971 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[418]).
+Adding EN signal on $memory\mem[417]$969 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[417]).
+Adding EN signal on $memory\mem[416]$967 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[416]).
+Adding EN signal on $memory\mem[415]$965 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[415]).
+Adding EN signal on $memory\mem[414]$963 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[414]).
+Adding EN signal on $memory\mem[413]$961 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[413]).
+Adding EN signal on $memory\mem[412]$959 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[412]).
+Adding EN signal on $memory\mem[411]$957 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[411]).
+Adding EN signal on $memory\mem[410]$955 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[410]).
+Adding EN signal on $memory\mem[40]$215 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[40]).
+Adding EN signal on $memory\mem[409]$953 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[409]).
+Adding EN signal on $memory\mem[408]$951 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[408]).
+Adding EN signal on $memory\mem[407]$949 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[407]).
+Adding EN signal on $memory\mem[406]$947 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[406]).
+Adding EN signal on $memory\mem[405]$945 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[405]).
+Adding EN signal on $memory\mem[404]$943 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[404]).
+Adding EN signal on $memory\mem[403]$941 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[403]).
+Adding EN signal on $memory\mem[402]$939 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[402]).
+Adding EN signal on $memory\mem[401]$937 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[401]).
+Adding EN signal on $memory\mem[400]$935 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[400]).
+Adding EN signal on $memory\mem[3]$141 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[3]).
+Adding EN signal on $memory\mem[39]$213 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[39]).
+Adding EN signal on $memory\mem[399]$933 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[399]).
+Adding EN signal on $memory\mem[398]$931 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[398]).
+Adding EN signal on $memory\mem[397]$929 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[397]).
+Adding EN signal on $memory\mem[396]$927 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[396]).
+Adding EN signal on $memory\mem[395]$925 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[395]).
+Adding EN signal on $memory\mem[394]$923 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[394]).
+Adding EN signal on $memory\mem[393]$921 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[393]).
+Adding EN signal on $memory\mem[392]$919 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[392]).
+Adding EN signal on $memory\mem[391]$917 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[391]).
+Adding EN signal on $memory\mem[390]$915 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[390]).
+Adding EN signal on $memory\mem[38]$211 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[38]).
+Adding EN signal on $memory\mem[389]$913 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[389]).
+Adding EN signal on $memory\mem[388]$911 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[388]).
+Adding EN signal on $memory\mem[387]$909 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[387]).
+Adding EN signal on $memory\mem[386]$907 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[386]).
+Adding EN signal on $memory\mem[385]$905 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[385]).
+Adding EN signal on $memory\mem[384]$903 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[384]).
+Adding EN signal on $memory\mem[383]$901 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[383]).
+Adding EN signal on $memory\mem[382]$899 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[382]).
+Adding EN signal on $memory\mem[381]$897 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[381]).
+Adding EN signal on $memory\mem[380]$895 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[380]).
+Adding EN signal on $memory\mem[37]$209 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[37]).
+Adding EN signal on $memory\mem[379]$893 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[379]).
+Adding EN signal on $memory\mem[378]$891 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[378]).
+Adding EN signal on $memory\mem[377]$889 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[377]).
+Adding EN signal on $memory\mem[376]$887 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[376]).
+Adding EN signal on $memory\mem[375]$885 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[375]).
+Adding EN signal on $memory\mem[374]$883 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[374]).
+Adding EN signal on $memory\mem[373]$881 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[373]).
+Adding EN signal on $memory\mem[372]$879 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[372]).
+Adding EN signal on $memory\mem[371]$877 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[371]).
+Adding EN signal on $memory\mem[370]$875 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[370]).
+Adding EN signal on $memory\mem[36]$207 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[36]).
+Adding EN signal on $memory\mem[369]$873 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[369]).
+Adding EN signal on $memory\mem[368]$871 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[368]).
+Adding EN signal on $memory\mem[367]$869 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[367]).
+Adding EN signal on $memory\mem[366]$867 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[366]).
+Adding EN signal on $memory\mem[365]$865 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[365]).
+Adding EN signal on $memory\mem[364]$863 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[364]).
+Adding EN signal on $memory\mem[363]$861 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[363]).
+Adding EN signal on $memory\mem[362]$859 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[362]).
+Adding EN signal on $memory\mem[361]$857 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[361]).
+Adding EN signal on $memory\mem[360]$855 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[360]).
+Adding EN signal on $memory\mem[35]$205 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[35]).
+Adding EN signal on $memory\mem[359]$853 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[359]).
+Adding EN signal on $memory\mem[358]$851 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[358]).
+Adding EN signal on $memory\mem[357]$849 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[357]).
+Adding EN signal on $memory\mem[356]$847 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[356]).
+Adding EN signal on $memory\mem[355]$845 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[355]).
+Adding EN signal on $memory\mem[354]$843 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[354]).
+Adding EN signal on $memory\mem[353]$841 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[353]).
+Adding EN signal on $memory\mem[352]$839 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[352]).
+Adding EN signal on $memory\mem[351]$837 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[351]).
+Adding EN signal on $memory\mem[350]$835 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[350]).
+Adding EN signal on $memory\mem[34]$203 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[34]).
+Adding EN signal on $memory\mem[349]$833 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[349]).
+Adding EN signal on $memory\mem[348]$831 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[348]).
+Adding EN signal on $memory\mem[347]$829 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[347]).
+Adding EN signal on $memory\mem[346]$827 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[346]).
+Adding EN signal on $memory\mem[345]$825 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[345]).
+Adding EN signal on $memory\mem[344]$823 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[344]).
+Adding EN signal on $memory\mem[343]$821 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[343]).
+Adding EN signal on $memory\mem[342]$819 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[342]).
+Adding EN signal on $memory\mem[341]$817 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[341]).
+Adding EN signal on $memory\mem[340]$815 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[340]).
+Adding EN signal on $memory\mem[33]$201 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[33]).
+Adding EN signal on $memory\mem[339]$813 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[339]).
+Adding EN signal on $memory\mem[338]$811 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[338]).
+Adding EN signal on $memory\mem[337]$809 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[337]).
+Adding EN signal on $memory\mem[336]$807 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[336]).
+Adding EN signal on $memory\mem[335]$805 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[335]).
+Adding EN signal on $memory\mem[334]$803 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[334]).
+Adding EN signal on $memory\mem[333]$801 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[333]).
+Adding EN signal on $memory\mem[332]$799 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[332]).
+Adding EN signal on $memory\mem[331]$797 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[331]).
+Adding EN signal on $memory\mem[330]$795 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[330]).
+Adding EN signal on $memory\mem[32]$199 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[32]).
+Adding EN signal on $memory\mem[329]$793 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[329]).
+Adding EN signal on $memory\mem[328]$791 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[328]).
+Adding EN signal on $memory\mem[327]$789 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[327]).
+Adding EN signal on $memory\mem[326]$787 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[326]).
+Adding EN signal on $memory\mem[325]$785 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[325]).
+Adding EN signal on $memory\mem[324]$783 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[324]).
+Adding EN signal on $memory\mem[323]$781 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[323]).
+Adding EN signal on $memory\mem[322]$779 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[322]).
+Adding EN signal on $memory\mem[321]$777 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[321]).
+Adding EN signal on $memory\mem[320]$775 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[320]).
+Adding EN signal on $memory\mem[31]$197 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[31]).
+Adding EN signal on $memory\mem[319]$773 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[319]).
+Adding EN signal on $memory\mem[318]$771 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[318]).
+Adding EN signal on $memory\mem[317]$769 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[317]).
+Adding EN signal on $memory\mem[316]$767 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[316]).
+Adding EN signal on $memory\mem[315]$765 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[315]).
+Adding EN signal on $memory\mem[314]$763 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[314]).
+Adding EN signal on $memory\mem[313]$761 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[313]).
+Adding EN signal on $memory\mem[312]$759 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[312]).
+Adding EN signal on $memory\mem[311]$757 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[311]).
+Adding EN signal on $memory\mem[310]$755 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[310]).
+Adding EN signal on $memory\mem[30]$195 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[30]).
+Adding EN signal on $memory\mem[309]$753 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[309]).
+Adding EN signal on $memory\mem[308]$751 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[308]).
+Adding EN signal on $memory\mem[307]$749 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[307]).
+Adding EN signal on $memory\mem[306]$747 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[306]).
+Adding EN signal on $memory\mem[305]$745 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[305]).
+Adding EN signal on $memory\mem[304]$743 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[304]).
+Adding EN signal on $memory\mem[303]$741 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[303]).
+Adding EN signal on $memory\mem[302]$739 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[302]).
+Adding EN signal on $memory\mem[301]$737 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[301]).
+Adding EN signal on $memory\mem[300]$735 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[300]).
+Adding EN signal on $memory\mem[2]$139 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[2]).
+Adding EN signal on $memory\mem[29]$193 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[29]).
+Adding EN signal on $memory\mem[299]$733 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[299]).
+Adding EN signal on $memory\mem[298]$731 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[298]).
+Adding EN signal on $memory\mem[297]$729 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[297]).
+Adding EN signal on $memory\mem[296]$727 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[296]).
+Adding EN signal on $memory\mem[295]$725 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[295]).
+Adding EN signal on $memory\mem[294]$723 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[294]).
+Adding EN signal on $memory\mem[293]$721 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[293]).
+Adding EN signal on $memory\mem[292]$719 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[292]).
+Adding EN signal on $memory\mem[291]$717 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[291]).
+Adding EN signal on $memory\mem[290]$715 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[290]).
+Adding EN signal on $memory\mem[28]$191 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[28]).
+Adding EN signal on $memory\mem[289]$713 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[289]).
+Adding EN signal on $memory\mem[288]$711 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[288]).
+Adding EN signal on $memory\mem[287]$709 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[287]).
+Adding EN signal on $memory\mem[286]$707 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[286]).
+Adding EN signal on $memory\mem[285]$705 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[285]).
+Adding EN signal on $memory\mem[284]$703 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[284]).
+Adding EN signal on $memory\mem[283]$701 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[283]).
+Adding EN signal on $memory\mem[282]$699 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[282]).
+Adding EN signal on $memory\mem[281]$697 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[281]).
+Adding EN signal on $memory\mem[280]$695 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[280]).
+Adding EN signal on $memory\mem[27]$189 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[27]).
+Adding EN signal on $memory\mem[279]$693 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[279]).
+Adding EN signal on $memory\mem[278]$691 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[278]).
+Adding EN signal on $memory\mem[277]$689 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[277]).
+Adding EN signal on $memory\mem[276]$687 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[276]).
+Adding EN signal on $memory\mem[275]$685 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[275]).
+Adding EN signal on $memory\mem[274]$683 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[274]).
+Adding EN signal on $memory\mem[273]$681 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[273]).
+Adding EN signal on $memory\mem[272]$679 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[272]).
+Adding EN signal on $memory\mem[271]$677 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[271]).
+Adding EN signal on $memory\mem[270]$675 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[270]).
+Adding EN signal on $memory\mem[26]$187 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[26]).
+Adding EN signal on $memory\mem[269]$673 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[269]).
+Adding EN signal on $memory\mem[268]$671 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[268]).
+Adding EN signal on $memory\mem[267]$669 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[267]).
+Adding EN signal on $memory\mem[266]$667 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[266]).
+Adding EN signal on $memory\mem[265]$665 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[265]).
+Adding EN signal on $memory\mem[264]$663 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[264]).
+Adding EN signal on $memory\mem[263]$661 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[263]).
+Adding EN signal on $memory\mem[262]$659 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[262]).
+Adding EN signal on $memory\mem[261]$657 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[261]).
+Adding EN signal on $memory\mem[260]$655 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[260]).
+Adding EN signal on $memory\mem[25]$185 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[25]).
+Adding EN signal on $memory\mem[259]$653 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[259]).
+Adding EN signal on $memory\mem[258]$651 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[258]).
+Adding EN signal on $memory\mem[257]$649 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[257]).
+Adding EN signal on $memory\mem[256]$647 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[256]).
+Adding EN signal on $memory\mem[255]$645 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[255]).
+Adding EN signal on $memory\mem[254]$643 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[254]).
+Adding EN signal on $memory\mem[253]$641 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[253]).
+Adding EN signal on $memory\mem[252]$639 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[252]).
+Adding EN signal on $memory\mem[251]$637 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[251]).
+Adding EN signal on $memory\mem[250]$635 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[250]).
+Adding EN signal on $memory\mem[24]$183 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[24]).
+Adding EN signal on $memory\mem[249]$633 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[249]).
+Adding EN signal on $memory\mem[248]$631 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[248]).
+Adding EN signal on $memory\mem[247]$629 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[247]).
+Adding EN signal on $memory\mem[246]$627 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[246]).
+Adding EN signal on $memory\mem[245]$625 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[245]).
+Adding EN signal on $memory\mem[244]$623 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[244]).
+Adding EN signal on $memory\mem[243]$621 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[243]).
+Adding EN signal on $memory\mem[242]$619 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[242]).
+Adding EN signal on $memory\mem[241]$617 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[241]).
+Adding EN signal on $memory\mem[240]$615 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[240]).
+Adding EN signal on $memory\mem[23]$181 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[23]).
+Adding EN signal on $memory\mem[239]$613 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[239]).
+Adding EN signal on $memory\mem[238]$611 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[238]).
+Adding EN signal on $memory\mem[237]$609 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[237]).
+Adding EN signal on $memory\mem[236]$607 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[236]).
+Adding EN signal on $memory\mem[235]$605 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[235]).
+Adding EN signal on $memory\mem[234]$603 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[234]).
+Adding EN signal on $memory\mem[233]$601 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[233]).
+Adding EN signal on $memory\mem[232]$599 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[232]).
+Adding EN signal on $memory\mem[231]$597 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[231]).
+Adding EN signal on $memory\mem[230]$595 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[230]).
+Adding EN signal on $memory\mem[22]$179 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[22]).
+Adding EN signal on $memory\mem[229]$593 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[229]).
+Adding EN signal on $memory\mem[228]$591 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[228]).
+Adding EN signal on $memory\mem[227]$589 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[227]).
+Adding EN signal on $memory\mem[226]$587 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[226]).
+Adding EN signal on $memory\mem[225]$585 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[225]).
+Adding EN signal on $memory\mem[224]$583 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[224]).
+Adding EN signal on $memory\mem[223]$581 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[223]).
+Adding EN signal on $memory\mem[222]$579 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[222]).
+Adding EN signal on $memory\mem[221]$577 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[221]).
+Adding EN signal on $memory\mem[220]$575 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[220]).
+Adding EN signal on $memory\mem[21]$177 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[21]).
+Adding EN signal on $memory\mem[219]$573 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[219]).
+Adding EN signal on $memory\mem[218]$571 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[218]).
+Adding EN signal on $memory\mem[217]$569 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[217]).
+Adding EN signal on $memory\mem[216]$567 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[216]).
+Adding EN signal on $memory\mem[215]$565 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[215]).
+Adding EN signal on $memory\mem[214]$563 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[214]).
+Adding EN signal on $memory\mem[213]$561 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[213]).
+Adding EN signal on $memory\mem[212]$559 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[212]).
+Adding EN signal on $memory\mem[211]$557 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[211]).
+Adding EN signal on $memory\mem[210]$555 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[210]).
+Adding EN signal on $memory\mem[20]$175 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[20]).
+Adding EN signal on $memory\mem[209]$553 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[209]).
+Adding EN signal on $memory\mem[208]$551 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[208]).
+Adding EN signal on $memory\mem[207]$549 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[207]).
+Adding EN signal on $memory\mem[206]$547 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[206]).
+Adding EN signal on $memory\mem[205]$545 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[205]).
+Adding EN signal on $memory\mem[204]$543 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[204]).
+Adding EN signal on $memory\mem[203]$541 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[203]).
+Adding EN signal on $memory\mem[202]$539 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[202]).
+Adding EN signal on $memory\mem[201]$537 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[201]).
+Adding EN signal on $memory\mem[200]$535 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[200]).
+Adding EN signal on $memory\mem[1]$137 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1]).
+Adding EN signal on $memory\mem[19]$173 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[19]).
+Adding EN signal on $memory\mem[199]$533 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[199]).
+Adding EN signal on $memory\mem[198]$531 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[198]).
+Adding EN signal on $memory\mem[197]$529 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[197]).
+Adding EN signal on $memory\mem[196]$527 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[196]).
+Adding EN signal on $memory\mem[195]$525 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[195]).
+Adding EN signal on $memory\mem[194]$523 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[194]).
+Adding EN signal on $memory\mem[193]$521 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[193]).
+Adding EN signal on $memory\mem[192]$519 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[192]).
+Adding EN signal on $memory\mem[191]$517 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[191]).
+Adding EN signal on $memory\mem[190]$515 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[190]).
+Adding EN signal on $memory\mem[18]$171 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[18]).
+Adding EN signal on $memory\mem[189]$513 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[189]).
+Adding EN signal on $memory\mem[188]$511 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[188]).
+Adding EN signal on $memory\mem[187]$509 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[187]).
+Adding EN signal on $memory\mem[186]$507 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[186]).
+Adding EN signal on $memory\mem[185]$505 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[185]).
+Adding EN signal on $memory\mem[184]$503 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[184]).
+Adding EN signal on $memory\mem[183]$501 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[183]).
+Adding EN signal on $memory\mem[182]$499 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[182]).
+Adding EN signal on $memory\mem[181]$497 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[181]).
+Adding EN signal on $memory\mem[180]$495 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[180]).
+Adding EN signal on $memory\mem[17]$169 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[17]).
+Adding EN signal on $memory\mem[179]$493 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[179]).
+Adding EN signal on $memory\mem[178]$491 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[178]).
+Adding EN signal on $memory\mem[177]$489 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[177]).
+Adding EN signal on $memory\mem[176]$487 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[176]).
+Adding EN signal on $memory\mem[175]$485 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[175]).
+Adding EN signal on $memory\mem[174]$483 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[174]).
+Adding EN signal on $memory\mem[173]$481 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[173]).
+Adding EN signal on $memory\mem[172]$479 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[172]).
+Adding EN signal on $memory\mem[171]$477 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[171]).
+Adding EN signal on $memory\mem[170]$475 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[170]).
+Adding EN signal on $memory\mem[16]$167 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[16]).
+Adding EN signal on $memory\mem[169]$473 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[169]).
+Adding EN signal on $memory\mem[168]$471 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[168]).
+Adding EN signal on $memory\mem[167]$469 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[167]).
+Adding EN signal on $memory\mem[166]$467 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[166]).
+Adding EN signal on $memory\mem[165]$465 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[165]).
+Adding EN signal on $memory\mem[164]$463 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[164]).
+Adding EN signal on $memory\mem[163]$461 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[163]).
+Adding EN signal on $memory\mem[162]$459 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[162]).
+Adding EN signal on $memory\mem[161]$457 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[161]).
+Adding EN signal on $memory\mem[160]$455 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[160]).
+Adding EN signal on $memory\mem[15]$165 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[15]).
+Adding EN signal on $memory\mem[159]$453 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[159]).
+Adding EN signal on $memory\mem[158]$451 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[158]).
+Adding EN signal on $memory\mem[157]$449 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[157]).
+Adding EN signal on $memory\mem[156]$447 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[156]).
+Adding EN signal on $memory\mem[155]$445 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[155]).
+Adding EN signal on $memory\mem[154]$443 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[154]).
+Adding EN signal on $memory\mem[153]$441 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[153]).
+Adding EN signal on $memory\mem[152]$439 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[152]).
+Adding EN signal on $memory\mem[151]$437 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[151]).
+Adding EN signal on $memory\mem[150]$435 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[150]).
+Adding EN signal on $memory\mem[14]$163 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[14]).
+Adding EN signal on $memory\mem[149]$433 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[149]).
+Adding EN signal on $memory\mem[148]$431 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[148]).
+Adding EN signal on $memory\mem[147]$429 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[147]).
+Adding EN signal on $memory\mem[146]$427 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[146]).
+Adding EN signal on $memory\mem[145]$425 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[145]).
+Adding EN signal on $memory\mem[144]$423 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[144]).
+Adding EN signal on $memory\mem[143]$421 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[143]).
+Adding EN signal on $memory\mem[142]$419 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[142]).
+Adding EN signal on $memory\mem[141]$417 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[141]).
+Adding EN signal on $memory\mem[140]$415 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[140]).
+Adding EN signal on $memory\mem[13]$161 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[13]).
+Adding EN signal on $memory\mem[139]$413 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[139]).
+Adding EN signal on $memory\mem[138]$411 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[138]).
+Adding EN signal on $memory\mem[137]$409 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[137]).
+Adding EN signal on $memory\mem[136]$407 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[136]).
+Adding EN signal on $memory\mem[135]$405 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[135]).
+Adding EN signal on $memory\mem[134]$403 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[134]).
+Adding EN signal on $memory\mem[133]$401 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[133]).
+Adding EN signal on $memory\mem[132]$399 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[132]).
+Adding EN signal on $memory\mem[131]$397 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[131]).
+Adding EN signal on $memory\mem[130]$395 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[130]).
+Adding EN signal on $memory\mem[12]$159 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[12]).
+Adding EN signal on $memory\mem[129]$393 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[129]).
+Adding EN signal on $memory\mem[128]$391 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[128]).
+Adding EN signal on $memory\mem[127]$389 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[127]).
+Adding EN signal on $memory\mem[126]$387 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[126]).
+Adding EN signal on $memory\mem[125]$385 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[125]).
+Adding EN signal on $memory\mem[124]$383 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[124]).
+Adding EN signal on $memory\mem[123]$381 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[123]).
+Adding EN signal on $memory\mem[122]$379 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[122]).
+Adding EN signal on $memory\mem[121]$377 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[121]).
+Adding EN signal on $memory\mem[120]$375 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[120]).
+Adding EN signal on $memory\mem[11]$157 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[11]).
+Adding EN signal on $memory\mem[119]$373 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[119]).
+Adding EN signal on $memory\mem[118]$371 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[118]).
+Adding EN signal on $memory\mem[117]$369 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[117]).
+Adding EN signal on $memory\mem[116]$367 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[116]).
+Adding EN signal on $memory\mem[115]$365 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[115]).
+Adding EN signal on $memory\mem[114]$363 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[114]).
+Adding EN signal on $memory\mem[113]$361 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[113]).
+Adding EN signal on $memory\mem[112]$359 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[112]).
+Adding EN signal on $memory\mem[111]$357 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[111]).
+Adding EN signal on $memory\mem[110]$355 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[110]).
+Adding EN signal on $memory\mem[10]$155 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[10]).
+Adding EN signal on $memory\mem[109]$353 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[109]).
+Adding EN signal on $memory\mem[108]$351 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[108]).
+Adding EN signal on $memory\mem[107]$349 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[107]).
+Adding EN signal on $memory\mem[106]$347 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[106]).
+Adding EN signal on $memory\mem[105]$345 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[105]).
+Adding EN signal on $memory\mem[104]$343 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[104]).
+Adding EN signal on $memory\mem[103]$341 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[103]).
+Adding EN signal on $memory\mem[102]$339 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[102]).
+Adding EN signal on $memory\mem[1023]$2181 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1023]).
+Adding EN signal on $memory\mem[1022]$2179 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1022]).
+Adding EN signal on $memory\mem[1021]$2177 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1021]).
+Adding EN signal on $memory\mem[1020]$2175 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1020]).
+Adding EN signal on $memory\mem[101]$337 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[101]).
+Adding EN signal on $memory\mem[1019]$2173 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1019]).
+Adding EN signal on $memory\mem[1018]$2171 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1018]).
+Adding EN signal on $memory\mem[1017]$2169 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1017]).
+Adding EN signal on $memory\mem[1016]$2167 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1016]).
+Adding EN signal on $memory\mem[1015]$2165 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1015]).
+Adding EN signal on $memory\mem[1014]$2163 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1014]).
+Adding EN signal on $memory\mem[1013]$2161 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1013]).
+Adding EN signal on $memory\mem[1012]$2159 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1012]).
+Adding EN signal on $memory\mem[1011]$2157 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1011]).
+Adding EN signal on $memory\mem[1010]$2155 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1010]).
+Adding EN signal on $memory\mem[100]$335 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[100]).
+Adding EN signal on $memory\mem[1009]$2153 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1009]).
+Adding EN signal on $memory\mem[1008]$2151 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1008]).
+Adding EN signal on $memory\mem[1007]$2149 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1007]).
+Adding EN signal on $memory\mem[1006]$2147 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1006]).
+Adding EN signal on $memory\mem[1005]$2145 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1005]).
+Adding EN signal on $memory\mem[1004]$2143 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1004]).
+Adding EN signal on $memory\mem[1003]$2141 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1003]).
+Adding EN signal on $memory\mem[1002]$2139 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1002]).
+Adding EN signal on $memory\mem[1001]$2137 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1001]).
+Adding EN signal on $memory\mem[1000]$2135 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[1000]).
+Adding EN signal on $memory\mem[0]$135 ($dff) from module routeb_sc_memory_8x1024 (D = \d0, Q = \mem[0]).
+
+2.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 1024 unused cells and 1024 unused wires.
+<suppressed ~1025 debug messages>
+
+2.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \routeb_sc_memory_8x1024..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \routeb_sc_memory_8x1024.
+Performed a total of 0 changes.
+
+2.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.19.22. Executing OPT_SHARE pass.
+
+2.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+
+2.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.19.26. Finished OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $and.
+No more expansions possible.
+<suppressed ~5310 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing ABC pass (technology mapping using ABC).
+
+2.22.1. Extracting gate netlist of module `\routeb_sc_memory_8x1024' to `<abc-temp-dir>/input.blif'..
+Extracted 18526 gates and 26742 wires to a netlist network with 8215 inputs and 1041 outputs.
+
+2.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       18
+ABC RESULTS:               MUX cells:    16368
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:             ORNOT cells:        8
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:                OR cells:     1107
+ABC RESULTS:            ANDNOT cells:     1026
+ABC RESULTS:        internal signals:    17486
+ABC RESULTS:           input signals:     8215
+ABC RESULTS:          output signals:     1041
+Removing temp directory.
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module routeb_sc_memory_8x1024.
+<suppressed ~8176 debug messages>
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\routeb_sc_memory_8x1024'.
+Removed a total of 0 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \routeb_sc_memory_8x1024..
+Removed 16 unused cells and 12449 unused wires.
+<suppressed ~17 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \routeb_sc_memory_8x1024
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \routeb_sc_memory_8x1024
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== routeb_sc_memory_8x1024 ===
+
+   Number of wires:              19545
+   Number of wire bits:          26791
+   Number of public wires:        1042
+   Number of public wire bits:    8274
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              26757
+     $_ANDNOT_                    1026
+     $_AND_                          1
+     $_DFFE_NN_                      8
+     $_DFFE_NP_                   8200
+     $_DFF_P_                       32
+     $_MUX_                      16368
+     $_NAND_                         4
+     $_NOR_                          1
+     $_NOT_                          2
+     $_ORNOT_                        8
+     $_OR_                        1107
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module routeb_sc_memory_8x1024...
+Found and reported 0 problems.
+
+3. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+3.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\routeb_sc_memory_8x1024':
+  mapped 8240 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+4. Executing ABC pass (technology mapping using ABC).
+
+4.1. Extracting gate netlist of module `\routeb_sc_memory_8x1024' to `<abc-temp-dir>/input.blif'..
+Extracted 34933 gates and 43175 wires to a netlist network with 8242 inputs and 16416 outputs.
+
+4.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/qualified-macro-floorplan-20261121/sky130.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.10 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/qualified-macro-floorplan-20261121/sky130.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.14 sec
+ABC: Memory =   19.85 MB. Time =     0.14 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      256
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:      144
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:     1584
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:       96
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       80
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:      136
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:     4392
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       69
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       73
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:     1243
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:     8208
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:     8210
+ABC RESULTS:        internal signals:    18517
+ABC RESULTS:           input signals:     8242
+ABC RESULTS:          output signals:    16416
+Removing temp directory.
+Removed 0 unused cells and 43161 unused wires.
+
+5. Printing statistics.
+
+=== routeb_sc_memory_8x1024 ===
+
+   Number of wires:              25603
+   Number of wire bits:          32835
+   Number of public wires:        1042
+   Number of public wire bits:    8274
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              32801
+     sky130_fd_sc_hd__a21oi_1      256
+     sky130_fd_sc_hd__a22o_1       144
+     sky130_fd_sc_hd__a22oi_1     1584
+     sky130_fd_sc_hd__a31oi_1       80
+     sky130_fd_sc_hd__and2_0         2
+     sky130_fd_sc_hd__and3_1         1
+     sky130_fd_sc_hd__and3b_1        3
+     sky130_fd_sc_hd__clkinv_1    8210
+     sky130_fd_sc_hd__dfxtp_1     8240
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      3
+     sky130_fd_sc_hd__lpflow_isobufsrc_1      4
+     sky130_fd_sc_hd__mux2_1      8208
+     sky130_fd_sc_hd__mux4_2      4392
+     sky130_fd_sc_hd__nand2_1     1243
+     sky130_fd_sc_hd__nand2b_1       5
+     sky130_fd_sc_hd__nand3_1       13
+     sky130_fd_sc_hd__nand3b_1       5
+     sky130_fd_sc_hd__nand4_1      136
+     sky130_fd_sc_hd__nor2_1        73
+     sky130_fd_sc_hd__nor3_1        69
+     sky130_fd_sc_hd__nor3b_1        4
+     sky130_fd_sc_hd__nor4_1         8
+     sky130_fd_sc_hd__o31ai_1       16
+     sky130_fd_sc_hd__o41ai_1       96
+     sky130_fd_sc_hd__or3_1          2
+     sky130_fd_sc_hd__or3b_1         4
+
+   Chip area for module '\routeb_sc_memory_8x1024': 409500.243200
+
+6. Executing Verilog backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Dumping module `\routeb_sc_memory_8x1024'.
+
+Warnings: 26 unique messages, 234 total
+End of script. Logfile hash: ebb8ad6280, CPU: user 7.34s system 0.19s, MEM: 120.67 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 62% 2x abc (10 sec), 10% 17x opt_expr (1 sec), ...

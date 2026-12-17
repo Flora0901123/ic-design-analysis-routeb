@@ -1,0 +1,2 @@
+lvs {/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/native-full-gds-check-v2/routeb_sc_gpu_memory_32x256.spice routeb_sc_gpu_memory_32x256} {/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/native-antenna-antdiode-v5r14-20261211/lvs-v5r14-20261211/reference-complete.spice routeb_sc_gpu_memory_32x256} setup.tcl lvs.report -full -json
+quit

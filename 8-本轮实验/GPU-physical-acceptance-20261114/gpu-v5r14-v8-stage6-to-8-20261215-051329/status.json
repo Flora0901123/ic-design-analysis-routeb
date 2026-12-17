@@ -1,0 +1,22 @@
+{
+  "status": "GPU_V5R14_V8_STAGE6_TO_8_REPAIR_REQUIRED",
+  "pid": 290,
+  "source_sha256": "bf1d07db0271d3c888c6ba6980fd3d97e982e146ff29ce90d8324ed557c56fac",
+  "start_epoch": 1797311609.8730898,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "stage": "06-implement-four-blocks",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py",
+      "source_sha256": "fdeabc09c95b3f2a246ffaa1ba25d2bd35dd1d460fa345695b56a8e15b1a7307",
+      "start_epoch": 1797311609.9452467,
+      "pid": 388,
+      "exit_code": 1,
+      "end_epoch": 1797311998.549877,
+      "log_sha256": "4b6c1db7449e1f8054fb4e94253c98cfb7a8f0f1f632e1aab212a75beed5e146"
+    }
+  ],
+  "end_epoch": 1797311998.6360798,
+  "error": "AssertionError(('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 184, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 125, in main\\n    raw=run(\\'pdn-cts\\',t);assert \\'ROUTEB_BLOCK_CTS_EXPORTED\\' in raw\\n        ^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 109, in run\\n    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+\\'.log\\')));state[\\'active_openroad_pid\\']=None;persist();save(D/\\'status.json\\',rec);assert proc.returncode==0,(tag,row)\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'pdn-cts\\', {\\'tag\\': \\'pdn-cts\\', \\'script_sha256\\': \\'93a727d1263bc388cb13e827ab017ce8054b9d6f8aa09d6d27f8c2d3f0a63c1d\\', \\'start_epoch\\': 1797311940.4483557, \\'pid\\': 402, \\'exit_code\\': 1, \\'end_epoch\\': 1797311997.7176402, \\'log_sha256\\': \\'c1b900e4fd955827ed37928bf9f1ff4d5386832cc0262c6e3ad9deffbcf9202b\\'})\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_stage6_to_8_20261215.py\", line 69, in main\n    run_py(\"06-implement-four-blocks\", A / \"implement_same_version_gpu_blocks_20261129.py\")\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_stage6_to_8_20261215.py\", line 60, in run_py\n    assert code == 0, (tag, code, log_path.read_text(errors=\"replace\")[-2000:])\n           ^^^^^^^^^\nAssertionError: ('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 184, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 125, in main\\n    raw=run(\\'pdn-cts\\',t);assert \\'ROUTEB_BLOCK_CTS_EXPORTED\\' in raw\\n        ^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 109, in run\\n    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+\\'.log\\')));state[\\'active_openroad_pid\\']=None;persist();save(D/\\'status.json\\',rec);assert proc.returncode==0,(tag,row)\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'pdn-cts\\', {\\'tag\\': \\'pdn-cts\\', \\'script_sha256\\': \\'93a727d1263bc388cb13e827ab017ce8054b9d6f8aa09d6d27f8c2d3f0a63c1d\\', \\'start_epoch\\': 1797311940.4483557, \\'pid\\': 402, \\'exit_code\\': 1, \\'end_epoch\\': 1797311997.7176402, \\'log_sha256\\': \\'c1b900e4fd955827ed37928bf9f1ff4d5386832cc0262c6e3ad9deffbcf9202b\\'})\\n')\n"
+}

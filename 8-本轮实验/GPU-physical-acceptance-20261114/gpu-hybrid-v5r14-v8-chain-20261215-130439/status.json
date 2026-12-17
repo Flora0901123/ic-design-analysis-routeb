@@ -1,0 +1,22 @@
+{
+  "status": "GPU_HYBRID_V5R14_V8_WHOLE_CHAIN_REPAIR_REQUIRED",
+  "pid": 1240,
+  "source_sha256": "fbdd228564c1ad1725a5de7c941f16278da15804ff9b7f51e8ef64f5c314ea71",
+  "start_epoch": 1797339879.8429708,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "stage": "06-implement-four-blocks",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py",
+      "source_sha256": "b38e6f13c64eeba2b5a7fb5c11fcc1ddcfa9b2149e058a62d91c35bf2ef1bd1e",
+      "start_epoch": 1797339879.9259086,
+      "pid": 1248,
+      "exit_code": 1,
+      "end_epoch": 1797340307.1042488,
+      "log_sha256": "cee0cc82e92ff0b301ca5f195fb3a5d1de2a0d0a38cd86e4c6ce01d1d682cc28"
+    }
+  ],
+  "end_epoch": 1797340307.2091079,
+  "error": "AssertionError(('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 302, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 232, in main\\n    raw=run(\\'timing-repair\\',t_rep);assert \\'ROUTEB_BLOCK_TIMING_REPAIRED_EXPORTED\\' in raw\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 157, in run\\n    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+\\'.log\\')));state[\\'active_openroad_pid\\']=None;persist();save(D/\\'status.json\\',rec);assert proc.returncode==0,(tag,row)\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'timing-repair\\', {\\'tag\\': \\'timing-repair\\', \\'script_sha256\\': \\'eb59e5672d7bda61fafd82f4210dbd09307d53b2af66875e71287e2c433e83a5\\', \\'start_epoch\\': 1797339904.9200494, \\'pid\\': 1249, \\'exit_code\\': -11, \\'end_epoch\\': 1797340306.1512876, \\'log_sha256\\': \\'833a321a7b50e49e8aac1ec621f16c3c50b52e8b49d54f4a455fa9553a653682\\'})\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 77, in main\n    run_py(\"06-implement-four-blocks\", A / \"implement_same_version_gpu_blocks_20261129.py\", [\"--resume\"])\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 61, in run_py\n    assert code == 0, (tag, code, log_path.read_text(errors=\"replace\")[-2000:])\n           ^^^^^^^^^\nAssertionError: ('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 302, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 232, in main\\n    raw=run(\\'timing-repair\\',t_rep);assert \\'ROUTEB_BLOCK_TIMING_REPAIRED_EXPORTED\\' in raw\\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 157, in run\\n    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+\\'.log\\')));state[\\'active_openroad_pid\\']=None;persist();save(D/\\'status.json\\',rec);assert proc.returncode==0,(tag,row)\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'timing-repair\\', {\\'tag\\': \\'timing-repair\\', \\'script_sha256\\': \\'eb59e5672d7bda61fafd82f4210dbd09307d53b2af66875e71287e2c433e83a5\\', \\'start_epoch\\': 1797339904.9200494, \\'pid\\': 1249, \\'exit_code\\': -11, \\'end_epoch\\': 1797340306.1512876, \\'log_sha256\\': \\'833a321a7b50e49e8aac1ec621f16c3c50b52e8b49d54f4a455fa9553a653682\\'})\\n')\n"
+}

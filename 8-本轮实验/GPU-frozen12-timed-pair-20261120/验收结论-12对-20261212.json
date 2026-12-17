@@ -1,0 +1,757 @@
+{
+  "status": "GPU_FROZEN12_ALL_12_PAIRS_RTLSIM_INDEPENDENTLY_SEALED",
+  "source_status_json_sha256": "0b1a0db13bf2342f0ae87bce46b19cc6ded62a821e61eed430cd0a06751f4a2e",
+  "verified_runs": 24,
+  "verified_pairs": 12,
+  "verified_artifact_files": 48,
+  "bit_exact_pairs": 12,
+  "clock_reference_hz": 100000000,
+  "primary_metric": "sum_of_device_phase_mcycle_to_first_token",
+  "timing_boundary": "GPU kernel entry to return summed per token; excludes queue/transfer; host wall from input read to each token separately, simulation wall is not silicon latency",
+  "baseline_build_sha256": "c58cc3ba36378014015cc3ff26522cc66466500885feca25c846e44259ab0d79",
+  "optimized_build_sha256": "f4ed126b7525569aca06e80d9feb02375ffe7905eb4026bb9e7a576231a78854",
+  "total_output_tokens_incl_eos": 81,
+  "total_output_tokens_excl_eos": 69,
+  "total_decode_steps": 69,
+  "geomean_summary": {
+    "ttft_cycle_reduction_pct": 38.7024,
+    "ttft_speedup": 1.631385,
+    "ttft_gain_pct": 63.1385,
+    "tpot_cycle_reduction_pct": 27.168,
+    "tpot_speedup": 1.373022,
+    "tpot_gain_pct": 37.3022,
+    "e2e_cycle_reduction_pct": 32.6237,
+    "e2e_speedup": 1.484202,
+    "e2e_gain_pct": 48.4202
+  },
+  "range_summary": {
+    "ttft_reduction_pct_min": 36.7484,
+    "ttft_reduction_pct_max": 39.6853,
+    "tpot_reduction_pct_min": 26.5486,
+    "tpot_reduction_pct_max": 27.7139,
+    "e2e_reduction_pct_min": 31.4258,
+    "e2e_reduction_pct_max": 34.582
+  },
+  "aggregate_throughput_100mhz": {
+    "total_baseline_e2e_cycles": 324120926,
+    "total_optimized_e2e_cycles": 218723070,
+    "total_e2e_cycle_reduction_pct": 32.5181,
+    "baseline_tok_per_s_incl_eos": 24.9907,
+    "optimized_tok_per_s_incl_eos": 37.0331
+  },
+  "rubric_threshold_check": {
+    "nanochat_full_mark_threshold_pct": 2.0,
+    "ttft_clears_full_mark": true,
+    "tpot_clears_full_mark": true,
+    "e2e_clears_full_mark": true,
+    "whole_chip_physical_signoff": false,
+    "formal_promotion": false
+  },
+  "pairs": [
+    {
+      "index": 0,
+      "question": "你好呀",
+      "input_tokens": 6,
+      "output_tokens_incl_eos": 4,
+      "output_tokens_excl_eos": 3,
+      "ends_with_eos": true,
+      "tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "b38c0b600e9a5ffbd9a23c0c2331b4d806d429bca0166a1108b4f71b301fa622",
+      "baseline_log_sha256": "698a7bb7fb755948919a16db982f98e85e093b6ef9e92a46979d1d2d69d22aa3",
+      "optimized_log_sha256": "5fef1ca4340c8a305c66838c82f79c289b18e8de488c28e4ca4a04a49a757983",
+      "baseline": {
+        "ttft_cycles": 9386213,
+        "ttft_ms_100mhz": 93.8621,
+        "tpot_cycles": 2422832.667,
+        "tpot_ms_100mhz": 24.2283,
+        "e2e_cycles": 16654711,
+        "e2e_ms_100mhz": 166.5471,
+        "itl_mean_cycles": 2422832.667,
+        "itl_median_cycles": 2423070,
+        "itl_max_cycles": 2459192,
+        "throughput_tok_per_s_100mhz": 24.0172,
+        "decode_tok_per_s_100mhz": 41.274,
+        "host_sim_wall_s": 2030.449
+      },
+      "optimized": {
+        "ttft_cycles": 5813338,
+        "ttft_ms_100mhz": 58.1334,
+        "tpot_cycles": 1773141.0,
+        "tpot_ms_100mhz": 17.7314,
+        "e2e_cycles": 11132761,
+        "e2e_ms_100mhz": 111.3276,
+        "itl_mean_cycles": 1773141,
+        "itl_median_cycles": 1774245,
+        "itl_max_cycles": 1796894,
+        "throughput_tok_per_s_100mhz": 35.93,
+        "decode_tok_per_s_100mhz": 56.3971,
+        "host_sim_wall_s": 1189.769
+      },
+      "reduction_pct": {
+        "ttft": 38.0651,
+        "tpot": 26.8154,
+        "e2e": 33.1555
+      },
+      "speedup": {
+        "ttft": 1.6146,
+        "tpot": 1.366407,
+        "e2e": 1.496009
+      }
+    },
+    {
+      "index": 1,
+      "question": "早上好",
+      "input_tokens": 6,
+      "output_tokens_incl_eos": 4,
+      "output_tokens_excl_eos": 3,
+      "ends_with_eos": true,
+      "tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "4e68c1ca9f0f682c3f4438d6bee5f2b8c2fb294edd916ec0084ea51080a6bd31",
+      "baseline_log_sha256": "b692eceb7ff530c6ef5fc8664a56e53974eae33f1a6396ba09e95545af564233",
+      "optimized_log_sha256": "ddfeea81b74a37ed12f545c45cfe8d674f3d3dab1a19b6be88927cf97bed1e59",
+      "baseline": {
+        "ttft_cycles": 9381884,
+        "ttft_ms_100mhz": 93.8188,
+        "tpot_cycles": 2421531.667,
+        "tpot_ms_100mhz": 24.2153,
+        "e2e_cycles": 16646479,
+        "e2e_ms_100mhz": 166.4648,
+        "itl_mean_cycles": 2421531.667,
+        "itl_median_cycles": 2422578,
+        "itl_max_cycles": 2458833,
+        "throughput_tok_per_s_100mhz": 24.0291,
+        "decode_tok_per_s_100mhz": 41.2962,
+        "host_sim_wall_s": 1681.89
+      },
+      "optimized": {
+        "ttft_cycles": 5804175,
+        "ttft_ms_100mhz": 58.0418,
+        "tpot_cycles": 1772257.333,
+        "tpot_ms_100mhz": 17.7226,
+        "e2e_cycles": 11120947,
+        "e2e_ms_100mhz": 111.2095,
+        "itl_mean_cycles": 1772257.333,
+        "itl_median_cycles": 1773850,
+        "itl_max_cycles": 1795547,
+        "throughput_tok_per_s_100mhz": 35.9682,
+        "decode_tok_per_s_100mhz": 56.4252,
+        "host_sim_wall_s": 1188.743
+      },
+      "reduction_pct": {
+        "ttft": 38.1342,
+        "tpot": 26.8125,
+        "e2e": 33.1934
+      },
+      "speedup": {
+        "ttft": 1.616403,
+        "tpot": 1.366354,
+        "e2e": 1.496858
+      }
+    },
+    {
+      "index": 2,
+      "question": "嗨",
+      "input_tokens": 4,
+      "output_tokens_incl_eos": 4,
+      "output_tokens_excl_eos": 3,
+      "ends_with_eos": true,
+      "tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "6c9df4475d4f374cc1735ebe2700565aeb3231a6d22a9827281c27fda333804e",
+      "baseline_log_sha256": "8b70856de64a5f168496ac14c2173862f76b42732b4d71839ae3edb60877f13a",
+      "optimized_log_sha256": "837bb1f80d5a08ceea67df06294e86268cfd2c71577da5d4985e51a2d13b4221",
+      "baseline": {
+        "ttft_cycles": 6434615,
+        "ttft_ms_100mhz": 64.3462,
+        "tpot_cycles": 2340751.0,
+        "tpot_ms_100mhz": 23.4075,
+        "e2e_cycles": 13456868,
+        "e2e_ms_100mhz": 134.5687,
+        "itl_mean_cycles": 2340751,
+        "itl_median_cycles": 2343985,
+        "itl_max_cycles": 2371121,
+        "throughput_tok_per_s_100mhz": 29.7246,
+        "decode_tok_per_s_100mhz": 42.7213,
+        "host_sim_wall_s": 1393.023
+      },
+      "optimized": {
+        "ttft_cycles": 4069999,
+        "ttft_ms_100mhz": 40.7,
+        "tpot_cycles": 1719313.667,
+        "tpot_ms_100mhz": 17.1931,
+        "e2e_cycles": 9227940,
+        "e2e_ms_100mhz": 92.2794,
+        "itl_mean_cycles": 1719313.667,
+        "itl_median_cycles": 1721502,
+        "itl_max_cycles": 1740048,
+        "throughput_tok_per_s_100mhz": 43.3466,
+        "decode_tok_per_s_100mhz": 58.1627,
+        "host_sim_wall_s": 1003.047
+      },
+      "reduction_pct": {
+        "ttft": 36.7484,
+        "tpot": 26.5486,
+        "e2e": 31.4258
+      },
+      "speedup": {
+        "ttft": 1.580987,
+        "tpot": 1.361445,
+        "e2e": 1.458274
+      }
+    },
+    {
+      "index": 3,
+      "question": "你叫什么",
+      "input_tokens": 7,
+      "output_tokens_incl_eos": 7,
+      "output_tokens_excl_eos": 6,
+      "ends_with_eos": true,
+      "tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "5e8859c531e6c755ab9986fb2ffe4a8e86f08e69b089f881bc5613a5ea371741",
+      "baseline_log_sha256": "d2da18f492d5e501cc9fc68c56ede4cbb3d1e17f67a45267650a0da5fe4b370a",
+      "optimized_log_sha256": "67187edcc32fe02eb1481e675d8b994690f4eb5272c702e2690709de1deef585",
+      "baseline": {
+        "ttft_cycles": 10872116,
+        "ttft_ms_100mhz": 108.7212,
+        "tpot_cycles": 2511123.333,
+        "tpot_ms_100mhz": 25.1112,
+        "e2e_cycles": 25938856,
+        "e2e_ms_100mhz": 259.3886,
+        "itl_mean_cycles": 2511123.333,
+        "itl_median_cycles": 2508542.5,
+        "itl_max_cycles": 2605167,
+        "throughput_tok_per_s_100mhz": 26.9865,
+        "decode_tok_per_s_100mhz": 39.8228,
+        "host_sim_wall_s": 2572.885
+      },
+      "optimized": {
+        "ttft_cycles": 6683614,
+        "ttft_ms_100mhz": 66.8361,
+        "tpot_cycles": 1830249.833,
+        "tpot_ms_100mhz": 18.3025,
+        "e2e_cycles": 17665113,
+        "e2e_ms_100mhz": 176.6511,
+        "itl_mean_cycles": 1830249.833,
+        "itl_median_cycles": 1828583.0,
+        "itl_max_cycles": 1892150,
+        "throughput_tok_per_s_100mhz": 39.6261,
+        "decode_tok_per_s_100mhz": 54.6373,
+        "host_sim_wall_s": 1837.74
+      },
+      "reduction_pct": {
+        "ttft": 38.5252,
+        "tpot": 27.1143,
+        "e2e": 31.8971
+      },
+      "speedup": {
+        "ttft": 1.626682,
+        "tpot": 1.372011,
+        "e2e": 1.468366
+      }
+    },
+    {
+      "index": 4,
+      "question": "你是谁呀",
+      "input_tokens": 7,
+      "output_tokens_incl_eos": 7,
+      "output_tokens_excl_eos": 6,
+      "ends_with_eos": true,
+      "tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "7fd7e710fa1ab8fc5f691191b3bcefa9b22166cdb30cece7eb789ab02aac8dcb",
+      "baseline_log_sha256": "4b5fcfeec98c2a4e84e224bd51aa726f24f307b5b804af8d75f29314b58eaf72",
+      "optimized_log_sha256": "26f08af2a9b4ba58066aa27407563fce12c92a8621446504b08fb1f174ff1cd8",
+      "baseline": {
+        "ttft_cycles": 10860861,
+        "ttft_ms_100mhz": 108.6086,
+        "tpot_cycles": 2510553.5,
+        "tpot_ms_100mhz": 25.1055,
+        "e2e_cycles": 25924182,
+        "e2e_ms_100mhz": 259.2418,
+        "itl_mean_cycles": 2510553.5,
+        "itl_median_cycles": 2508831.5,
+        "itl_max_cycles": 2603989,
+        "throughput_tok_per_s_100mhz": 27.0018,
+        "decode_tok_per_s_100mhz": 39.8319,
+        "host_sim_wall_s": 2619.736
+      },
+      "optimized": {
+        "ttft_cycles": 6673993,
+        "ttft_ms_100mhz": 66.7399,
+        "tpot_cycles": 1830644.667,
+        "tpot_ms_100mhz": 18.3064,
+        "e2e_cycles": 17657861,
+        "e2e_ms_100mhz": 176.5786,
+        "itl_mean_cycles": 1830644.667,
+        "itl_median_cycles": 1830195.0,
+        "itl_max_cycles": 1892808,
+        "throughput_tok_per_s_100mhz": 39.6424,
+        "decode_tok_per_s_100mhz": 54.6256,
+        "host_sim_wall_s": 2465.443
+      },
+      "reduction_pct": {
+        "ttft": 38.5501,
+        "tpot": 27.082,
+        "e2e": 31.8865
+      },
+      "speedup": {
+        "ttft": 1.627341,
+        "tpot": 1.371404,
+        "e2e": 1.468138
+      }
+    },
+    {
+      "index": 5,
+      "question": "介绍自己",
+      "input_tokens": 7,
+      "output_tokens_incl_eos": 7,
+      "output_tokens_excl_eos": 6,
+      "ends_with_eos": true,
+      "tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "b6cc800824d84210845fb11b8d23619cc8ff5fe994dcba8dbd21fb505a769250",
+      "baseline_log_sha256": "e42aec9843faf21254ae804deb4c9225a569b65758fb9fd26dcf4b1508ac6e8d",
+      "optimized_log_sha256": "f15bf7eea4986f78e86a9a487053b81eb4cb0adcc442eb3fdbdd7a5c4788a908",
+      "baseline": {
+        "ttft_cycles": 10860582,
+        "ttft_ms_100mhz": 108.6058,
+        "tpot_cycles": 2511875.333,
+        "tpot_ms_100mhz": 25.1188,
+        "e2e_cycles": 25931834,
+        "e2e_ms_100mhz": 259.3183,
+        "itl_mean_cycles": 2511875.333,
+        "itl_median_cycles": 2510136.5,
+        "itl_max_cycles": 2604754,
+        "throughput_tok_per_s_100mhz": 26.9938,
+        "decode_tok_per_s_100mhz": 39.8109,
+        "host_sim_wall_s": 2697.408
+      },
+      "optimized": {
+        "ttft_cycles": 6673222,
+        "ttft_ms_100mhz": 66.7322,
+        "tpot_cycles": 1831315.0,
+        "tpot_ms_100mhz": 18.3132,
+        "e2e_cycles": 17661112,
+        "e2e_ms_100mhz": 176.6111,
+        "itl_mean_cycles": 1831315,
+        "itl_median_cycles": 1830024.0,
+        "itl_max_cycles": 1893104,
+        "throughput_tok_per_s_100mhz": 39.6351,
+        "decode_tok_per_s_100mhz": 54.6056,
+        "host_sim_wall_s": 2584.921
+      },
+      "reduction_pct": {
+        "ttft": 38.5556,
+        "tpot": 27.0937,
+        "e2e": 31.8941
+      },
+      "speedup": {
+        "ttft": 1.627487,
+        "tpot": 1.371624,
+        "e2e": 1.468301
+      }
+    },
+    {
+      "index": 6,
+      "question": "今天天气怎么样？",
+      "input_tokens": 11,
+      "output_tokens_incl_eos": 11,
+      "output_tokens_excl_eos": 10,
+      "ends_with_eos": true,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "e8a2adcc03d875162ca48d16dcb3dda11561ac675098b9b8fdd94bff490faa71",
+      "baseline_log_sha256": "241de9c79c78ca0ed754dbcbf025a1147adad3f77c15769e948a8d49c6b13d51",
+      "optimized_log_sha256": "98949b4928a5d256ca045f9017dba2994ff4c4cea2d42c379f95a34773dfaf8f",
+      "baseline": {
+        "ttft_cycles": 16935783,
+        "ttft_ms_100mhz": 169.3578,
+        "tpot_cycles": 2741706.2,
+        "tpot_ms_100mhz": 27.4171,
+        "e2e_cycles": 44352845,
+        "e2e_ms_100mhz": 443.5285,
+        "itl_mean_cycles": 2741706.2,
+        "itl_median_cycles": 2742287.0,
+        "itl_max_cycles": 2915387,
+        "throughput_tok_per_s_100mhz": 24.8011,
+        "decode_tok_per_s_100mhz": 36.4736,
+        "host_sim_wall_s": 4616.873
+      },
+      "optimized": {
+        "ttft_cycles": 10214762,
+        "ttft_ms_100mhz": 102.1476,
+        "tpot_cycles": 1981872.3,
+        "tpot_ms_100mhz": 19.8187,
+        "e2e_cycles": 30033485,
+        "e2e_ms_100mhz": 300.3348,
+        "itl_mean_cycles": 1981872.3,
+        "itl_median_cycles": 1981900.5,
+        "itl_max_cycles": 2095450,
+        "throughput_tok_per_s_100mhz": 36.6258,
+        "decode_tok_per_s_100mhz": 50.4573,
+        "host_sim_wall_s": 3318.517
+      },
+      "reduction_pct": {
+        "ttft": 39.6853,
+        "tpot": 27.7139,
+        "e2e": 32.2851
+      },
+      "speedup": {
+        "ttft": 1.657971,
+        "tpot": 1.383392,
+        "e2e": 1.47678
+      }
+    },
+    {
+      "index": 7,
+      "question": "今天会下雨吗？",
+      "input_tokens": 10,
+      "output_tokens_incl_eos": 11,
+      "output_tokens_excl_eos": 10,
+      "ends_with_eos": true,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "85306d36434e31c1c12c83c43d00dc2129809ce3c7951ae6d221a25476d5ee77",
+      "baseline_log_sha256": "f762b733c89477a63635e437c14b194342e9375b28c3219efe40eeab17fce8f0",
+      "optimized_log_sha256": "fddcea0f502565ffb133047eb0ef71277c476707da9f521f94cd3b104a7a9a40",
+      "baseline": {
+        "ttft_cycles": 15383909,
+        "ttft_ms_100mhz": 153.8391,
+        "tpot_cycles": 2700818.6,
+        "tpot_ms_100mhz": 27.0082,
+        "e2e_cycles": 42392095,
+        "e2e_ms_100mhz": 423.921,
+        "itl_mean_cycles": 2700818.6,
+        "itl_median_cycles": 2698212.0,
+        "itl_max_cycles": 2870406,
+        "throughput_tok_per_s_100mhz": 25.9482,
+        "decode_tok_per_s_100mhz": 37.0258,
+        "host_sim_wall_s": 2981.513
+      },
+      "optimized": {
+        "ttft_cycles": 9312463,
+        "ttft_ms_100mhz": 93.1246,
+        "tpot_cycles": 1954680.7,
+        "tpot_ms_100mhz": 19.5468,
+        "e2e_cycles": 28859270,
+        "e2e_ms_100mhz": 288.5927,
+        "itl_mean_cycles": 1954680.7,
+        "itl_median_cycles": 1952507.0,
+        "itl_max_cycles": 2067861,
+        "throughput_tok_per_s_100mhz": 38.116,
+        "decode_tok_per_s_100mhz": 51.1593,
+        "host_sim_wall_s": 2663.312
+      },
+      "reduction_pct": {
+        "ttft": 39.4662,
+        "tpot": 27.6264,
+        "e2e": 31.923
+      },
+      "speedup": {
+        "ttft": 1.65197,
+        "tpot": 1.381719,
+        "e2e": 1.468925
+      }
+    },
+    {
+      "index": 8,
+      "question": "现在冷不冷？",
+      "input_tokens": 9,
+      "output_tokens_incl_eos": 11,
+      "output_tokens_excl_eos": 10,
+      "ends_with_eos": true,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "d72b05a45127d1b6817d2cc076c5f58450269905e668d8013beac0c805ebda06",
+      "baseline_log_sha256": "3d50348859f4456b72b17bb39656f1158aeb7fc73979a8b164fdb7e161f8e97f",
+      "optimized_log_sha256": "21ad7295e24b8c957eaaf5c53e70b68027a7591d2dd7f9e4e1dcb1a00bc8aa8c",
+      "baseline": {
+        "ttft_cycles": 13881669,
+        "ttft_ms_100mhz": 138.8167,
+        "tpot_cycles": 2663288.7,
+        "tpot_ms_100mhz": 26.6329,
+        "e2e_cycles": 40514556,
+        "e2e_ms_100mhz": 405.1456,
+        "itl_mean_cycles": 2663288.7,
+        "itl_median_cycles": 2661421.0,
+        "itl_max_cycles": 2836817,
+        "throughput_tok_per_s_100mhz": 27.1507,
+        "decode_tok_per_s_100mhz": 37.5476,
+        "host_sim_wall_s": 3360.955
+      },
+      "optimized": {
+        "ttft_cycles": 8436757,
+        "ttft_ms_100mhz": 84.3676,
+        "tpot_cycles": 1930150.9,
+        "tpot_ms_100mhz": 19.3015,
+        "e2e_cycles": 27738266,
+        "e2e_ms_100mhz": 277.3827,
+        "itl_mean_cycles": 1930150.9,
+        "itl_median_cycles": 1928702.5,
+        "itl_max_cycles": 2044623,
+        "throughput_tok_per_s_100mhz": 39.6564,
+        "decode_tok_per_s_100mhz": 51.8094,
+        "host_sim_wall_s": 1302.923
+      },
+      "reduction_pct": {
+        "ttft": 39.2238,
+        "tpot": 27.5275,
+        "e2e": 31.5351
+      },
+      "speedup": {
+        "ttft": 1.64538,
+        "tpot": 1.379834,
+        "e2e": 1.460602
+      }
+    },
+    {
+      "index": 9,
+      "question": "一加一等于几？",
+      "input_tokens": 10,
+      "output_tokens_incl_eos": 5,
+      "output_tokens_excl_eos": 4,
+      "ends_with_eos": true,
+      "tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "bd73b075f55e7709649bdd57dc4deb8dea3983802757ec9dcd63dd82e66e6ad7",
+      "baseline_log_sha256": "f8055b01590fdfa9be303000cddc512118105cd660a251c395628c6766eb9cd3",
+      "optimized_log_sha256": "28bb24fbe71d0685648996073f12cba94d3a95ac84a358f119725f2cfadbccec",
+      "baseline": {
+        "ttft_cycles": 15407779,
+        "ttft_ms_100mhz": 154.0778,
+        "tpot_cycles": 2589809.0,
+        "tpot_ms_100mhz": 25.8981,
+        "e2e_cycles": 25767015,
+        "e2e_ms_100mhz": 257.6701,
+        "itl_mean_cycles": 2589809,
+        "itl_median_cycles": 2591021.5,
+        "itl_max_cycles": 2651778,
+        "throughput_tok_per_s_100mhz": 19.4047,
+        "decode_tok_per_s_100mhz": 38.6129,
+        "host_sim_wall_s": 1254.547
+      },
+      "optimized": {
+        "ttft_cycles": 9329499,
+        "ttft_ms_100mhz": 93.295,
+        "tpot_cycles": 1881694.5,
+        "tpot_ms_100mhz": 18.8169,
+        "e2e_cycles": 16856277,
+        "e2e_ms_100mhz": 168.5628,
+        "itl_mean_cycles": 1881694.5,
+        "itl_median_cycles": 1882294.5,
+        "itl_max_cycles": 1922717,
+        "throughput_tok_per_s_100mhz": 29.6625,
+        "decode_tok_per_s_100mhz": 53.1436,
+        "host_sim_wall_s": 857.869
+      },
+      "reduction_pct": {
+        "ttft": 39.4494,
+        "tpot": 27.3423,
+        "e2e": 34.582
+      },
+      "speedup": {
+        "ttft": 1.651512,
+        "tpot": 1.376317,
+        "e2e": 1.52863
+      }
+    },
+    {
+      "index": 10,
+      "question": "1+1是多少？",
+      "input_tokens": 10,
+      "output_tokens_incl_eos": 5,
+      "output_tokens_excl_eos": 4,
+      "ends_with_eos": true,
+      "tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "35975e896d44f8940e36e76869788275e4d32a11c3352b51c16fe384e359644b",
+      "baseline_log_sha256": "68b3593c911756efa0224ad0615fc5cf0041281e6f1344a87f209c562410253c",
+      "optimized_log_sha256": "552ba7f0c7ca465ba20eba6cc62a4775d9877312c3c9858d1080c369b914a358",
+      "baseline": {
+        "ttft_cycles": 15428558,
+        "ttft_ms_100mhz": 154.2856,
+        "tpot_cycles": 2590972.0,
+        "tpot_ms_100mhz": 25.9097,
+        "e2e_cycles": 25792446,
+        "e2e_ms_100mhz": 257.9245,
+        "itl_mean_cycles": 2590972,
+        "itl_median_cycles": 2590046.0,
+        "itl_max_cycles": 2652333,
+        "throughput_tok_per_s_100mhz": 19.3855,
+        "decode_tok_per_s_100mhz": 38.5956,
+        "host_sim_wall_s": 1285.293
+      },
+      "optimized": {
+        "ttft_cycles": 9343927,
+        "ttft_ms_100mhz": 93.4393,
+        "tpot_cycles": 1883249.0,
+        "tpot_ms_100mhz": 18.8325,
+        "e2e_cycles": 16876923,
+        "e2e_ms_100mhz": 168.7692,
+        "itl_mean_cycles": 1883249,
+        "itl_median_cycles": 1883607.0,
+        "itl_max_cycles": 1921930,
+        "throughput_tok_per_s_100mhz": 29.6263,
+        "decode_tok_per_s_100mhz": 53.0997,
+        "host_sim_wall_s": 884.745
+      },
+      "reduction_pct": {
+        "ttft": 39.4375,
+        "tpot": 27.315,
+        "e2e": 34.5664
+      },
+      "speedup": {
+        "ttft": 1.651186,
+        "tpot": 1.375799,
+        "e2e": 1.528267
+      }
+    },
+    {
+      "index": 11,
+      "question": "一加一？",
+      "input_tokens": 7,
+      "output_tokens_incl_eos": 5,
+      "output_tokens_excl_eos": 4,
+      "ends_with_eos": true,
+      "tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "bit_exact_match": true,
+      "result_sha256": "35546652866e96fd4fc0a070e9c0a2e1478264953a93502424243d9ab2e7ee00",
+      "baseline_log_sha256": "8d9e38b5c2c03833b76a9262d09b21509cc9656dd96205888febdaaa1d9fa757",
+      "optimized_log_sha256": "02a2df38339b8d57ce763ed13c849d1da324214ec7c7bb7d4f1e42fa68c04bb9",
+      "baseline": {
+        "ttft_cycles": 10863729,
+        "ttft_ms_100mhz": 108.6373,
+        "tpot_cycles": 2471327.5,
+        "tpot_ms_100mhz": 24.7133,
+        "e2e_cycles": 20749039,
+        "e2e_ms_100mhz": 207.4904,
+        "itl_mean_cycles": 2471327.5,
+        "itl_median_cycles": 2473061.0,
+        "itl_max_cycles": 2534652,
+        "throughput_tok_per_s_100mhz": 24.0975,
+        "decode_tok_per_s_100mhz": 40.4641,
+        "host_sim_wall_s": 966.611
+      },
+      "optimized": {
+        "ttft_cycles": 6678291,
+        "ttft_ms_100mhz": 66.7829,
+        "tpot_cycles": 1803706.0,
+        "tpot_ms_100mhz": 18.0371,
+        "e2e_cycles": 13893115,
+        "e2e_ms_100mhz": 138.9312,
+        "itl_mean_cycles": 1803706,
+        "itl_median_cycles": 1804371.0,
+        "itl_max_cycles": 1845699,
+        "throughput_tok_per_s_100mhz": 35.989,
+        "decode_tok_per_s_100mhz": 55.4414,
+        "host_sim_wall_s": 674.375
+      },
+      "reduction_pct": {
+        "ttft": 38.5267,
+        "tpot": 27.0147,
+        "e2e": 33.0421
+      },
+      "speedup": {
+        "ttft": 1.626723,
+        "tpot": 1.370139,
+        "e2e": 1.493476
+      }
+    }
+  ]
+}

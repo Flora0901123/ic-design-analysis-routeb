@@ -1,0 +1,96 @@
+{
+  "status": "HALF_SINGLE_DOUBLE_PIPELINE_DIFFERENTIAL_PASS",
+  "scope": "two-state whole FMA pipeline differential only; not independent IEEE oracle, four-state, integrated LLM or PPA signoff",
+  "physical_signoff": false,
+  "source_sha256": {
+    "8-本轮实验/GPU新身份物理输入准备-20261110/snapshot/project-physical.v": "ce93aaba3171155f57c42f73112eccd221a96d71444fef423e12d4f525033709",
+    "8-本轮实验/GPU-FMA分组进位候选-20261112/project-physical-fma.v": "b03509698ed1c1d26836d61f21d3bf6fb71101dc89053f7ed2fad7cdd7858b4c"
+  },
+  "stages": [
+    {
+      "command": [
+        "/root/.cache/routeb-verilator-5.040/verilator-5.040/bin/verilator",
+        "--binary",
+        "--timing",
+        "-Wno-fatal",
+        "--top-module",
+        "tb",
+        "-j",
+        "1",
+        "--Mdir",
+        "/root/.cache/routeb-fma-pipeline-20261120/obj_dir",
+        "ref_fma.v",
+        "dut_fma.v",
+        "tb.sv"
+      ],
+      "log": "compile.log",
+      "exit_code": 0,
+      "seconds": 91.64407875699908,
+      "log_sha256": "a60ec1d3a23fd16bf3255b09aa1380cd238e2ef46ce34774a9c86b93e890526d"
+    },
+    {
+      "command": [
+        "/root/.cache/routeb-fma-pipeline-20261120/obj_dir/Vtb"
+      ],
+      "log": "simulation.log",
+      "exit_code": 0,
+      "seconds": 0.7260031440018793,
+      "log_sha256": "1267baef362c55de1fcd90a69f3e0245326365d9991457336c340754d85d4571"
+    }
+  ],
+  "ref_modules": [
+    "FullAdder",
+    "VX_csa_32",
+    "VX_csa_42",
+    "VX_csa_block",
+    "VX_csa_tree",
+    "VX_find_first",
+    "VX_fma_unit_rtl",
+    "VX_fp_classifier",
+    "VX_ks_adder",
+    "VX_lzc",
+    "VX_pipe_register",
+    "VX_wallace_mul",
+    "counter_5to3"
+  ],
+  "dut_modules": [
+    "FullAdder",
+    "VX_csa_32",
+    "VX_csa_42",
+    "VX_csa_block",
+    "VX_csa_tree",
+    "VX_find_first",
+    "VX_fma_unit_rtl",
+    "VX_fp_classifier",
+    "VX_ks_adder",
+    "VX_lzc",
+    "VX_pipe_register",
+    "VX_wallace_mul",
+    "counter_5to3",
+    "routeb_fma_accumulate",
+    "routeb_fma_prefix_add"
+  ],
+  "execution_cache": "/root/.cache/routeb-fma-pipeline-20261120",
+  "resources": {
+    "path": "/sys/fs/cgroup/routeb-course-qualification",
+    "observed_epoch": 1795170521.1224113,
+    "limits": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 34605183349\nuser_usec 34547454387\nsystem_usec 57728962\nnice_usec 0\nnr_periods 175107\nnr_throttled 47308\nthrottled_usec 140470862\nnr_bursts 0\nburst_usec 0",
+      "memory.max": "8589934592",
+      "memory.current": "6560059392",
+      "memory.peak": "7053602816",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0",
+      "cgroup.procs": "408\n411\n493\n1760\n2178\n2179\n2273"
+    }
+  },
+  "verilator_sha256": "d63cbbaf4090eb558c24ec459477ca9d00edec93b7f01bf239d44f326becc0f3",
+  "executable_sha256": "52e32cfcccbf0eff8d929f06170d712db10633746b986d4f501bfd551e9e2fc3",
+  "results": [
+    "FMA_PIPE_PASS id=0 width=16 cycles=5000 checked=4527 stalls=298 resets=22 bubbles=328",
+    "FMA_PIPE_PASS id=1 width=32 cycles=5000 checked=4522 stalls=321 resets=22 bubbles=321",
+    "FMA_PIPE_PASS id=2 width=64 cycles=5000 checked=4543 stalls=303 resets=22 bubbles=315"
+  ]
+}

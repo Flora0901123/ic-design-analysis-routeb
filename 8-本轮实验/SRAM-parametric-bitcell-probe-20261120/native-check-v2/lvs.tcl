@@ -1,0 +1,2 @@
+lvs {routeb_new_1w1r_8x128_routeb_pbitcell_1w1r.spice routeb_new_1w1r_8x128_routeb_pbitcell_1w1r} {routeb_new_1w1r_8x128_routeb_pbitcell_1w1r.sp routeb_new_1w1r_8x128_routeb_pbitcell_1w1r} setup.tcl lvs.report -full -json
+quit

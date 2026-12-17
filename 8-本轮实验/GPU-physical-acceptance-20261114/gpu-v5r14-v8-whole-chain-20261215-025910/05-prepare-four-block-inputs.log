@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/prepare_same_version_gpu_blocks_20261129.py", line 67, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/prepare_same_version_gpu_blocks_20261129.py", line 29, in main
+    assert p.returncode==0,(O/'prepare.log').read_text()[-2000:]
+           ^^^^^^^^^^^^^^^
+AssertionError: ROUTEB_PIN_SPILL LL vert=561 horz=3998 far=0 reassigned=1038
+ROUTEB_PIN_SPILL LR vert=267 horz=4676 far=0 reassigned=1244
+ROUTEB_PIN_SPILL UL vert=5568 horz=2688 far=5392 reassigned=0
+Traceback (most recent call last):
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py", line 512, in <module>
+    main()
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py", line 380, in main
+    px_far=legalize([w/2 for _ in far],margin,w-margin,args.pin_pitch[1]/2,forbid_far)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-four-block-inputs-20261215-025910/prepare.py", line 137, in legalize
+    raise ValueError(f'{len(order)} pins do not fit {len(slots)} slots')
+ValueError: 11003 pins do not fit 8229 slots
+

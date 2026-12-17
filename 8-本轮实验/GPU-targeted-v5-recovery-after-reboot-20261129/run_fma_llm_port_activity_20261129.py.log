@@ -1,0 +1,15 @@
+CONTROL_VERIFIED 0 P1-MINI-01
+CONTROL_VERIFIED 290 P1-MINI-30
+CONTROL_VERIFIED 330 P2-MINI-01
+CONTROL_VERIFIED 620 P2-MINI-30
+CONTROL_VERIFIED 660 P3-MINI-01
+CONTROL_VERIFIED 950 P3-MINI-30
+{"status": "FAILED", "error": "AssertionError('Incomplete trace: no SV final marker')"}
+Traceback (most recent call last):
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_fma_llm_port_activity_20261129.py", line 74, in <module>
+    F=E/'Nano冻结问题GPU目标-20261108/09';meta=json.loads((F/'image/manifest.json').read_text());image=F/'image/image.bin';assert sha(image)==meta['image_sha256'] and not meta['contains_expected_tokens'];state.update(status='FULL_LLM_RUNNING',question='一加一等于几？',image_sha256=sha(image),kernel_build_sha256=sha(B/'build.json'));save();code=run([str(D/'host'),str(image),str(len(meta['prompt_tokens']))],D,10800,audit=True);assert code==0,code
+                                                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_fma_llm_port_activity_20261129.py", line 55, in run
+    end=re.search(rb'(?m)^E ([0-9]+)\n?\Z',tail);assert end,'Incomplete trace: no SV final marker'
+                                                        ^^^
+AssertionError: Incomplete trace: no SV final marker

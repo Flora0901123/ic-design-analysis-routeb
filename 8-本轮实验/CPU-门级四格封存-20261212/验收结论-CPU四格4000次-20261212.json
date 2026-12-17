@@ -1,0 +1,149 @@
+{
+  "status": "CPU_FOUR_CELL_4000_VERIFICATION_AND_SYNTH10_ARCHIVED_SEALED",
+  "total_verified_runs": 4000,
+  "cells": {
+    "before_rtl": {
+      "count": 1000,
+      "path": "8-本轮实验\\CPU-promotion-audit\\parent\\console.log",
+      "sha256": "4cdc6c215d77f8aab138eb38eb34bb978979fa1152d1b1ec95d0c70393cd9163",
+      "cycles_sum": 46278804
+    },
+    "before_gate": {
+      "count": 1000,
+      "path": "8-本轮实验\\CPU-门级四格封存-20261212\\gate_baseline_1000.log",
+      "sha256": "243a289743fa04d06840d94f9900877a69cbf26447552feb799800578bb14697",
+      "cycles_sum": 46278804
+    },
+    "after_rtl": {
+      "count": 1000,
+      "path": "8-本轮实验\\CPU-promotion-audit\\candidate\\console.log",
+      "sha256": "83cd60540863609d0a4eeca723e98616dbe859a66d898da4bf7fbaa5ed068c98",
+      "cycles_sum": 44290741
+    },
+    "after_gate": {
+      "count": 1000,
+      "path": "8-本轮实验\\CPU-门级四格封存-20261212\\gate_candidate_1000.log",
+      "sha256": "bb0071343a0e96474e96901d739c0e80b2571f7bafc1d12e4888d5f1b353d4a4",
+      "cycles_sum": 44290741
+    }
+  },
+  "equivalence_checks": {
+    "before_rtl_vs_gate_all_9_fields_mismatch": {
+      "status": 0,
+      "cycles": 0,
+      "instructions": 0,
+      "ibus": 0,
+      "dbus": 0,
+      "dma": 0,
+      "primitive": 0,
+      "bits": 0,
+      "selected": 0
+    },
+    "after_rtl_vs_gate_all_9_fields_mismatch": {
+      "status": 0,
+      "cycles": 0,
+      "instructions": 0,
+      "ibus": 0,
+      "dbus": 0,
+      "dma": 0,
+      "primitive": 0,
+      "bits": 0,
+      "selected": 0
+    },
+    "before_gate_vs_after_gate_functional_4_fields_mismatch": {
+      "status": 0,
+      "primitive": 0,
+      "bits": 0,
+      "selected": 0
+    },
+    "all_zero_mismatch": true
+  },
+  "gate_and_rtl_identical_performance": {
+    "overall_equal_weight_geomean_speedup": 1.057105,
+    "overall_equal_weight_gain_pct": 5.7105,
+    "overall_cycle_reduction_pct": 5.402,
+    "by_operator": {
+      "p1": {
+        "count": 330,
+        "geomean_speedup": 1.073982,
+        "geomean_gain_pct": 7.3982,
+        "cycle_reduction_pct": 6.8886
+      },
+      "p2": {
+        "count": 340,
+        "geomean_speedup": 1.062152,
+        "geomean_gain_pct": 6.2152,
+        "cycle_reduction_pct": 5.8515
+      },
+      "p3": {
+        "count": 330,
+        "geomean_speedup": 1.0354,
+        "geomean_gain_pct": 3.54,
+        "cycle_reduction_pct": 3.419
+      }
+    },
+    "slower_records": 3,
+    "regressions_gt_5_count": 0,
+    "max_regression_pct": 1.6571
+  },
+  "dut_gate10_abc_mapped": {
+    "path": "8-本轮实验\\CPU-门级四格封存-20261212\\dut_gate10.v",
+    "bytes": 43502890,
+    "sha256": "b245b715731de69dd581268eb74f6d76fc3153b6a04adbb1bf67b7a093e4a049",
+    "abc_liberty_completed": true,
+    "sky130_stdcell_instances": 274647,
+    "rom_bank_instances": 0,
+    "assign_statements": 2204,
+    "reg_declarations": 0,
+    "audit_finding": "abc -liberty completed cleanly (274,647 sky130_fd_sc_hd cells, 74,373 DFFs + 200,274 comb cells, closing dut_gate9 missing-ABC defect), BUT independent audit caught that opt_clean pruned the 84 bank_bb.v blackbox instances (rom_banks=0) and left 1 $assert cell; requires (* keep *) on bank_bb.v + delete t:$assert before CPU top P&R."
+  },
+  "candidate_rom_banks_pr": {
+    "all_128_complete_marker": true,
+    "done_entries": 84,
+    "pnr_ok_drc0_count": 80,
+    "zero_macro_empty_rom_count": 4,
+    "zero_macro_banks": [
+      "candidate/student_mini_cpu_rom_bank_16_q0",
+      "candidate/student_mini_cpu_rom_bank_18_q0",
+      "candidate/student_mini_cpu_rom_bank_20_q2",
+      "candidate/student_mini_cpu_rom_bank_20_q3"
+    ]
+  },
+  "honest_boundaries": [
+    "CPU 1000/1000 gate-level simulations (baseline & candidate) use cpu-soc-gate-1000-fix.v and cpu-soc-gate-cand-fix.v (all logic mapped to sky130_fd_sc_hd leaf cells; internal memories/SDRAM retained as behavioral arrays with POR reset fix), not post-route SDF back-annotated whole-top netlists.",
+    "Parent has 81 P&R DRC=0 banks + 3 zero-ROM banks = 84/84; Candidate has 80 P&R DRC=0 banks + 4 zero-ROM banks = 84/84; CPU top-level whole-chip OpenROAD P&R with dut_gate10.v + 84 bank macros remains open.",
+    "Single-bank bank00q0 SPEF (+2.50 ns) vs SDF (+3.51 ns) 1.01 ns modeling difference is documented transparently (both positive at 100 MHz)."
+  ],
+  "archived_files": {
+    "gate_baseline_1000.log": {
+      "source": "\\root\\gate_1000fix_run.log",
+      "bytes": 211318,
+      "sha256": "243a289743fa04d06840d94f9900877a69cbf26447552feb799800578bb14697"
+    },
+    "gate_candidate_1000.log": {
+      "source": "\\root\\gate_cand_1000_run.log.finished-20261211",
+      "bytes": 211127,
+      "sha256": "bb0071343a0e96474e96901d739c0e80b2571f7bafc1d12e4888d5f1b353d4a4"
+    },
+    "synth10.log": {
+      "source": "\\root\\dut-synth\\synth10.log",
+      "bytes": 1212637,
+      "sha256": "3951e32394b1c722cb328502cf9a8bea436116631b3b69ff1e6bb0b43bc82cc5"
+    },
+    "synth10.ys": {
+      "source": "\\root\\dut-synth\\synth10.ys",
+      "bytes": 630,
+      "sha256": "d71074a9561db1915a0e7b6e639eeb0a5081cc71b944d3be05a0f392a31620c2"
+    },
+    "cand_pr.log": {
+      "source": "\\root\\cand_pr.log",
+      "bytes": 6247,
+      "sha256": "316a43fd67c4cad75c563d8d29534219fe23b0c59d4309e1b98c58df1a2d8ab7"
+    },
+    "dut_gate10.v": {
+      "source": "\\root\\dut-synth\\dut_gate10.v",
+      "bytes": 43502890,
+      "sha256": "b245b715731de69dd581268eb74f6d76fc3153b6a04adbb1bf67b7a093e4a049"
+    }
+  }
+}

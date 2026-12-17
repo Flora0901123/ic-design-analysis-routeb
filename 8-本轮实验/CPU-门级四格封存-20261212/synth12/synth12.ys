@@ -1,0 +1,30 @@
+read_verilog -sv /root/dut-synth/sim_dut_bank128.v
+read_verilog -sv /root/dut-synth/VexRiscv_Full_4k.v
+read_verilog -sv /root/dut-synth/course_csr.sv
+read_verilog -sv /root/dut-synth/litex_wishbone_csr_bridge.sv
+read_verilog -sv /root/dut-synth/litex_descriptor_engine.sv
+read_verilog -sv /root/dut-synth/litex_native_dma_bridge.sv
+read_verilog -sv /root/dut-synth/student_mini_native_dma_bridge.sv
+read_verilog -sv /root/dut-synth/accelerator_shell.sv
+read_verilog -lib /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/CPU-门级四格封存-20261212/synth11/bank_bb_blackbox.v
+hierarchy -top cpu_student_mini_dut
+proc
+opt_expr
+memory_collect
+memory_map
+opt_expr
+techmap -map +/techmap.v
+opt_expr
+flatten
+setattr -set keep 1 t:student_mini_cpu_rom_bank_*
+opt_clean
+simplemap
+opt_clean
+dfflibmap -liberty /root/dut-synth/sky130.lib
+abc -liberty /root/dut-synth/sky130.lib
+delete t:$print
+delete t:$assert
+opt_clean
+stat
+select -count t:student_mini_cpu_rom_bank_*
+write_verilog -noattr /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/CPU-门级四格封存-20261212/synth12/dut_gate12.v

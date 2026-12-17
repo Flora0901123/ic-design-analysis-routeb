@@ -1,0 +1,22 @@
+{
+  "status": "GPU_HYBRID_V5R14_V8_WHOLE_CHAIN_REPAIR_REQUIRED",
+  "pid": 294,
+  "source_sha256": "cbaf28c3d9a471268006cad1125e074814061f1f6cd9df3cca0cda8cc28ffdfe",
+  "start_epoch": 1797327922.9076097,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "stage": "03-164-macro-floorplan-hybrid",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py",
+      "source_sha256": "6b198c4c4e3072f93611806a78e34424d1bd9aa3e946b01550a69182d11c336a",
+      "start_epoch": 1797327923.0005877,
+      "pid": 381,
+      "exit_code": 1,
+      "end_epoch": 1797327949.2747915,
+      "log_sha256": "527d2a0ab6d969be7d8082c4c57de3d4ecb28f717c0d8465e0e5f8f195909f76"
+    }
+  ],
+  "end_epoch": 1797327949.437658,
+  "error": "AssertionError(('03-164-macro-floorplan-hybrid', 1, '{\"status\": \"WAITING_FOR_MACRO_QUALIFICATION\", \"blocked\": [\"8x128\", \"20x64\"], \"out\": \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-same-version-floorplan-20261215-094523\"}\\nTraceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py\", line 244, in <module>\\n    main()\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py\", line 173, in main\\n    assert not receipt[\"blocked\"], f\"Blocked: {receipt[\\'blocked\\']}\"\\n           ^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: Blocked: [\\'8x128\\', \\'20x64\\']\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 75, in main\n    raw_fp = run_py(\"03-164-macro-floorplan-hybrid\", A / \"bind_hybrid_used_family_floorplan_20261215.py\", [\"--execute\"])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 61, in run_py\n    assert code == 0, (tag, code, log_path.read_text(errors=\"replace\")[-2000:])\n           ^^^^^^^^^\nAssertionError: ('03-164-macro-floorplan-hybrid', 1, '{\"status\": \"WAITING_FOR_MACRO_QUALIFICATION\", \"blocked\": [\"8x128\", \"20x64\"], \"out\": \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-physical-acceptance-20261114/used-family-same-version-floorplan-20261215-094523\"}\\nTraceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py\", line 244, in <module>\\n    main()\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py\", line 173, in main\\n    assert not receipt[\"blocked\"], f\"Blocked: {receipt[\\'blocked\\']}\"\\n           ^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: Blocked: [\\'8x128\\', \\'20x64\\']\\n')\n"
+}

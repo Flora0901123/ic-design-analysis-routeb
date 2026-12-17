@@ -1,0 +1,113 @@
+// Verilated -*- C++ -*-
+// DESCRIPTION: Verilator output: Design implementation internals
+// See Vtb.h for the primary calling header
+
+#include "Vtb__pch.h"
+#include "Vtb_ref_VX_csa_42__N38_W3a.h"
+
+VL_ATTR_COLD void Vtb_ref_VX_csa_42__N38_W3a___ctor_var_reset(Vtb_ref_VX_csa_42__N38_W3a* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+                  Vtb_ref_VX_csa_42__N38_W3a___ctor_var_reset\n"); );
+    Vtb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Body
+    const uint64_t __VscopeHash = VL_MURMUR64_HASH(vlSelf->name());
+    vlSelf->a = VL_SCOPED_RAND_RESET_Q(56, __VscopeHash, 510903276987443985ull);
+    vlSelf->b = VL_SCOPED_RAND_RESET_Q(56, __VscopeHash, 16900879642891266615ull);
+    vlSelf->c = VL_SCOPED_RAND_RESET_Q(56, __VscopeHash, 15598372446745583797ull);
+    vlSelf->d = VL_SCOPED_RAND_RESET_Q(56, __VscopeHash, 1720370409040345145ull);
+    vlSelf->sum = VL_SCOPED_RAND_RESET_Q(58, __VscopeHash, 17823321413984766096ull);
+    vlSelf->carry = VL_SCOPED_RAND_RESET_Q(58, __VscopeHash, 16970673489425401941ull);
+    vlSelf->__PVT__cout__BRA__0__KET__ = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10188315564258553647ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__1__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16424156535164494710ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__2__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1281126745778879015ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__3__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 6958187306745244921ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__4__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 672283151022891520ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__5__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16023495950466992510ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__6__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 5206203489669030971ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__7__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 870724754237997288ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__8__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4719163456574658915ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__9__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12717944827410682406ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__10__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 7450885650064809984ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__11__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1228555300982907551ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__12__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14933209215274765944ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__13__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1639409169786768899ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__14__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 11789608699147698299ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__15__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12234992055945469335ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__16__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 6798097035655072018ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__17__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13646093005869613614ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__18__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 7453837896266960846ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__19__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 7660827758192894261ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__20__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 6599178156250927652ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__21__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10687582848175428021ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__22__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15967677724886741007ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__23__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 3501501065408781255ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__24__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 18030081308740983749ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__25__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4320381732065833929ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__26__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 5432062516307878724ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__27__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1536439670341902815ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__28__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 11036869864592441313ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__29__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 9469891406510542863ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__30__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14644389462482361403ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__31__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 9589125422922128540ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__32__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 18178810409211888525ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__33__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13696142855506091906ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__34__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 9473159208269025218ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__35__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10757559340193404458ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__36__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 7011667230991370022ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__37__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12417714950779837067ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__38__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1326756073799813277ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__39__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1643417408397917122ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__40__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 7300572043442581249ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__41__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 2788085630580857851ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__42__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4438753559820134405ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__43__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 17059192780973039763ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__44__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13239245272306500224ull);
+    vlSelf->__Vcellout__g_compress_4_2__BRA__45__KET____DOT__u_counter_5to3__cout = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 11413825657140137540ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__0__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14845888671447415173ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__1__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10498455063879679011ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__2__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 5600592695673739587ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__3__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14658149684787573467ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__4__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 5518237901303562339ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__5__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1187683045962378941ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__6__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 7302997818968615808ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__7__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 3329773881688100841ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__8__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14385950013124522046ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__9__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4148537218116053067ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__10__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1876504507263654572ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__11__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 11506736678480403862ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__12__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 7486791994305539466ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__13__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13875918579325887864ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__14__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 820376650684642909ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__15__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14724165134861352115ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__16__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 9845303230691181338ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__17__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 17250358522326893237ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__18__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 3454910695732755772ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__19__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 11750311809214526709ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__20__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15709934420411696164ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__21__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 13955033345638884786ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__22__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 8073829381135438850ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__23__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 17841181704529288414ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__24__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 2101565729471182775ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__25__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12723232793713643876ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__26__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12196439432999771729ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__27__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12777147562801954569ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__28__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16752203470863266296ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__29__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16527573466090159770ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__30__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14113281504340203417ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__31__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4697069604423740528ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__32__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15547781910485647080ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__33__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15790627662971226552ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__34__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 2061508228287792891ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__35__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 2240164276913838072ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__36__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16939547993789794045ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__37__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4487547526260937201ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__38__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16122418627003313370ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__39__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 10894457096851032387ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__40__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 1652064107489215163ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__41__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 11117765566745298080ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__42__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 127643358056604984ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__43__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16721624211483835677ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__44__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 9206348937687214625ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__45__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 6818134006808286231ull);
+    vlSelf->__PVT__g_compress_4_2__BRA__46__KET____DOT__u_counter_5to3__DOT__s1 = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 17599640945277235876ull);
+}

@@ -1,0 +1,69 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+ROUTEB_GRT_TRY guide=route.guide congestion_iterations=10
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met4
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 0.6150
+[INFO GRT-0003] Macros: 64
+[INFO GRT-0004] Blockages: 796864
+[INFO GRT-0019] Found 3661 clock nets.
+[WARNING GRT-0281] Net part_one_ has a large fanout of 1132 terminals.
+[WARNING GRT-0281] Net part_zero_ has a large fanout of 6149 terminals.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 6149
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal    3215594       3215594          0.00%
+met2       Vertical      2797520       2797520          0.00%
+met3       Horizontal    2013928       2016104          -0.11%
+met4       Vertical      1212949       1212949          0.00%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0102] Start extra iteration 1/10
+[INFO GRT-0102] Start extra iteration 2/10
+[INFO GRT-0102] Start extra iteration 3/10
+[INFO GRT-0102] Start extra iteration 4/10
+[INFO GRT-0102] Start extra iteration 5/10
+[INFO GRT-0102] Start extra iteration 6/10
+[INFO GRT-0102] Start extra iteration 7/10
+[INFO GRT-0102] Start extra iteration 8/10
+[INFO GRT-0102] Start extra iteration 9/10
+[INFO GRT-0102] Start extra iteration 10/10
+[INFO GRT-0197] Via related to pin nodes: 1523417
+[INFO GRT-0198] Via related Steiner nodes: 46607
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 2534246
+[INFO GRT-0112] Final usage 3D: 13879801
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1           3215594       2058569           64.02%            15 /  2 / 62880
+met2           2797520       2217176           79.26%             2 / 16 / 100695
+met3           2016104       1242218           61.61%            12 /  1 / 95592
+met4           1212949        759100           62.58%             1 / 11 / 14496
+---------------------------------------------------------------------------------------
+Total          9242167       6277063           67.92%            30 / 30 / 273663
+
+[INFO GRT-0018] Total wirelength: 51397410 um
+[INFO GRT-0014] Routed nets: 239033
+[WARNING GRT-0115] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+[INFO GRT-0303] Global routing runtime = 00:31:48
+ROUTEB_GRT_OK guide=route.guide congestion_iterations=10
+[INFO GRT-0006] Repairing antennas, iteration 1.

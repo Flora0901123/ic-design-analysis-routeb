@@ -1,0 +1,28 @@
+{
+  "scope": "routed DUT flow (128-word ROM banks)",
+  "source_sim_v": "student-mini-v1-cpu-gpu/sources/build/student-mini/cpu/dcf304b723c11d9865ed109c805845e882c129a1688687f3eb45a3bb3262dd30/soc/gateware/sim.v",
+  "rom_bank_rtl_root": "8-本轮实验/CPU-promotion-audit/ROM-bank-rebuild-preflight-155439/{parent,candidate}",
+  "bank_split": "512 words -> 4 x 128 words",
+  "dut_module": "cpu_student_mini_dut",
+  "dut_rom_instances": 84,
+  "tools": {
+    "openroad": "26Q2-1164-g08f67ee5ec",
+    "yosys": "0.33",
+    "pdk": "sky130A (openram-b2b069c bundle)"
+  },
+  "constraints": {
+    "clock_period_ns": 10,
+    "input_delay_ns": 3.0,
+    "output_delay_ns": 5.0
+  },
+  "bank_pnr_params": {
+    "die": "180x180",
+    "core": "10.12 10.88 169.8 168.32",
+    "density": 0.20,
+    "placement": "routability_driven",
+    "max_fanout": 24,
+    "routing_layers": "met1-met4",
+    "pdn": "met1 followpin 0.48/5.44 + met4 stripe 1.6/22.0/offset 22.0",
+    "pin_region": "bottom"
+  }
+}

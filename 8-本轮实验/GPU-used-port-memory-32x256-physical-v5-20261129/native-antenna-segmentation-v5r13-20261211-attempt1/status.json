@@ -1,0 +1,32 @@
+{
+  "status": "V5R13_CHAIN_FIX_FAILED",
+  "controller_pid": 416,
+  "controller_source_sha256": "80cdb7f9974c6c129481d52e309311b7420ab47f29b94e9e34d031519e73a993",
+  "parent_odb_sha256": "c34b7d5a3d6edbe131b48893a414dbfb724df9c34c6966f0bda833d7728bd763",
+  "chains": [
+    {
+      "idx": "0",
+      "nseg": 8,
+      "orig_net": "routeb_leaf_net_17_16292",
+      "label": "seg_0"
+    },
+    {
+      "idx": "1",
+      "nseg": 4,
+      "orig_net": "routeb_leaf_net_4_1671",
+      "label": "seg_1"
+    },
+    {
+      "idx": "2",
+      "nseg": 6,
+      "orig_net": "routeb_v5r8_segnet_3_1",
+      "label": "seg_2"
+    }
+  ],
+  "method": "reconnect A pins of existing v5r9 buffers: seg_k.A <- segnet_{k+1}; tail keeps orig net",
+  "bug_fixed": "v5r9 seg_0/seg_1/seg_2: seg_1.A floating + seg_k.A direction reversed",
+  "full_gpu_signoff": false,
+  "active_pid": 418,
+  "error": "AssertionError((1, 'OpenROAD 26Q2-1164-g08f67ee5ec \\nFeatures included (+) or not (-): +GPU +GUI +Python\\nThis program is licensed under the BSD-3 license. See the LICENSE file for details.\\nComponents of this program may be licensed under more restrictive licenses which must be honored.\\n[INFO ORD-0030] Using 8 thread(s).\\nError: run.tcl, 24 wrong # args: should be \"dict create ?key value ...?\"\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/7-\u5ba1\u8ba1\u4e0e\u9a8c\u6536/repair_used32_native_segment_v5r13_20261211.py\", line 226, in <module>\n    assert code == 0 and 'ROUTEB_V5R13_ECO_DONE' in raw, (code, raw[-6000:])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (1, 'OpenROAD 26Q2-1164-g08f67ee5ec \\nFeatures included (+) or not (-): +GPU +GUI +Python\\nThis program is licensed under the BSD-3 license. See the LICENSE file for details.\\nComponents of this program may be licensed under more restrictive licenses which must be honored.\\n[INFO ORD-0030] Using 8 thread(s).\\nError: run.tcl, 24 wrong # args: should be \"dict create ?key value ...?\"\\n')\n"
+}

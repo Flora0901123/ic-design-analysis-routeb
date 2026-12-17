@@ -1,0 +1,72 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+[WARNING STA-0450] virtual clock io_clock can not be propagated.
+ROUTEB_PIN_GEOMETRY_PASS moved=16221
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |    244101
+    final |     +0.8% |    2051 |   10216 |          6208 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1693 slew violations.
+[INFO RSZ-0035] Found 4779 fanout violations.
+[INFO RSZ-0036] Found 219 capacitance violations.
+[INFO RSZ-0039] Resized 2051 instances.
+[INFO RSZ-0038] Inserted 10216 buffers in 6208 nets.
+ROUTEB_SNAP_OUT_OF_MACROS moved=497
+[INFO DPL-0006] Core area: 15243557.28 um^2, Instances area: 2688707.43 um^2, Utilization: 17.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 1086 sites horizontally, +/- 183 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                  242578
+Diamond Move Success:         242578 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement     479781.2 u
+average displacement        1.5 u
+max displacement         1278.8 u
+original HPWL        38789466.9 u
+legalized HPWL       38846813.2 u
+delta HPWL                    0 %
+
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met4
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 0.6150
+[INFO GRT-0003] Macros: 64
+[INFO GRT-0004] Blockages: 796619
+[INFO GRT-0019] Found 5742 clock nets.
+[WARNING GRT-0281] Net part_one_ has a large fanout of 1132 terminals.
+[WARNING GRT-0281] Net part_zero_ has a large fanout of 6149 terminals.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 6149
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal    3214985       3214985          0.00%
+met2       Vertical      2797520       2797520          0.00%
+met3       Horizontal    2013928       2016104          -0.11%
+met4       Vertical      1212949       1212949          0.00%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0102] Start extra iteration 1/10
+[INFO GRT-0102] Start extra iteration 2/10
+[ERROR GRT-0228] Horizontal edge usage exceeds the maximum allowed. (13, 74) usage=65535 limit=3000
+Error: timing-global-route.tcl, 115 GRT-0228

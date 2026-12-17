@@ -1,0 +1,22 @@
+{
+  "status": "GPU_HYBRID_V5R14_V8_WHOLE_CHAIN_REPAIR_REQUIRED",
+  "pid": 294,
+  "source_sha256": "cbaf28c3d9a471268006cad1125e074814061f1f6cd9df3cca0cda8cc28ffdfe",
+  "start_epoch": 1797327889.2113109,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "stage": "03-164-macro-floorplan-hybrid",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py",
+      "source_sha256": "c7047d49b1a5139c452eb3eea040f2cfa5de7058d70ee650a3aacf91921026d4",
+      "start_epoch": 1797327889.3334036,
+      "pid": 392,
+      "exit_code": 1,
+      "end_epoch": 1797327897.6089277,
+      "log_sha256": "66156779ed98b49b74d7eb4266bb14aa7cbf5ddc8ddaeee7931393cb6485961c"
+    }
+  ],
+  "end_epoch": 1797327897.7177322,
+  "error": "AssertionError(('03-164-macro-floorplan-hybrid', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py\", line 244, in <module>\\n    main()\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py\", line 75, in main\\n    assert inst_clean in found and found[inst_clean][0] == exp_master, (inst_clean, exp_master)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'core.g_clusters\\\\\\\\[0\\\\\\\\].cluster.g_sockets\\\\\\\\[0\\\\\\\\].socket.icache.g_cache_wrap\\\\\\\\[0\\\\\\\\].cache_wrap.g_cache.cache.g_banks\\\\\\\\[0\\\\\\\\].bank.cache_data.g_data_slice\\\\\\\\[0\\\\\\\\].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice\\\\\\\\[0\\\\\\\\].u_raw.mem\\', \\'routeb_sc_gpu_memory_32x256\\')\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 75, in main\n    raw_fp = run_py(\"03-164-macro-floorplan-hybrid\", A / \"bind_hybrid_used_family_floorplan_20261215.py\", [\"--execute\"])\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 61, in run_py\n    assert code == 0, (tag, code, log_path.read_text(errors=\"replace\")[-2000:])\n           ^^^^^^^^^\nAssertionError: ('03-164-macro-floorplan-hybrid', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py\", line 244, in <module>\\n    main()\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/bind_hybrid_used_family_floorplan_20261215.py\", line 75, in main\\n    assert inst_clean in found and found[inst_clean][0] == exp_master, (inst_clean, exp_master)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'core.g_clusters\\\\\\\\[0\\\\\\\\].cluster.g_sockets\\\\\\\\[0\\\\\\\\].socket.icache.g_cache_wrap\\\\\\\\[0\\\\\\\\].cache_wrap.g_cache.cache.g_banks\\\\\\\\[0\\\\\\\\].bank.cache_data.g_data_slice\\\\\\\\[0\\\\\\\\].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice\\\\\\\\[0\\\\\\\\].u_raw.mem\\', \\'routeb_sc_gpu_memory_32x256\\')\\n')\n"
+}

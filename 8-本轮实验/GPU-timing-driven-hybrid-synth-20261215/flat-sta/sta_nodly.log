@@ -1,0 +1,215 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+[INFO ODB-0227] LEF file: tech.lef, created 13 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file sky130.lef at line 2.
+
+[INFO ODB-0227] LEF file: sky130.lef, created 437 library cells
+[INFO ODB-0227] LEF file: 32x256.lef, created 1 library cells
+[INFO ODB-0227] LEF file: 8x1024.lef, created 1 library cells
+[INFO ODB-0227] LEF file: 8x128.lef, created 1 library cells
+[INFO ODB-0227] LEF file: 20x64.lef, created 1 library cells
+[WARNING IFP-0028] Core area lower left (20.000, 20.000) snapped to (20.240, 21.760).
+[INFO IFP-0001] Added 2925 rows of 17303 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 8000.000 8000.000 ) um
+[INFO IFP-0101] Core BBox: ( 20.240 21.760 ) ( 7979.620 7977.760 ) um
+[INFO IFP-0102] Core area:                     63324827.280 um^2
+[INFO IFP-0103] Total instances area:          43068795.493 um^2
+[INFO IFP-0104] Effective utilization:                0.680
+[INFO IFP-0105] Number of instances:                 507563
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +1.0% |       0 |   28812 |         58588 |    539055
+    final |     +1.0% |       5 |   28812 |         58588 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 5 slew violations.
+[INFO RSZ-0036] Found 5 capacitance violations.
+[INFO RSZ-0039] Resized 5 instances.
+[INFO RSZ-0038] Inserted 28812 buffers in 58588 nets.
+=== FLAT HYBRID AFTER repair_design (NO DLY CELLS) ===
+worst slack max -3.35
+worst slack min 0.31
+tns max -304.29
+Startpoint                           Endpoint                               Slack
+--------------------------------------------------------------------------------
+_414161_/Q (sky130_fd_sc_hd__lpflow_isobufsrc_1) _414024_/A (sky130_fd_sc_hd__lpflow_isobufsrc_1)    4.73
+_414542_/Q (sky130_fd_sc_hd__lpflow_isobufsrc_1) _414405_/A (sky130_fd_sc_hd__lpflow_isobufsrc_1)    4.73
+_414923_/Q (sky130_fd_sc_hd__lpflow_isobufsrc_1) _414786_/A (sky130_fd_sc_hd__lpflow_isobufsrc_1)    4.73
+_415304_/Q (sky130_fd_sc_hd__lpflow_isobufsrc_1) _415167_/A (sky130_fd_sc_hd__lpflow_isobufsrc_1)    4.73
+_415685_/Q (sky130_fd_sc_hd__lpflow_isobufsrc_1) _415548_/A (sky130_fd_sc_hd__lpflow_isobufsrc_1)    4.73
+_844023_/Q (routeb_sc_gpu_memory_32x256) core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/csb1 (routeb_sc_gpu_memory_32x256)   -3.35
+_844023_/Q (routeb_sc_gpu_memory_32x256) core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[10].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/csb1 (routeb_sc_gpu_memory_32x256)   -3.35
+_844023_/Q (routeb_sc_gpu_memory_32x256) core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[11].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/csb1 (routeb_sc_gpu_memory_32x256)   -3.35
+_844023_/Q (routeb_sc_gpu_memory_32x256) core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[12].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/csb1 (routeb_sc_gpu_memory_32x256)   -3.35
+_844023_/Q (routeb_sc_gpu_memory_32x256) core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[13].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/csb1 (routeb_sc_gpu_memory_32x256)   -3.35
+
+Startpoint: _414161_ (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: _414024_ (falling clock gating-check end-point clocked by core_clock)
+Path Group: gated clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _414161_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.27    0.27 ^ _414161_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.00    0.27 ^ _414024_/A (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+           0.27   data arrival time
+
+   5.00    5.00   clock core_clock (fall edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 v _414024_/SLEEP (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.00    5.00   clock gating setup time
+           5.00   data required time
+---------------------------------------------------------
+           5.00   data required time
+          -0.27   data arrival time
+---------------------------------------------------------
+           4.73   slack (MET)
+
+
+Startpoint: _414542_ (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: _414405_ (falling clock gating-check end-point clocked by core_clock)
+Path Group: gated clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _414542_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.27    0.27 ^ _414542_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.00    0.27 ^ _414405_/A (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+           0.27   data arrival time
+
+   5.00    5.00   clock core_clock (fall edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 v _414405_/SLEEP (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.00    5.00   clock gating setup time
+           5.00   data required time
+---------------------------------------------------------
+           5.00   data required time
+          -0.27   data arrival time
+---------------------------------------------------------
+           4.73   slack (MET)
+
+
+Startpoint: _844023_ (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem
+          (falling edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _844023_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   5.65    5.65 ^ _844023_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.26    5.91 v _841190_/Y (sky130_fd_sc_hd__inv_2)
+   0.22    6.14 ^ _841315_/Y (sky130_fd_sc_hd__nand2_1)
+   0.05    6.18 v _841316_/Y (sky130_fd_sc_hd__inv_1)
+   0.26    6.44 ^ _841318_/Y (sky130_fd_sc_hd__a2111oi_0)
+   0.13    6.57 v _841319_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.16    6.73 ^ _841320_/Y (sky130_fd_sc_hd__nor2_1)
+   0.18    6.91 ^ gain5170/X (sky130_fd_sc_hd__buf_8)
+   0.07    6.98 v _841321_/Y (sky130_fd_sc_hd__inv_6)
+   0.06    7.04 ^ _841367_/Y (sky130_fd_sc_hd__nand2_1)
+   0.05    7.09 v _841369_/Y (sky130_fd_sc_hd__nand2_1)
+   0.13    7.22 v _841370_/X (sky130_fd_sc_hd__xor2_1)
+   0.08    7.30 ^ _841375_/Y (sky130_fd_sc_hd__nand4_1)
+   0.04    7.34 v _841396_/Y (sky130_fd_sc_hd__nor3_1)
+   0.09    7.43 ^ _841414_/Y (sky130_fd_sc_hd__nand4_1)
+   0.06    7.49 v _841668_/Y (sky130_fd_sc_hd__nor2_1)
+   0.19    7.68 v _837552_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.30    7.98 v _834541_/X (sky130_fd_sc_hd__mux2_1)
+   0.15    8.13 v gain823/X (sky130_fd_sc_hd__buf_6)
+   0.15    8.28 v gain821/X (sky130_fd_sc_hd__buf_12)
+   0.16    8.44 v gain804/X (sky130_fd_sc_hd__buf_12)
+   0.16    8.60 v gain803/X (sky130_fd_sc_hd__buf_12)
+   0.12    8.72 v _834626_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.11    8.83 v gain701/X (sky130_fd_sc_hd__buf_2)
+   0.15    8.97 ^ _834627_/Y (sky130_fd_sc_hd__nor4_1)
+   0.15    9.12 v _834628_/Y (sky130_fd_sc_hd__nand4_1)
+   0.19    9.31 ^ _834632_/Y (sky130_fd_sc_hd__o21ai_2)
+   0.20    9.51 ^ gain409/X (sky130_fd_sc_hd__buf_12)
+   0.00    9.51 ^ core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/csb1 (routeb_sc_gpu_memory_32x256)
+           9.51   data arrival time
+
+  10.00   10.00   clock core_clock (rise edge)
+   0.00   10.00   clock network delay (ideal)
+   0.00   10.00   clock reconvergence pessimism
+          10.00 ^ core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[0].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/clk1 (routeb_sc_gpu_memory_32x256)
+  -1.01    8.99   macro clock tree delay
+  -2.83    6.16   library setup time
+           6.16   data required time
+---------------------------------------------------------
+           6.16   data required time
+          -9.51   data arrival time
+---------------------------------------------------------
+          -3.35   slack (VIOLATED)
+
+
+Startpoint: _844023_ (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[10].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem
+          (falling edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _844023_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   5.65    5.65 ^ _844023_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.26    5.91 v _841190_/Y (sky130_fd_sc_hd__inv_2)
+   0.22    6.14 ^ _841315_/Y (sky130_fd_sc_hd__nand2_1)
+   0.05    6.18 v _841316_/Y (sky130_fd_sc_hd__inv_1)
+   0.26    6.44 ^ _841318_/Y (sky130_fd_sc_hd__a2111oi_0)
+   0.13    6.57 v _841319_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.16    6.73 ^ _841320_/Y (sky130_fd_sc_hd__nor2_1)
+   0.18    6.91 ^ gain5170/X (sky130_fd_sc_hd__buf_8)
+   0.07    6.98 v _841321_/Y (sky130_fd_sc_hd__inv_6)
+   0.06    7.04 ^ _841367_/Y (sky130_fd_sc_hd__nand2_1)
+   0.05    7.09 v _841369_/Y (sky130_fd_sc_hd__nand2_1)
+   0.13    7.22 v _841370_/X (sky130_fd_sc_hd__xor2_1)
+   0.08    7.30 ^ _841375_/Y (sky130_fd_sc_hd__nand4_1)
+   0.04    7.34 v _841396_/Y (sky130_fd_sc_hd__nor3_1)
+   0.09    7.43 ^ _841414_/Y (sky130_fd_sc_hd__nand4_1)
+   0.06    7.49 v _841668_/Y (sky130_fd_sc_hd__nor2_1)
+   0.19    7.68 v _837552_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.30    7.98 v _834541_/X (sky130_fd_sc_hd__mux2_1)
+   0.15    8.13 v gain823/X (sky130_fd_sc_hd__buf_6)
+   0.15    8.28 v gain821/X (sky130_fd_sc_hd__buf_12)
+   0.16    8.44 v gain804/X (sky130_fd_sc_hd__buf_12)
+   0.16    8.60 v gain803/X (sky130_fd_sc_hd__buf_12)
+   0.12    8.72 v _834814_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.11    8.83 v gain697/X (sky130_fd_sc_hd__buf_2)
+   0.15    8.97 ^ _834815_/Y (sky130_fd_sc_hd__nor4_1)
+   0.15    9.12 v _834816_/Y (sky130_fd_sc_hd__nand4_1)
+   0.19    9.31 ^ _834820_/Y (sky130_fd_sc_hd__o21ai_2)
+   0.20    9.51 ^ gain408/X (sky130_fd_sc_hd__buf_12)
+   0.00    9.51 ^ core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[10].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/csb1 (routeb_sc_gpu_memory_32x256)
+           9.51   data arrival time
+
+  10.00   10.00   clock core_clock (rise edge)
+   0.00   10.00   clock network delay (ideal)
+   0.00   10.00   clock reconvergence pessimism
+          10.00 ^ core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[10].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro.g_slice[0].u_raw.mem/clk1 (routeb_sc_gpu_memory_32x256)
+  -1.01    8.99   macro clock tree delay
+  -2.83    6.16   library setup time
+           6.16   data required time
+---------------------------------------------------------
+           6.16   data required time
+          -9.51   data arrival time
+---------------------------------------------------------
+          -3.35   slack (VIOLATED)
+
+

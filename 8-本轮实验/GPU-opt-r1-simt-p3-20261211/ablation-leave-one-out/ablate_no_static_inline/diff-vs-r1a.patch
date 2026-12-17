@@ -1,0 +1,84 @@
+--- r1a-scalar-hoist/student_mini.cu
++++ ablate_no_static_inline/student_mini.cu
+@@ -42,7 +42,7 @@
+     return (long)(bits & 0x3ful);
+ }
+ 
+-__host__ __device__ static inline uint32_t gpu_float_bits(float value) {
++__host__ __device__ __attribute__((noinline)) static uint32_t gpu_float_bits(float value) {
+     union { float f; uint32_t u; } bits = {value};
+     return bits.u;
+ }
+@@ -89,7 +89,7 @@
+     return value < 0 ? -(int32_t)quotient : (int32_t)quotient;
+ }
+ 
+-__host__ __device__ static inline uint16_t course_gpu_bf16_rne_bits(float value) {
++__host__ __device__ __attribute__((noinline)) static uint16_t course_gpu_bf16_rne_bits(float value) {
+     uint32_t bits = gpu_float_bits(value);
+     uint32_t upper = bits >> 16;
+     uint32_t lower = bits & 0xffffu;
+@@ -97,7 +97,7 @@
+     return (uint16_t)upper;
+ }
+ 
+-__host__ __device__ static inline uint16_t course_gpu_exp_neg_q15(int32_t delta_q5_11) {
++__host__ __device__ __attribute__((noinline)) static uint16_t course_gpu_exp_neg_q15(int32_t delta_q5_11) {
+     if (delta_q5_11 > 0) delta_q5_11 = 0;
+     if (delta_q5_11 < -32768) delta_q5_11 = -32768;
+     int32_t index = gpu_round_q11_to_q6(delta_q5_11) + 1024;
+@@ -108,7 +108,7 @@
+ #endif
+ }
+ 
+-__host__ __device__ static inline int16_t course_gpu_silu_q11(int32_t value_q5_11) {
++__host__ __device__ __attribute__((noinline)) static int16_t course_gpu_silu_q11(int32_t value_q5_11) {
+     if (value_q5_11 > 32767) value_q5_11 = 32767;
+     if (value_q5_11 < -32768) value_q5_11 = -32768;
+     int32_t index = gpu_round_q11_to_q6(value_q5_11);
+@@ -270,22 +270,22 @@
+ __device__ void student_mini_execute(const uint8_t *record, student_mini_result *result);
+ #endif
+ 
+-__device__ static inline uint32_t word(const uint8_t *p, unsigned i) {
++__device__ __attribute__((noinline)) static uint32_t word(const uint8_t *p, unsigned i) {
+     p += 4 * i;
+     return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+ }
+-__device__ static inline float real(const uint8_t *p, unsigned i) {
++__device__ __attribute__((noinline)) static float real(const uint8_t *p, unsigned i) {
+     union { uint32_t u; float f; } v = {.u = word(p, i)};
+     return v.f;
+ }
+-__device__ static inline int valid_scale(float f) { return f >= 0x1p-16f && f <= 0x1p16f; }
+-__device__ static inline int64_t rne(int64_t n, int64_t d) {
++__device__ __attribute__((noinline)) static int valid_scale(float f) { return f >= 0x1p-16f && f <= 0x1p16f; }
++__device__ __attribute__((noinline)) static int64_t rne(int64_t n, int64_t d) {
+     uint64_t m = gpu_signed_magnitude_i64(n);
+     uint64_t q = m / (uint64_t)d, r = m % (uint64_t)d;
+     if (r * 2u > (uint64_t)d || (r * 2u == (uint64_t)d && (q & 1u))) ++q;
+     return n < 0 ? -(int64_t)q : (int64_t)q;
+ }
+-__device__ static inline int64_t rne15(int64_t n) {
++__device__ __attribute__((noinline)) static int64_t rne15(int64_t n) {
+     uint64_t m = gpu_signed_magnitude_i64(n);
+     uint64_t q = m >> 15, r = m & 0x7fffu;
+     if (r > 0x4000u || (r == 0x4000u && (q & 1u))) ++q;
+@@ -293,7 +293,7 @@
+ }
+ 
+ typedef struct { int32_t max, sum; int64_t value[8]; unsigned valid; } state;
+-__device__ static inline void update(state *s, int32_t score, const int8_t *v) {
++__device__ __attribute__((noinline)) static void update(state *s, int32_t score, const int8_t *v) {
+     if (!s->valid) {
+         s->valid = 1; s->max = score; s->sum = 32768;
+         for (unsigned j = 0; j < 8; ++j) s->value[j] = (int32_t)v[j] * 32768;
+@@ -305,7 +305,7 @@
+     for (unsigned j = 0; j < 8; ++j) s->value[j] = rne15(s->value[j] * a) + (int32_t)v[j] * b;
+     s->max = m;
+ }
+-__device__ static inline void merge(state *a, const state *b) {
++__device__ __attribute__((noinline)) static void merge(state *a, const state *b) {
+     if (!b->valid) return;
+     if (!a->valid) { *a = *b; return; }
+     int32_t m = a->max > b->max ? a->max : b->max;

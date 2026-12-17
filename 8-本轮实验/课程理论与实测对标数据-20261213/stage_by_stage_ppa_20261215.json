@@ -1,0 +1,95 @@
+{
+  "schema": "stage_by_stage_ppa_v1_20261215",
+  "cpu_synth15_v2": [
+    {
+      "stage": "1. Yosys+ABC Synthesis (synth15)",
+      "log": "8-本轮实验\\CPU-门级四格封存-20261212\\synth15\\synth15.log",
+      "log_sha256": "763a84008931b33c94a6ad5181b14f0e724fa421f5824dae4c1d90657a5e5349",
+      "stdcell_plus_macro_count": 269311,
+      "area_um2": null,
+      "setup_slack_ns": null,
+      "hold_slack_ns": null,
+      "notes": "abc -D 3500 with 84 (* blackbox *) ROM banks"
+    },
+    {
+      "stage": "2. Placement (Pre-Repair Estimated)",
+      "log": "8-本轮实验\\CPU-门级四格封存-20261212\\top-physical-synth15-v2-20261213\\cpu_top.log",
+      "log_sha256": "8f1dedf691301edad94f125381b505db03367291e2715faebd0f43e1a21e7325",
+      "setup_slack_ns": 0.4236,
+      "setup_line": 899,
+      "hold_slack_ns": 0.3317,
+      "hold_line": 901
+    },
+    {
+      "stage": "3. CTS (Post-CTS, Pre-Timing-Repair)",
+      "log": "8-本轮实验\\CPU-门级四格封存-20261212\\top-physical-synth15-v2-20261213\\cpu_top.log",
+      "log_sha256": "8f1dedf691301edad94f125381b505db03367291e2715faebd0f43e1a21e7325",
+      "setup_slack_ns": 0.4571,
+      "setup_line": 1075,
+      "hold_slack_ns": 0.3469,
+      "hold_line": 1077
+    },
+    {
+      "stage": "4. Global Route (Pre-ECO)",
+      "log": "8-本轮实验\\CPU-门级四格封存-20261212\\top-physical-synth15-v2-20261213\\cpu_top.log",
+      "log_sha256": "8f1dedf691301edad94f125381b505db03367291e2715faebd0f43e1a21e7325",
+      "setup_slack_ns": -0.2937,
+      "setup_line": 1164,
+      "hold_slack_ns": 0.3503,
+      "hold_line": 1166
+    },
+    {
+      "stage": "5. Global Route (Post-ECO Closed @ 100 MHz)",
+      "log": "8-本轮实验\\CPU-门级四格封存-20261212\\top-physical-synth15-v2-20261213\\cpu_top.log",
+      "log_sha256": "8f1dedf691301edad94f125381b505db03367291e2715faebd0f43e1a21e7325",
+      "setup_slack_ns": 0.1592,
+      "setup_line": 1255,
+      "hold_slack_ns": 0.3503,
+      "hold_line": 1257,
+      "area_um2": 5753623.0,
+      "area_line": 1259,
+      "nominal_power_W": 0.52209,
+      "power_line": 1269
+    },
+    {
+      "stage": "6. Detailed Route + OpenRCX Extraction @ 100 MHz",
+      "status": "PENDING_EXECUTION",
+      "script": "7-审计与验收/close_cpu_synth15_v2_top_drt_20261215.py"
+    }
+  ],
+  "gpu_q2_UL_235k_largest_quadrant": [
+    {
+      "stage": "1. Placement (Routability-Driven)",
+      "log": "8-本轮实验\\GPU-physical-acceptance-20261114\\same-version-four-block-implementation-20261129\\q2_UL\\placement.log",
+      "log_sha256": "415539b95b45e1dabbe6574c2aa9f6f3bcfc89f5ff55b1c29864d66fa102d916",
+      "stdcell_padded_area_dbu2": 12219799756800.0,
+      "row_ratio": 0.4993204329433168
+    },
+    {
+      "stage": "2. PDN + CTS (lpflow_isobufsrc_16 + clkbuf_16)",
+      "log": "8-本轮实验\\GPU-physical-acceptance-20261114\\same-version-four-block-implementation-20261129\\q2_UL\\pdn-cts.log",
+      "log_sha256": "7b3d2fbf31853472b0272450c83339714427e83ff0f420657d8ec0d3e158d208"
+    },
+    {
+      "stage": "3. Timing Repair + 2-Pass Useful Skew",
+      "log": "8-本轮实验\\GPU-physical-acceptance-20261114\\same-version-four-block-implementation-20261129\\q2_UL\\timing-repair.log",
+      "log_sha256": "dbd96c6b3075a3852f0713ab9930a0d7e94276efbf2c9aac0aec5be0389a3ac9",
+      "r2r_setup_slack_ns": 0.0,
+      "budget_setup_slack_ns": -0.22,
+      "hold_slack_ns": 0.29
+    },
+    {
+      "stage": "4. Global Route + Post-GRT Hold Repair",
+      "log": "8-本轮实验\\GPU-physical-acceptance-20261114\\same-version-four-block-implementation-20261129\\q2_UL\\global-route.log",
+      "log_sha256": "4577f4753db98f95a3054e1fba1f3d64df020646e9d88752b0b2176996eda5d0",
+      "r2r_setup_slack_ns": 0.0,
+      "budget_setup_slack_ns": -3.02,
+      "hold_slack_ns": 0.23
+    },
+    {
+      "stage": "5. Detailed Route (detail-000)",
+      "log": "8-本轮实验\\GPU-physical-acceptance-20261114\\same-version-four-block-implementation-20261129\\q2_UL\\detail-000.log",
+      "log_sha256": "8be81bd237fd01da452edf37f7c8522b7dad96f8a7e4c04bb2976193498b2dff"
+    }
+  ]
+}

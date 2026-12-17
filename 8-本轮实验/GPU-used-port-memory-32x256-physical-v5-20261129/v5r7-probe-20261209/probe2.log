@@ -1,0 +1,33 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+NET routeb_v5r6_segnet_8 count=105 length=205
+  getLength=_7090809fb35c0000_p_uint64_t
+  bbox=_901d3697b35c0000_p_std__optionalT_odb__Rect_t
+  coord ERR Wrong number of arguments :odb::dbWire_getCoord self jid  argument 2
+/usr/include/c++/13/bits/stl_vector.h:1128: constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::operator[](size_type) [with _Tp = unsigned char; _Alloc = std::allocator<unsigned char>; reference = unsigned char&; size_type = long unsigned int]: Assertion '__n < this->size()' failed.
+Signal 6 received
+Stack trace:
+ 0# 0x0000000000DD092A in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 1# 0x0000000000045330 in /lib/x86_64-linux-gnu/libc.so.6
+ 2# pthread_kill in /lib/x86_64-linux-gnu/libc.so.6
+ 3# gsignal in /lib/x86_64-linux-gnu/libc.so.6
+ 4# abort in /lib/x86_64-linux-gnu/libc.so.6
+ 5# 0x00000000000DF90D in /lib/x86_64-linux-gnu/libstdc++.so.6
+ 6# odb::dbWire::getSegment(int, odb::dbShape&) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 7# 0x000000000337D842 in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 8# 0x0000000001276BDF in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 9# TclNRRunCallbacks in /lib/x86_64-linux-gnu/libtcl8.6.so
+10# 0x000000000003F6BC in /lib/x86_64-linux-gnu/libtcl8.6.so
+11# Tcl_EvalEx in /lib/x86_64-linux-gnu/libtcl8.6.so
+12# Tcl_Eval in /lib/x86_64-linux-gnu/libtcl8.6.so
+13# sta::sourceTclFile(char const*, bool, bool, Tcl_Interp*) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+14# 0x000000000343A275 in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+15# ord::tclAppInit(Tcl_Interp*) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+16# Tcl_MainEx in /lib/x86_64-linux-gnu/libtcl8.6.so
+17# main in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+18# 0x000000000002A1CA in /lib/x86_64-linux-gnu/libc.so.6
+19# __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6
+20# _start in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad

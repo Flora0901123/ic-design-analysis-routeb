@@ -1,0 +1,22 @@
+{
+  "status": "GPU_HYBRID_V5R14_V8_WHOLE_CHAIN_REPAIR_REQUIRED",
+  "pid": 1909,
+  "source_sha256": "fbdd228564c1ad1725a5de7c941f16278da15804ff9b7f51e8ef64f5c314ea71",
+  "start_epoch": 1797344044.4522254,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "stage": "06-implement-four-blocks",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py",
+      "source_sha256": "d565e39708e49c6716a11cecf669c032c746b5b00a3d03bb48aeb86d8de8b32c",
+      "start_epoch": 1797344044.5311213,
+      "pid": 1916,
+      "exit_code": 1,
+      "end_epoch": 1797344314.715949,
+      "log_sha256": "0ec4d6505ffa403dbf50d4b171d21a576520cc41af562cddd3eefd035eed81e1"
+    }
+  ],
+  "end_epoch": 1797344314.8151066,
+  "error": "AssertionError(('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 304, in <module>\\n    write_abstract_lef block.lef\\n                            ^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 266, in main\\n    puts ROUTEB_BLOCK_GRT_FINAL\\n                                \\nAssertionError: (\\'GRT internal r2r or hold timing requires further real repair\\', \\'q2_UL\\', 0.0, -3.02, -0.07)\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 77, in main\n    run_py(\"06-implement-four-blocks\", A / \"implement_same_version_gpu_blocks_20261129.py\", [\"--resume\"])\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 61, in run_py\n    assert code == 0, (tag, code, log_path.read_text(errors=\"replace\")[-2000:])\n           ^^^^^^^^^\nAssertionError: ('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 304, in <module>\\n    write_abstract_lef block.lef\\n                            ^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 266, in main\\n    puts ROUTEB_BLOCK_GRT_FINAL\\n                                \\nAssertionError: (\\'GRT internal r2r or hold timing requires further real repair\\', \\'q2_UL\\', 0.0, -3.02, -0.07)\\n')\n"
+}

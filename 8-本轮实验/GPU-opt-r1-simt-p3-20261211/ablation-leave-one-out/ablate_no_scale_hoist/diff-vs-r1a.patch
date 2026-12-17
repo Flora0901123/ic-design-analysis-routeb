@@ -1,0 +1,48 @@
+--- r1a-scalar-hoist/student_mini.cu
++++ ablate_no_scale_hoist/student_mini.cu
+@@ -353,7 +353,6 @@
+     }
+     if (op < 3) {
+         float sc21_f = real(p, 21), sc22_f = real(p, 22);
+-        unpacked_q511_scale sc21 = unpack_q511_scale(sc21_f);
+         for (unsigned row = 0; row < rows; ++row) {
+             unsigned visible = word(p, 11) ? n - rows + row + 1 : n;
+             unsigned ids[8]; int32_t scores[8];
+@@ -378,8 +377,7 @@
+                 for (unsigned i = start; i < start + chunk && i < count; ++i) {
+                     unsigned token = ids[i];
+                     int16_t score = 0;
+-                    if (sc21.valid) score = scale_q511_fast(dot12(x + row * 12, keys + token * 12), &sc21);
+-                    else course_gpu_int32_scale_to_q5_11(dot12(x + row * 12, keys + token * 12), sc21_f, &score);
++                    course_gpu_int32_scale_to_q5_11(dot12(x + row * 12, keys + token * 12), sc21_f, &score);
+                     update(&partial, score, v + token * 8);
+                 }
+                 merge(&total, &partial);
+@@ -395,9 +393,7 @@
+         float raw_u = real(p, 16) * real(p, 18);
+         float raw_rq = real(p, 19);
+         float p1920 = raw_rq * real(p, 20);
+-        unpacked_q511_scale sc_g = unpack_q511_scale(raw_g);
+-        unpacked_q511_scale sc_u = unpack_q511_scale(raw_u);
+-        unpacked_rq8_scale sc_rq = unpack_rq8_scale(raw_rq);
++        /* LOO: scale hoist disabled */
+         for (unsigned row = 0; row < rows; ++row) {
+             unsigned expert = word(p, 14 + row);
+             int8_t intermediate[16];
+@@ -409,13 +405,10 @@
+                 int16_t g = 0, u = 0;
+                 int32_t dg = dot16(xrow, gbase + j * 16);
+                 int32_t du = dot16(xrow, ubase + j * 16);
+-                if (sc_g.valid) g = scale_q511_fast(dg, &sc_g);
+-                else course_gpu_int32_scale_to_q5_11(dg, raw_g, &g);
+-                if (sc_u.valid) u = scale_q511_fast(du, &sc_u);
+-                else course_gpu_int32_scale_to_q5_11(du, raw_u, &u);
++                course_gpu_int32_scale_to_q5_11(dg, raw_g, &g);
++                course_gpu_int32_scale_to_q5_11(du, raw_u, &u);
+                 int64_t prod = (int64_t)course_gpu_silu_q11(g) * u;
+-                if (sc_rq.valid) intermediate[j] = rq8_fast(prod, &sc_rq);
+-                else course_gpu_q22_requantize_int8(prod, raw_rq, &intermediate[j]);
++                course_gpu_q22_requantize_int8(prod, raw_rq, &intermediate[j]);
+             }
+             float route = real(p, 23 + row), scale = p1920 * route;
+             if (route == 0.0f) {

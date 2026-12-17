@@ -1,0 +1,114 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+ROUTEB_BEFORE_REPAIR
+worst slack max -11.17
+Startpoint: _720526_ (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: _720428_ (falling clock gating-check end-point clocked by core_clock)
+Path Group: gated clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _720526_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.28    0.28 ^ _720526_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.00    0.28 ^ _720428_/A (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+           0.28   data arrival time
+
+   5.00    5.00   clock core_clock (fall edge)
+   0.00    5.00   clock network delay (ideal)
+   0.00    5.00   clock reconvergence pessimism
+           5.00 v _720428_/SLEEP (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.00    5.00   clock gating setup time
+           5.00   data required time
+---------------------------------------------------------
+           5.00   data required time
+          -0.28   data arrival time
+---------------------------------------------------------
+           4.72   slack (MET)
+
+
+Startpoint: _384256_ (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: _326334_ (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _384256_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.28    0.28 ^ _384256_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.12    0.41 ^ gain30401/X (sky130_fd_sc_hd__buf_4)
+   0.08    0.48 v _337034_/Y (sky130_fd_sc_hd__nand2_1)
+  11.90   12.38 ^ _337057_/Y (sky130_fd_sc_hd__nor3b_1)
+   1.83   14.21 v _335472_/X (sky130_fd_sc_hd__xor3_1)
+   0.21   14.42 v _305947_/X (sky130_fd_sc_hd__and3_1)
+   0.16   14.57 ^ _305950_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.09   14.67 v _305951_/X (sky130_fd_sc_hd__lpflow_isobufsrc_1)
+   0.16   14.82 v _305954_/X (sky130_fd_sc_hd__and2_0)
+   0.14   14.96 v gain3354/X (sky130_fd_sc_hd__buf_4)
+   0.17   15.13 v _305959_/X (sky130_fd_sc_hd__and3_1)
+   0.14   15.27 v gain2950/X (sky130_fd_sc_hd__buf_4)
+   0.18   15.45 v _305964_/X (sky130_fd_sc_hd__and3_4)
+   0.14   15.59 v _305967_/X (sky130_fd_sc_hd__and2_0)
+   0.14   15.74 v gain2052/X (sky130_fd_sc_hd__buf_4)
+   0.17   15.91 v _305972_/X (sky130_fd_sc_hd__and3_1)
+   0.15   16.05 v gain1685/X (sky130_fd_sc_hd__buf_4)
+   0.17   16.23 v _305977_/X (sky130_fd_sc_hd__and3_1)
+   0.14   16.37 v gain1484/X (sky130_fd_sc_hd__buf_4)
+   0.17   16.54 v _305982_/X (sky130_fd_sc_hd__and3_1)
+   0.14   16.69 v gain1272/X (sky130_fd_sc_hd__buf_4)
+   0.17   16.86 v _305987_/X (sky130_fd_sc_hd__and3_1)
+   0.14   16.99 v gain1176/X (sky130_fd_sc_hd__buf_4)
+   0.17   17.16 v _305992_/X (sky130_fd_sc_hd__and3_1)
+   0.14   17.30 v gain1054/X (sky130_fd_sc_hd__buf_4)
+   0.17   17.47 v _305997_/X (sky130_fd_sc_hd__and3_1)
+   0.14   17.62 v gain960/X (sky130_fd_sc_hd__buf_4)
+   0.17   17.78 v _306002_/X (sky130_fd_sc_hd__and3_1)
+   0.14   17.92 v gain870/X (sky130_fd_sc_hd__buf_4)
+   0.17   18.09 v _306007_/X (sky130_fd_sc_hd__and3_1)
+   0.14   18.23 v gain814/X (sky130_fd_sc_hd__buf_4)
+   0.17   18.40 v _306012_/X (sky130_fd_sc_hd__and3_1)
+   0.14   18.54 v gain760/X (sky130_fd_sc_hd__buf_4)
+   0.17   18.72 v _306017_/X (sky130_fd_sc_hd__and3_1)
+   0.14   18.86 v gain642/X (sky130_fd_sc_hd__buf_4)
+   0.17   19.03 v _306022_/X (sky130_fd_sc_hd__and3_1)
+   0.15   19.18 v gain588/X (sky130_fd_sc_hd__buf_4)
+   0.17   19.35 v _306027_/X (sky130_fd_sc_hd__and3_1)
+   0.15   19.49 v gain548/X (sky130_fd_sc_hd__buf_4)
+   0.17   19.66 v _306032_/X (sky130_fd_sc_hd__and3_1)
+   0.14   19.80 v gain500/X (sky130_fd_sc_hd__buf_4)
+   0.17   19.98 v _306037_/X (sky130_fd_sc_hd__and3_1)
+   0.14   20.12 v gain459/X (sky130_fd_sc_hd__buf_4)
+   0.17   20.29 v _306042_/X (sky130_fd_sc_hd__and3_1)
+   0.14   20.43 v gain431/X (sky130_fd_sc_hd__buf_4)
+   0.18   20.61 v _306047_/X (sky130_fd_sc_hd__and3_4)
+   0.16   20.76 v _306050_/X (sky130_fd_sc_hd__and2_4)
+   0.08   20.84 ^ _306053_/Y (sky130_fd_sc_hd__nand2_1)
+   0.15   20.99 ^ _306056_/X (sky130_fd_sc_hd__xor2_1)
+   0.05   21.04 v _306057_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00   21.04 v _326334_/D (sky130_fd_sc_hd__dfxtp_1)
+          21.04   data arrival time
+
+  10.00   10.00   clock core_clock (rise edge)
+   0.00   10.00   clock network delay (ideal)
+   0.00   10.00   clock reconvergence pessimism
+          10.00 ^ _326334_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.13    9.87   library setup time
+           9.87   data required time
+---------------------------------------------------------
+           9.87   data required time
+         -21.04   data arrival time
+---------------------------------------------------------
+         -11.17   slack (VIOLATED)
+
+
+ROUTEB_CRITICAL_NET core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[0\].bank.perf_write_miss fanout=3 driver=_337057_/Y
+[INFO DPL-0006] Core area: 63324827.28 um^2, Instances area: 25914126.72 um^2, Utilization: 40.9%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.

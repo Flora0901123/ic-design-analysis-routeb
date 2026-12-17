@@ -1,0 +1,6 @@
+create_clock -name clk0 -period 10 [get_ports clk0]
+create_clock -name clk1 -period 10 [get_ports clk1]
+set_input_delay 0.5 -clock clk0 [get_ports {csb0 web0 wmask0[*] addr0[*] din0[*]}]
+set_input_delay 0.5 -clock clk1 [get_ports {csb1 addr1[*]}]
+set_output_delay 0.5 -clock clk0 [get_ports {dout0[*]}]
+set_output_delay 0.5 -clock clk1 [get_ports {dout1[*]}]

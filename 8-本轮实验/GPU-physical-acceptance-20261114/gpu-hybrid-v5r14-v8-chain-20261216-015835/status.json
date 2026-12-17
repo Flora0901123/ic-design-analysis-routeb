@@ -1,0 +1,22 @@
+{
+  "status": "GPU_HYBRID_V5R14_V8_WHOLE_CHAIN_REPAIR_REQUIRED",
+  "pid": 287,
+  "source_sha256": "fbdd228564c1ad1725a5de7c941f16278da15804ff9b7f51e8ef64f5c314ea71",
+  "start_epoch": 1797386315.761002,
+  "full_gpu_signoff": false,
+  "stages": [
+    {
+      "stage": "06-implement-four-blocks",
+      "script": "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py",
+      "source_sha256": "19d828060ff6f0b7385ade8b7638de6e813399ca257a37f6ead26a5614d440fb",
+      "start_epoch": 1797386315.8295572,
+      "pid": 386,
+      "exit_code": 1,
+      "end_epoch": 1797390068.3671277,
+      "log_sha256": "f4068d5a0805ac8fa2feeac3278b3a9a3b23ead57bc9cd015b3f31eecaa90aba"
+    }
+  ],
+  "end_epoch": 1797390068.5284498,
+  "error": "AssertionError(('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 349, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 341, in main\\n    raw=run(tag,t);m=re.findall(r\\'ROUTEB_BLOCK_ROUND drc=(\\\\d+) antenna=(\\\\d+)\\',raw);assert len(m)==1;drc,ant=map(int,m[0]);rounds.append({\\'tag\\':tag,\\'drc\\':drc,\\'antenna\\':ant,\\'closed_odb_sha256\\':sha(D/odb)});persist();assert drc==0\\n        ^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 160, in run\\n    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+\\'.log\\')));state[\\'active_openroad_pid\\']=None;persist();save(D/\\'status.json\\',rec);assert proc.returncode==0,(tag,row)\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'detail-000\\', {\\'tag\\': \\'detail-000\\', \\'script_sha256\\': \\'122bb95d7876640705a0079dbf97f8a184f563647f2ad3100ebde7e2f2599848\\', \\'start_epoch\\': 1797386346.7421055, \\'pid\\': 393, \\'exit_code\\': -9, \\'end_epoch\\': 1797390067.0874527, \\'log_sha256\\': \\'49b45eda8708d285417c9defaea3e2c77538c187d603e9436badea826f06fa7a\\'})\\n'))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 77, in main\n    run_py(\"06-implement-four-blocks\", A / \"implement_same_version_gpu_blocks_20261129.py\", [\"--resume\"])\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_hybrid_stage3_to_8_20261215.py\", line 61, in run_py\n    assert code == 0, (tag, code, log_path.read_text(errors=\"replace\")[-2000:])\n           ^^^^^^^^^\nAssertionError: ('06-implement-four-blocks', 1, 'Traceback (most recent call last):\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 349, in <module>\\n    if __name__==\\'__main__\\':main()\\n                            ^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 341, in main\\n    raw=run(tag,t);m=re.findall(r\\'ROUTEB_BLOCK_ROUND drc=(\\\\d+) antenna=(\\\\d+)\\',raw);assert len(m)==1;drc,ant=map(int,m[0]);rounds.append({\\'tag\\':tag,\\'drc\\':drc,\\'antenna\\':ant,\\'closed_odb_sha256\\':sha(D/odb)});persist();assert drc==0\\n        ^^^^^^^^^^\\n  File \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/implement_same_version_gpu_blocks_20261129.py\", line 160, in run\\n    row.update(exit_code=proc.returncode,end_epoch=time.time(),log_sha256=sha(D/(tag+\\'.log\\')));state[\\'active_openroad_pid\\']=None;persist();save(D/\\'status.json\\',rec);assert proc.returncode==0,(tag,row)\\n                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^\\nAssertionError: (\\'detail-000\\', {\\'tag\\': \\'detail-000\\', \\'script_sha256\\': \\'122bb95d7876640705a0079dbf97f8a184f563647f2ad3100ebde7e2f2599848\\', \\'start_epoch\\': 1797386346.7421055, \\'pid\\': 393, \\'exit_code\\': -9, \\'end_epoch\\': 1797390067.0874527, \\'log_sha256\\': \\'49b45eda8708d285417c9defaea3e2c77538c187d603e9436badea826f06fa7a\\'})\\n')\n"
+}

@@ -1,0 +1,25 @@
+read_verilog -lib /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/downloads/openram-b2b069c/pdk/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+read_verilog -sv /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/mapped.v
+hierarchy -top routeb_sc_gpu_memory_32x256
+proc
+opt_clean
+flatten
+opt
+design -stash goldsrc
+design -reset
+read_verilog -lib /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/downloads/openram-b2b069c/pdk/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+read_verilog -sv /root/gpu_func_test/routed-np2.v
+hierarchy -top routeb_sc_gpu_memory_32x256
+proc
+opt_clean
+flatten
+opt
+design -stash gatesrc
+design -reset
+design -copy-from goldsrc -as gold routeb_sc_gpu_memory_32x256
+design -copy-from gatesrc -as gate routeb_sc_gpu_memory_32x256
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple -undef
+equiv_induct -undef
+equiv_status

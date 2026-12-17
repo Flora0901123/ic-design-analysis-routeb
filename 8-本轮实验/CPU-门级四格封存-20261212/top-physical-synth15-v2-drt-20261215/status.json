@@ -1,0 +1,32 @@
+{
+  "status": "PAUSED_USER_REQUEST_CPU_ANT01_CLEAN_READY_FOR_ANT02",
+  "paused_epoch": 1797436824.5243893,
+  "killed_procs": [],
+  "completed_milestones": [
+    "CPU top DRT converged 169,607 -> 0 real wire DRVs (1 false rb11q0 abstract-OBS met2 spacing fixed via 40nm abstract margin trim in all_84_banks_obsfix_rb11q0.lef; rb11q0 itself is signed DRC=0)",
+    "ant-close-01 completed cleanly (antennas reduced 710 -> 112, -84.2%) and saved ant-close-01-closed.odb + ant-close-01.guide",
+    "ant-close-01-clean.odb reloaded cleanly with rb11q0 OBS fix + VDD/VSS met5 BTerms verified",
+    "ant-close-02 script upgraded with diode_2 + _220400_ placement padding and stale-wire cleanup (ROUTEB_CLEARED_STALE_WIRES=996) to prevent DRT-1231",
+    "WSL 12 GiB NVMe swapfile (/var/tmp/drt_swapfile) + libjemalloc2 + 16 GiB guard ready for CPU finish and GPU Stage 6->8",
+    "GPU 100 MHz fullchip-STA signed-off post-route netlist gatesim preparation script (7-审计与验收/prepare_gpu_post_route_gatesim_20261215.py) ready"
+  ],
+  "preserved_checkpoints": {
+    "ant-close-01-clean.odb": {
+      "bytes": 295481278,
+      "sha256": "55c064a3fbd478424b94fbddc99de175c2711f9c3aaffff2c402cdb32a9fbe81"
+    },
+    "ant-close-01-closed.odb": {
+      "bytes": 425063904,
+      "sha256": "1aa2447179f1e7ece0c954c07ececcb9e6a092476d8704477511d9af0e996e82"
+    },
+    "ant-close-01.guide": {
+      "bytes": 100415733,
+      "sha256": "ae621946eadbe89241b31ea43312436d6510ab23a74b659040ae2cdd72cdfc25"
+    },
+    "all_84_banks_obsfix_rb11q0.lef": {
+      "bytes": 18657913,
+      "sha256": "76d1d30580009e304bdf3caecba07e471b8cab7f17b7c0d84f2d12ab93b66ab7"
+    }
+  },
+  "resume_command": "wsl -u root -e bash -lc 'swapon -p 10 /var/tmp/drt_swapfile 2>/dev/null || true; python3 \"/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/finish_cpu_top_surgical_and_chain_gpu_20261215.py\"'"
+}

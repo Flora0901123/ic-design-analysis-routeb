@@ -1,0 +1,94 @@
+{
+  "status": "STAGE_PROBES_COMPLETE",
+  "image_sha256": "6c51d6680ed34474bfe9a2267ecddeca2c492724faa857044ab1ee9d6067f5f5",
+  "physical_signoff": false,
+  "performance_eligible": false,
+  "stages": [
+    {
+      "stage": "device",
+      "code": 0,
+      "command": [
+        "/root/.cache/routeb-dma-rebuild/locked-tools/llvm-vortex/bin/clang++",
+        "-O2",
+        "-ffp-contract=off",
+        "-I/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/vortex-build/sw",
+        "--target=riscv32-unknown-elf",
+        "-O3",
+        "-mcmodel=medany",
+        "--sysroot=/root/.cache/routeb-dma-rebuild/locked-tools/riscv32-gnu-toolchain/riscv32-unknown-elf",
+        "--gcc-toolchain=/root/.cache/routeb-dma-rebuild/locked-tools/riscv32-gnu-toolchain",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-nostartfiles",
+        "-nostdlib",
+        "-fdata-sections",
+        "-ffunction-sections",
+        "-I/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/vortex-build/sw",
+        "-I/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/vortex-build/hw",
+        "-I/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/source/sw/kernel/include",
+        "-DVX_CFG_XLEN=32",
+        "-DVX_CFG_XLEN_32",
+        "-DNDEBUG",
+        "-D__VORTEX__",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "+xvortex",
+        "-Xclang",
+        "-target-feature",
+        "-Xclang",
+        "+zicond",
+        "-mllvm",
+        "-disable-loop-idiom-all",
+        "-march=rv32imaf",
+        "-mabi=ilp32f",
+        "-DVX_CFG_NUM_WARPS=2",
+        "-DVX_CFG_NUM_THREADS=4",
+        "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-LLM-returning-stage-probe-1795149109177189120/kernel.cpp",
+        "-fuse-ld=lld",
+        "-Wl,-z,norelro",
+        "-Wl,-Bstatic,--gc-sections,-T/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/source/sw/kernel/scripts/link32.ld,--defsym=STARTUP_ADDR=0x80000000",
+        "/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/kernel_compat/libvortex2.a",
+        "-L/root/.cache/routeb-dma-rebuild/locked-tools/libc32/lib",
+        "-lm",
+        "-lc",
+        "/root/.cache/routeb-dma-rebuild/locked-tools/libcrt32/lib/baremetal/libclang_rt.builtins-riscv32.a",
+        "-o",
+        "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-LLM-returning-stage-probe-1795149109177189120/kernel.elf"
+      ]
+    },
+    {
+      "stage": "binary",
+      "code": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/source/sw/kernel/scripts/vxbin.py",
+        "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-LLM-returning-stage-probe-1795149109177189120/kernel.elf",
+        "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-LLM-returning-stage-probe-1795149109177189120/kernel.vxbin"
+      ]
+    },
+    {
+      "stage": "host",
+      "code": 0,
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/source/sw/runtime/include",
+        "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-LLM-returning-stage-probe-1795149109177189120/host.cpp",
+        "-L/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/vortex-build/sw/runtime",
+        "-lvortex",
+        "-o",
+        "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-LLM-returning-stage-probe-1795149109177189120/host"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "stage": 1,
+      "exit_code": "TIMEOUT",
+      "tokens": [],
+      "reached": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+--- r1a-scalar-hoist/student_mini.cu
++++ ablate_no_topk_select/student_mini.cu
+@@ -360,14 +360,11 @@
+             for (unsigned i = 0; i < visible; ++i) { ids[i] = i; scores[i] = dot8(iq + row * 8, ik + i * 8); }
+             unsigned count = visible;
+             if (op == 1) {
+-                unsigned limit = count < k ? count : k;
+-                for (unsigned i = 0; i < limit; ++i) {
+-                    unsigned best = i;
++                for (unsigned i = 0; i < visible; ++i)
+                     for (unsigned j = i + 1; j < visible; ++j)
+-                        if (scores[ids[j]] > scores[ids[best]] || (scores[ids[j]] == scores[ids[best]] && ids[j] < ids[best]))
+-                            best = j;
+-                    if (best != i) { unsigned t = ids[i]; ids[i] = ids[best]; ids[best] = t; }
+-                }
++                        if (scores[ids[j]] > scores[ids[i]] || (scores[ids[j]] == scores[ids[i]] && ids[j] < ids[i])) {
++                            unsigned t = ids[i]; ids[i] = ids[j]; ids[j] = t;
++                        }
+                 if (count > k) count = k;
+                 for (unsigned i = 0; i < count; ++i) r->selected[r->selected_count++] = (uint8_t)ids[i];
+             }

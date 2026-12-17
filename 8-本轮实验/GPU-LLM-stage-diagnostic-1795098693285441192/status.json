@@ -1,0 +1,52 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE",
+  "source_baseline_sha256": "030be098b23567b69e66f363cec29b6c8d1d8e19914b11d7e111ff66c6dcbccb",
+  "diagnostic_source_sha256": "2505196c6aed34bba27b0daeaa813787a01c8fc44e780caaee9bd05ec307fff9",
+  "image_sha256": "6c51d6680ed34474bfe9a2267ecddeca2c492724faa857044ab1ee9d6067f5f5",
+  "numerical_changes": false,
+  "performance_eligible": false,
+  "physical_signoff": false,
+  "commands": [
+    [
+      "/root/.cache/routeb-dma-rebuild/locked-tools/chipstar/bin/cucc",
+      "-std=c++17",
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-fast-math",
+      "-fno-builtin",
+      "-fno-builtin-abs",
+      "-fno-builtin-labs",
+      "--offload-pointer-width=32",
+      "--hip-path=/root/.cache/routeb-dma-rebuild/locked-tools/chipstar",
+      "-L/root/.cache/routeb-dma-rebuild/locked-tools/chipstar/lib",
+      "-Wl,-rpath,/root/.cache/routeb-dma-rebuild/locked-tools/chipstar/lib",
+      "-Wl,-rpath-link,/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/vortex-build/sw/runtime",
+      "-Wl,-rpath-link,/root/.cache/routeb-dma-rebuild/locked-tools/pocl/lib",
+      "-Wl,-rpath-link,/root/.cache/routeb-dma-rebuild/locked-tools/llvm-vortex/lib",
+      "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-LLM-stage-diagnostic-1795098693285441192/native_nano.cu",
+      "-o",
+      "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-LLM-stage-diagnostic-1795098693285441192/native_nano"
+    ]
+  ],
+  "compile_exit": 0,
+  "host_sha256": "d333ed141d0ce87e8e535ec78aef7a21d16b5c438bfbe6cdc9e2b0da7064e222",
+  "exit_code": -6,
+  "stage_lines": [],
+  "tokens": [],
+  "log_sha256": "e4547b9e400d74955b4d0bdd25465437d1c51c0615ec7c8e365f9b41186a46ad",
+  "resources": {
+    "path": "/sys/fs/cgroup/routeb-course-qualification",
+    "observed_epoch": 1795099006.4235048,
+    "limits": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 478040535\nuser_usec 474452434\nsystem_usec 3588100\nnice_usec 0\nnr_periods 3128\nnr_throttled 402\nthrottled_usec 1734746\nnr_bursts 0\nburst_usec 0",
+      "memory.max": "8589934592",
+      "memory.current": "29388800",
+      "memory.peak": "293359616",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0",
+      "cgroup.procs": "277"
+    }
+  }
+}

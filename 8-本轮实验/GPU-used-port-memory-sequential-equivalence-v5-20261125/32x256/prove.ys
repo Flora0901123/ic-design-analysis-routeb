@@ -1,0 +1,285 @@
+read_verilog gold.v
+prep -top gold -flatten
+memory_map
+opt
+techmap
+opt -full
+rename gold gold_flat
+design -stash gold
+read_verilog gate-state-aliases.v
+prep -top routeb_sc_gpu_memory_32x256 -flatten
+memory_map
+opt
+techmap
+opt -full
+rename routeb_sc_gpu_memory_32x256 gate_flat
+design -stash gate
+design -copy-from gold -as gold gold_flat
+design -copy-from gate -as gate gate_flat
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_struct
+equiv_simple -seq 4
+select -module equiv
+equiv_induct -seq 4 w:writesel* %ci
+equiv_induct -seq 4 w:mem?0? %ci
+equiv_induct -seq 4 w:mem?1? %ci
+equiv_induct -seq 4 w:mem?2? %ci
+equiv_induct -seq 4 w:mem?3? %ci
+equiv_induct -seq 4 w:mem?4? %ci
+equiv_induct -seq 4 w:mem?5? %ci
+equiv_induct -seq 4 w:mem?6? %ci
+equiv_induct -seq 4 w:mem?7? %ci
+equiv_induct -seq 4 w:mem?8? %ci
+equiv_induct -seq 4 w:mem?9? %ci
+equiv_induct -seq 4 w:mem?10? %ci
+equiv_induct -seq 4 w:mem?11? %ci
+equiv_induct -seq 4 w:mem?12? %ci
+equiv_induct -seq 4 w:mem?13? %ci
+equiv_induct -seq 4 w:mem?14? %ci
+equiv_induct -seq 4 w:mem?15? %ci
+equiv_induct -seq 4 w:mem?16? %ci
+equiv_induct -seq 4 w:mem?17? %ci
+equiv_induct -seq 4 w:mem?18? %ci
+equiv_induct -seq 4 w:mem?19? %ci
+equiv_induct -seq 4 w:mem?20? %ci
+equiv_induct -seq 4 w:mem?21? %ci
+equiv_induct -seq 4 w:mem?22? %ci
+equiv_induct -seq 4 w:mem?23? %ci
+equiv_induct -seq 4 w:mem?24? %ci
+equiv_induct -seq 4 w:mem?25? %ci
+equiv_induct -seq 4 w:mem?26? %ci
+equiv_induct -seq 4 w:mem?27? %ci
+equiv_induct -seq 4 w:mem?28? %ci
+equiv_induct -seq 4 w:mem?29? %ci
+equiv_induct -seq 4 w:mem?30? %ci
+equiv_induct -seq 4 w:mem?31? %ci
+equiv_induct -seq 4 w:mem?32? %ci
+equiv_induct -seq 4 w:mem?33? %ci
+equiv_induct -seq 4 w:mem?34? %ci
+equiv_induct -seq 4 w:mem?35? %ci
+equiv_induct -seq 4 w:mem?36? %ci
+equiv_induct -seq 4 w:mem?37? %ci
+equiv_induct -seq 4 w:mem?38? %ci
+equiv_induct -seq 4 w:mem?39? %ci
+equiv_induct -seq 4 w:mem?40? %ci
+equiv_induct -seq 4 w:mem?41? %ci
+equiv_induct -seq 4 w:mem?42? %ci
+equiv_induct -seq 4 w:mem?43? %ci
+equiv_induct -seq 4 w:mem?44? %ci
+equiv_induct -seq 4 w:mem?45? %ci
+equiv_induct -seq 4 w:mem?46? %ci
+equiv_induct -seq 4 w:mem?47? %ci
+equiv_induct -seq 4 w:mem?48? %ci
+equiv_induct -seq 4 w:mem?49? %ci
+equiv_induct -seq 4 w:mem?50? %ci
+equiv_induct -seq 4 w:mem?51? %ci
+equiv_induct -seq 4 w:mem?52? %ci
+equiv_induct -seq 4 w:mem?53? %ci
+equiv_induct -seq 4 w:mem?54? %ci
+equiv_induct -seq 4 w:mem?55? %ci
+equiv_induct -seq 4 w:mem?56? %ci
+equiv_induct -seq 4 w:mem?57? %ci
+equiv_induct -seq 4 w:mem?58? %ci
+equiv_induct -seq 4 w:mem?59? %ci
+equiv_induct -seq 4 w:mem?60? %ci
+equiv_induct -seq 4 w:mem?61? %ci
+equiv_induct -seq 4 w:mem?62? %ci
+equiv_induct -seq 4 w:mem?63? %ci
+equiv_induct -seq 4 w:mem?64? %ci
+equiv_induct -seq 4 w:mem?65? %ci
+equiv_induct -seq 4 w:mem?66? %ci
+equiv_induct -seq 4 w:mem?67? %ci
+equiv_induct -seq 4 w:mem?68? %ci
+equiv_induct -seq 4 w:mem?69? %ci
+equiv_induct -seq 4 w:mem?70? %ci
+equiv_induct -seq 4 w:mem?71? %ci
+equiv_induct -seq 4 w:mem?72? %ci
+equiv_induct -seq 4 w:mem?73? %ci
+equiv_induct -seq 4 w:mem?74? %ci
+equiv_induct -seq 4 w:mem?75? %ci
+equiv_induct -seq 4 w:mem?76? %ci
+equiv_induct -seq 4 w:mem?77? %ci
+equiv_induct -seq 4 w:mem?78? %ci
+equiv_induct -seq 4 w:mem?79? %ci
+equiv_induct -seq 4 w:mem?80? %ci
+equiv_induct -seq 4 w:mem?81? %ci
+equiv_induct -seq 4 w:mem?82? %ci
+equiv_induct -seq 4 w:mem?83? %ci
+equiv_induct -seq 4 w:mem?84? %ci
+equiv_induct -seq 4 w:mem?85? %ci
+equiv_induct -seq 4 w:mem?86? %ci
+equiv_induct -seq 4 w:mem?87? %ci
+equiv_induct -seq 4 w:mem?88? %ci
+equiv_induct -seq 4 w:mem?89? %ci
+equiv_induct -seq 4 w:mem?90? %ci
+equiv_induct -seq 4 w:mem?91? %ci
+equiv_induct -seq 4 w:mem?92? %ci
+equiv_induct -seq 4 w:mem?93? %ci
+equiv_induct -seq 4 w:mem?94? %ci
+equiv_induct -seq 4 w:mem?95? %ci
+equiv_induct -seq 4 w:mem?96? %ci
+equiv_induct -seq 4 w:mem?97? %ci
+equiv_induct -seq 4 w:mem?98? %ci
+equiv_induct -seq 4 w:mem?99? %ci
+equiv_induct -seq 4 w:mem?100? %ci
+equiv_induct -seq 4 w:mem?101? %ci
+equiv_induct -seq 4 w:mem?102? %ci
+equiv_induct -seq 4 w:mem?103? %ci
+equiv_induct -seq 4 w:mem?104? %ci
+equiv_induct -seq 4 w:mem?105? %ci
+equiv_induct -seq 4 w:mem?106? %ci
+equiv_induct -seq 4 w:mem?107? %ci
+equiv_induct -seq 4 w:mem?108? %ci
+equiv_induct -seq 4 w:mem?109? %ci
+equiv_induct -seq 4 w:mem?110? %ci
+equiv_induct -seq 4 w:mem?111? %ci
+equiv_induct -seq 4 w:mem?112? %ci
+equiv_induct -seq 4 w:mem?113? %ci
+equiv_induct -seq 4 w:mem?114? %ci
+equiv_induct -seq 4 w:mem?115? %ci
+equiv_induct -seq 4 w:mem?116? %ci
+equiv_induct -seq 4 w:mem?117? %ci
+equiv_induct -seq 4 w:mem?118? %ci
+equiv_induct -seq 4 w:mem?119? %ci
+equiv_induct -seq 4 w:mem?120? %ci
+equiv_induct -seq 4 w:mem?121? %ci
+equiv_induct -seq 4 w:mem?122? %ci
+equiv_induct -seq 4 w:mem?123? %ci
+equiv_induct -seq 4 w:mem?124? %ci
+equiv_induct -seq 4 w:mem?125? %ci
+equiv_induct -seq 4 w:mem?126? %ci
+equiv_induct -seq 4 w:mem?127? %ci
+equiv_induct -seq 4 w:mem?128? %ci
+equiv_induct -seq 4 w:mem?129? %ci
+equiv_induct -seq 4 w:mem?130? %ci
+equiv_induct -seq 4 w:mem?131? %ci
+equiv_induct -seq 4 w:mem?132? %ci
+equiv_induct -seq 4 w:mem?133? %ci
+equiv_induct -seq 4 w:mem?134? %ci
+equiv_induct -seq 4 w:mem?135? %ci
+equiv_induct -seq 4 w:mem?136? %ci
+equiv_induct -seq 4 w:mem?137? %ci
+equiv_induct -seq 4 w:mem?138? %ci
+equiv_induct -seq 4 w:mem?139? %ci
+equiv_induct -seq 4 w:mem?140? %ci
+equiv_induct -seq 4 w:mem?141? %ci
+equiv_induct -seq 4 w:mem?142? %ci
+equiv_induct -seq 4 w:mem?143? %ci
+equiv_induct -seq 4 w:mem?144? %ci
+equiv_induct -seq 4 w:mem?145? %ci
+equiv_induct -seq 4 w:mem?146? %ci
+equiv_induct -seq 4 w:mem?147? %ci
+equiv_induct -seq 4 w:mem?148? %ci
+equiv_induct -seq 4 w:mem?149? %ci
+equiv_induct -seq 4 w:mem?150? %ci
+equiv_induct -seq 4 w:mem?151? %ci
+equiv_induct -seq 4 w:mem?152? %ci
+equiv_induct -seq 4 w:mem?153? %ci
+equiv_induct -seq 4 w:mem?154? %ci
+equiv_induct -seq 4 w:mem?155? %ci
+equiv_induct -seq 4 w:mem?156? %ci
+equiv_induct -seq 4 w:mem?157? %ci
+equiv_induct -seq 4 w:mem?158? %ci
+equiv_induct -seq 4 w:mem?159? %ci
+equiv_induct -seq 4 w:mem?160? %ci
+equiv_induct -seq 4 w:mem?161? %ci
+equiv_induct -seq 4 w:mem?162? %ci
+equiv_induct -seq 4 w:mem?163? %ci
+equiv_induct -seq 4 w:mem?164? %ci
+equiv_induct -seq 4 w:mem?165? %ci
+equiv_induct -seq 4 w:mem?166? %ci
+equiv_induct -seq 4 w:mem?167? %ci
+equiv_induct -seq 4 w:mem?168? %ci
+equiv_induct -seq 4 w:mem?169? %ci
+equiv_induct -seq 4 w:mem?170? %ci
+equiv_induct -seq 4 w:mem?171? %ci
+equiv_induct -seq 4 w:mem?172? %ci
+equiv_induct -seq 4 w:mem?173? %ci
+equiv_induct -seq 4 w:mem?174? %ci
+equiv_induct -seq 4 w:mem?175? %ci
+equiv_induct -seq 4 w:mem?176? %ci
+equiv_induct -seq 4 w:mem?177? %ci
+equiv_induct -seq 4 w:mem?178? %ci
+equiv_induct -seq 4 w:mem?179? %ci
+equiv_induct -seq 4 w:mem?180? %ci
+equiv_induct -seq 4 w:mem?181? %ci
+equiv_induct -seq 4 w:mem?182? %ci
+equiv_induct -seq 4 w:mem?183? %ci
+equiv_induct -seq 4 w:mem?184? %ci
+equiv_induct -seq 4 w:mem?185? %ci
+equiv_induct -seq 4 w:mem?186? %ci
+equiv_induct -seq 4 w:mem?187? %ci
+equiv_induct -seq 4 w:mem?188? %ci
+equiv_induct -seq 4 w:mem?189? %ci
+equiv_induct -seq 4 w:mem?190? %ci
+equiv_induct -seq 4 w:mem?191? %ci
+equiv_induct -seq 4 w:mem?192? %ci
+equiv_induct -seq 4 w:mem?193? %ci
+equiv_induct -seq 4 w:mem?194? %ci
+equiv_induct -seq 4 w:mem?195? %ci
+equiv_induct -seq 4 w:mem?196? %ci
+equiv_induct -seq 4 w:mem?197? %ci
+equiv_induct -seq 4 w:mem?198? %ci
+equiv_induct -seq 4 w:mem?199? %ci
+equiv_induct -seq 4 w:mem?200? %ci
+equiv_induct -seq 4 w:mem?201? %ci
+equiv_induct -seq 4 w:mem?202? %ci
+equiv_induct -seq 4 w:mem?203? %ci
+equiv_induct -seq 4 w:mem?204? %ci
+equiv_induct -seq 4 w:mem?205? %ci
+equiv_induct -seq 4 w:mem?206? %ci
+equiv_induct -seq 4 w:mem?207? %ci
+equiv_induct -seq 4 w:mem?208? %ci
+equiv_induct -seq 4 w:mem?209? %ci
+equiv_induct -seq 4 w:mem?210? %ci
+equiv_induct -seq 4 w:mem?211? %ci
+equiv_induct -seq 4 w:mem?212? %ci
+equiv_induct -seq 4 w:mem?213? %ci
+equiv_induct -seq 4 w:mem?214? %ci
+equiv_induct -seq 4 w:mem?215? %ci
+equiv_induct -seq 4 w:mem?216? %ci
+equiv_induct -seq 4 w:mem?217? %ci
+equiv_induct -seq 4 w:mem?218? %ci
+equiv_induct -seq 4 w:mem?219? %ci
+equiv_induct -seq 4 w:mem?220? %ci
+equiv_induct -seq 4 w:mem?221? %ci
+equiv_induct -seq 4 w:mem?222? %ci
+equiv_induct -seq 4 w:mem?223? %ci
+equiv_induct -seq 4 w:mem?224? %ci
+equiv_induct -seq 4 w:mem?225? %ci
+equiv_induct -seq 4 w:mem?226? %ci
+equiv_induct -seq 4 w:mem?227? %ci
+equiv_induct -seq 4 w:mem?228? %ci
+equiv_induct -seq 4 w:mem?229? %ci
+equiv_induct -seq 4 w:mem?230? %ci
+equiv_induct -seq 4 w:mem?231? %ci
+equiv_induct -seq 4 w:mem?232? %ci
+equiv_induct -seq 4 w:mem?233? %ci
+equiv_induct -seq 4 w:mem?234? %ci
+equiv_induct -seq 4 w:mem?235? %ci
+equiv_induct -seq 4 w:mem?236? %ci
+equiv_induct -seq 4 w:mem?237? %ci
+equiv_induct -seq 4 w:mem?238? %ci
+equiv_induct -seq 4 w:mem?239? %ci
+equiv_induct -seq 4 w:mem?240? %ci
+equiv_induct -seq 4 w:mem?241? %ci
+equiv_induct -seq 4 w:mem?242? %ci
+equiv_induct -seq 4 w:mem?243? %ci
+equiv_induct -seq 4 w:mem?244? %ci
+equiv_induct -seq 4 w:mem?245? %ci
+equiv_induct -seq 4 w:mem?246? %ci
+equiv_induct -seq 4 w:mem?247? %ci
+equiv_induct -seq 4 w:mem?248? %ci
+equiv_induct -seq 4 w:mem?249? %ci
+equiv_induct -seq 4 w:mem?250? %ci
+equiv_induct -seq 4 w:mem?251? %ci
+equiv_induct -seq 4 w:mem?252? %ci
+equiv_induct -seq 4 w:mem?253? %ci
+equiv_induct -seq 4 w:mem?254? %ci
+equiv_induct -seq 4 w:mem?255? %ci
+select -clear
+select equiv
+equiv_simple -seq 4
+equiv_induct -seq 4
+equiv_status -assert

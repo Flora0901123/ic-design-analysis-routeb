@@ -1,0 +1,59 @@
+{
+  "status": "OBSERVED_FMA_BUILD_REPAIR_REQUIRED",
+  "pid": 672,
+  "full_gpu_signoff": false,
+  "phases": [
+    {
+      "stage": "ELABORATING_OBSERVED_FMA_PLATFORM",
+      "command": [
+        "make",
+        "-j1",
+        "-C",
+        "/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/vortex-build/sim/rtlsim",
+        "-f",
+        "/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/8-\u672c\u8f6e\u5b9e\u9a8c/GPU-FMA-LLM-port-activity-build-20261129/Makefile",
+        "/root/.cache/routeb-fma-port-activity-20261129/librtlsim.so",
+        "DESTDIR=/root/.cache/routeb-fma-port-activity-20261129",
+        "CONFIGS=-DVX_CFG_FPU_TYPE=STD -DVX_CFG_NUM_CORES=1 -DVX_CFG_NUM_WARPS=2 -DVX_CFG_NUM_THREADS=4",
+        "THREADS=1",
+        "PERF=1",
+        "VERILATOR_PATH=/root/.cache/routeb-verilator-5.040/verilator-5.040"
+      ],
+      "start_epoch": 1795962065.5164745,
+      "pid": 673,
+      "exit_code": 0,
+      "end_epoch": 1795962095.6133761,
+      "log_sha256": "3280ba892e098a06eb6e6309fdb42c160c1b9c9fb0c9b11dcc6dd878c8579d8d"
+    },
+    {
+      "stage": "COMPILING_OBSERVED_FMA_PLATFORM",
+      "command": [
+        "make",
+        "-j1",
+        "-C",
+        "/root/.cache/routeb-fma-port-activity-20261129/librtlsim.so.obj_dir",
+        "-f",
+        "Vrtlsim_shim.mk"
+      ],
+      "start_epoch": 1795962096.541332,
+      "pid": 685,
+      "exit_code": 2,
+      "end_epoch": 1795962098.6161878,
+      "log_sha256": "9610eef350ee9927b4f26e597f66ce3831cbda5c282df5cae42dd1536c9fe8b0"
+    }
+  ],
+  "parent_project_sha256": "f4a17e8b7cd4de6567c73d279b7d28094ad708b4d2a8d1e6bef79e444c65a004",
+  "candidate_project_sha256": "f4a17e8b7cd4de6567c73d279b7d28094ad708b4d2a8d1e6bef79e444c65a004",
+  "functional_project_unchanged": true,
+  "physical_top_parent_sha256": "6e8c4d93a099dd1ff25120775278f064e58ff37a789c37a813d6b51370b0abbf",
+  "physical_top_observed_sha256": "c71fa5bcc192d93530aaaab2ab801d8aa1842cd7c9289901b458f3aa4b9fd5cd",
+  "recorder_source_sha256": "ff4dea1ae75925a09540cb2c82d0fd5debcdf6d7b52b56bb713f90d932ef6df4",
+  "processor_parent_sha256": "52b85baac7b18410fa341bce414f8649a74707042d03f7bec78010db69071ca1",
+  "processor_observed_sha256": "7333991c7cee784305f4af9a0072ad2ec106b9493471b5630e40024b7dcc33a7",
+  "reset_initialization": 0,
+  "cache": "/root/.cache/routeb-fma-port-activity-20261129",
+  "makefile_sha256": "78939a3c14adfea45352d05d4ba07622f88be4445bca98ef9efaadaddb568721",
+  "scope": "Observation-only port recorder on previously qualified FMA platform; new zero-initialization cohort requires fresh functional controls/full LLM comparison. No workload power or physical acceptance yet",
+  "error": "AssertionError(('COMPILING_OBSERVED_FMA_PLATFORM', {'stage': 'COMPILING_OBSERVED_FMA_PLATFORM', 'command': ['make', '-j1', '-C', '/root/.cache/routeb-fma-port-activity-20261129/librtlsim.so.obj_dir', '-f', 'Vrtlsim_shim.mk'], 'start_epoch': 1795962096.541332, 'pid': 685, 'exit_code': 2, 'end_epoch': 1795962098.6161878, 'log_sha256': '9610eef350ee9927b4f26e597f66ce3831cbda5c282df5cae42dd1536c9fe8b0'}))",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/7-\u5ba1\u8ba1\u4e0e\u9a8c\u6536/build_fma_llm_port_activity_20261129.py\", line 42, in <module>\n    run(cmd,'ELABORATING_OBSERVED_FMA_PLATFORM',env);G=X/'librtlsim.so.obj_dir';assert (G/'Vrtlsim_shim.mk').is_file();run(['make','-j1','-C',str(G),'-f','Vrtlsim_shim.mk'],'COMPILING_OBSERVED_FMA_PLATFORM',env)\n                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/Users/Camellia/Desktop/\u96c6\u6210\u7535\u8def\u8bbe\u8ba1\u4e0e\u5206\u6790-RouteB\u4ea4\u4ed8/7-\u5ba1\u8ba1\u4e0e\u9a8c\u6536/build_fma_llm_port_activity_20261129.py\", line 19, in run\n    row.update(exit_code=p.returncode,end_epoch=time.time(),log_sha256=sha(O/(tag+'.log')));save();assert p.returncode==0,(tag,row)\n                                                                                                          ^^^^^^^^^^^^^^^\nAssertionError: ('COMPILING_OBSERVED_FMA_PLATFORM', {'stage': 'COMPILING_OBSERVED_FMA_PLATFORM', 'command': ['make', '-j1', '-C', '/root/.cache/routeb-fma-port-activity-20261129/librtlsim.so.obj_dir', '-f', 'Vrtlsim_shim.mk'], 'start_epoch': 1795962096.541332, 'pid': 685, 'exit_code': 2, 'end_epoch': 1795962098.6161878, 'log_sha256': '9610eef350ee9927b4f26e597f66ce3831cbda5c282df5cae42dd1536c9fe8b0'})\n"
+}

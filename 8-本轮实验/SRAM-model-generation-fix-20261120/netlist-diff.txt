@@ -1,0 +1,3213 @@
+--- 
+
++++ 
+
+@@ -1,136 +1 @@
+
+-.subckt routeb_new_1w1r_8x128_precharge_0
+-+ bl br en_bar vdd
+-xlower_pmos bl en_bar br vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
+-xupper_pmos1 bl en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
+-xupper_pmos2 br en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
+-.ends routeb_new_1w1r_8x128_precharge_0
+-.subckt routeb_new_1w1r_8x128_precharge_array
+-+ bl_0 br_0 bl_1 br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5 br_5 bl_6 br_6
+-+ bl_7 br_7 bl_8 br_8 en_bar vdd
+-xpre_column_0
+-+ bl_0 br_0 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-xpre_column_1
+-+ bl_1 br_1 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-xpre_column_2
+-+ bl_2 br_2 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-xpre_column_3
+-+ bl_3 br_3 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-xpre_column_4
+-+ bl_4 br_4 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-xpre_column_5
+-+ bl_5 br_5 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-xpre_column_6
+-+ bl_6 br_6 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-xpre_column_7
+-+ bl_7 br_7 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-xpre_column_8
+-+ bl_8 br_8 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_0
+-.ends routeb_new_1w1r_8x128_precharge_array
+-.subckt sky130_fd_bd_sram__openram_write_driver din bl br en vdd gnd
+-x_1 din_bar din gnd gnd sky130_fd_pr__nfet_01v8 w=0.36u l=0.15u m=1
+-x_2 din_bar din vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
+-x_3 din_bar_gated en net_7 gnd sky130_fd_pr__nfet_01v8 w=0.55u l=0.15u m=1
+-x_4 net_7 din gnd gnd sky130_fd_pr__nfet_01v8 w=0.55u l=0.15u m=1
+-x_5 din_bar_gated en vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
+-x_6 din_bar_gated din vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
+-x_7 din_bar_gated_bar din_bar_gated vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
+-x_8 din_bar_gated_bar din_bar_gated gnd gnd sky130_fd_pr__nfet_01v8 w=0.36u l=0.15u m=1
+-x_9 din_gated en vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
+-x_10 din_gated en net_8 gnd sky130_fd_pr__nfet_01v8 w=0.55u l=0.15u m=1
+-x_11 net_8 din_bar gnd gnd sky130_fd_pr__nfet_01v8 w=0.55u l=0.15u m=1
+-x_12 din_gated din_bar vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
+-x_13 din_gated_bar din_gated vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
+-x_14 din_gated_bar din_gated gnd gnd sky130_fd_pr__nfet_01v8 w=0.36u l=0.15u m=1
+-x_15 bl din_gated_bar gnd gnd sky130_fd_pr__nfet_01v8 w=1u l=0.15u m=1
+-x_16 br din_bar_gated_bar gnd gnd sky130_fd_pr__nfet_01v8 w=1u l=0.15u m=1
+-.ends sky130_fd_bd_sram__openram_write_driver
+-.subckt routeb_new_1w1r_8x128_write_driver_array
+-+ data_0 data_1 data_2 data_3 data_4 data_5 data_6 data_7 bl_0 br_0 bl_1
+-+ br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5 br_5 bl_6 br_6 bl_7 br_7 en
+-+ vdd gnd
+-xwrite_driver0
+-+ data_0 bl_0 br_0 en vdd gnd
+-+ sky130_fd_bd_sram__openram_write_driver
+-xwrite_driver1
+-+ data_1 bl_1 br_1 en vdd gnd
+-+ sky130_fd_bd_sram__openram_write_driver
+-xwrite_driver2
+-+ data_2 bl_2 br_2 en vdd gnd
+-+ sky130_fd_bd_sram__openram_write_driver
+-xwrite_driver3
+-+ data_3 bl_3 br_3 en vdd gnd
+-+ sky130_fd_bd_sram__openram_write_driver
+-xwrite_driver4
+-+ data_4 bl_4 br_4 en vdd gnd
+-+ sky130_fd_bd_sram__openram_write_driver
+-xwrite_driver5
+-+ data_5 bl_5 br_5 en vdd gnd
+-+ sky130_fd_bd_sram__openram_write_driver
+-xwrite_driver6
+-+ data_6 bl_6 br_6 en vdd gnd
+-+ sky130_fd_bd_sram__openram_write_driver
+-xwrite_driver7
+-+ data_7 bl_7 br_7 en vdd gnd
+-+ sky130_fd_bd_sram__openram_write_driver
+-.ends routeb_new_1w1r_8x128_write_driver_array
+-.subckt routeb_new_1w1r_8x128_port_data
+-+ rbl_bl rbl_br bl_0 br_0 bl_1 br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5
+-+ br_5 bl_6 br_6 bl_7 br_7 din_0 din_1 din_2 din_3 din_4 din_5 din_6
+-+ din_7 p_en_bar w_en vdd gnd
+-xprecharge_array0
+-+ rbl_bl rbl_br bl_0 br_0 bl_1 br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5
+-+ br_5 bl_6 br_6 bl_7 br_7 p_en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_array
+-xwrite_driver_array0
+-+ din_0 din_1 din_2 din_3 din_4 din_5 din_6 din_7 bl_0 br_0 bl_1 br_1
+-+ bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5 br_5 bl_6 br_6 bl_7 br_7 w_en vdd
+-+ gnd
+-+ routeb_new_1w1r_8x128_write_driver_array
+-.ends routeb_new_1w1r_8x128_port_data
+-.subckt routeb_new_1w1r_8x128_precharge_1
+-+ bl br en_bar vdd
+-xlower_pmos bl en_bar br vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
+-xupper_pmos1 bl en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
+-xupper_pmos2 br en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
+-.ends routeb_new_1w1r_8x128_precharge_1
+-.subckt routeb_new_1w1r_8x128_precharge_array_0
+-+ bl_0 br_0 bl_1 br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5 br_5 bl_6 br_6
+-+ bl_7 br_7 bl_8 br_8 en_bar vdd
+-xpre_column_0
+-+ bl_0 br_0 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-xpre_column_1
+-+ bl_1 br_1 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-xpre_column_2
+-+ bl_2 br_2 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-xpre_column_3
+-+ bl_3 br_3 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-xpre_column_4
+-+ bl_4 br_4 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-xpre_column_5
+-+ bl_5 br_5 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-xpre_column_6
+-+ bl_6 br_6 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-xpre_column_7
+-+ bl_7 br_7 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-xpre_column_8
+-+ bl_8 br_8 en_bar vdd
+-+ routeb_new_1w1r_8x128_precharge_1
+-.ends routeb_new_1w1r_8x128_precharge_array_0
+ .subckt sky130_fd_bd_sram__openram_sense_amp bl br dout en vdd gnd
+@@ -175,2 +40,39 @@
+
+ .ends routeb_new_1w1r_8x128_sense_amp_array
++.subckt routeb_new_1w1r_8x128_precharge_1
+++ bl br en_bar vdd
++xlower_pmos bl en_bar br vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
++xupper_pmos1 bl en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
++xupper_pmos2 br en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
++.ends routeb_new_1w1r_8x128_precharge_1
++.subckt routeb_new_1w1r_8x128_precharge_array_0
+++ bl_0 br_0 bl_1 br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5 br_5 bl_6 br_6
+++ bl_7 br_7 bl_8 br_8 en_bar vdd
++xpre_column_0
+++ bl_0 br_0 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++xpre_column_1
+++ bl_1 br_1 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++xpre_column_2
+++ bl_2 br_2 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++xpre_column_3
+++ bl_3 br_3 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++xpre_column_4
+++ bl_4 br_4 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++xpre_column_5
+++ bl_5 br_5 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++xpre_column_6
+++ bl_6 br_6 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++xpre_column_7
+++ bl_7 br_7 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++xpre_column_8
+++ bl_8 br_8 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_1
++.ends routeb_new_1w1r_8x128_precharge_array_0
+ .subckt routeb_new_1w1r_8x128_port_data_0
+@@ -189,2 +91,1024 @@
+
+ .ends routeb_new_1w1r_8x128_port_data_0
++.subckt routeb_new_1w1r_8x128_pinv_dec_0
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=3.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_dec_0
++.subckt sky130_fd_bd_sram__openram_dp_nand2_dec a b z vdd gnd
++x1001 z b vdd vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
++x1002 vdd a z vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
++x1000 z a a_n722_276# gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
++x1003 a_n722_276# b gnd gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
++.ends
++.subckt routeb_new_1w1r_8x128_and2_dec_0
+++ a b z vdd gnd
++xpand2_dec_nand
+++ a b zb_int vdd gnd
+++ sky130_fd_bd_sram__openram_dp_nand2_dec
++xpand2_dec_inv
+++ zb_int z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec_0
++.ends routeb_new_1w1r_8x128_and2_dec_0
++.subckt routeb_new_1w1r_8x128_wordline_driver
+++ a b z vdd gnd
++xwld_nand
+++ a b zb_int vdd gnd
+++ sky130_fd_bd_sram__openram_dp_nand2_dec
++xwl_driver
+++ zb_int z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec_0
++.ends routeb_new_1w1r_8x128_wordline_driver
++.subckt routeb_new_1w1r_8x128_wordline_driver_array
+++ in_0 in_1 in_2 in_3 in_4 in_5 in_6 in_7 in_8 in_9 in_10 in_11 in_12
+++ in_13 in_14 in_15 in_16 in_17 in_18 in_19 in_20 in_21 in_22 in_23
+++ in_24 in_25 in_26 in_27 in_28 in_29 in_30 in_31 in_32 in_33 in_34
+++ in_35 in_36 in_37 in_38 in_39 in_40 in_41 in_42 in_43 in_44 in_45
+++ in_46 in_47 in_48 in_49 in_50 in_51 in_52 in_53 in_54 in_55 in_56
+++ in_57 in_58 in_59 in_60 in_61 in_62 in_63 in_64 in_65 in_66 in_67
+++ in_68 in_69 in_70 in_71 in_72 in_73 in_74 in_75 in_76 in_77 in_78
+++ in_79 in_80 in_81 in_82 in_83 in_84 in_85 in_86 in_87 in_88 in_89
+++ in_90 in_91 in_92 in_93 in_94 in_95 in_96 in_97 in_98 in_99 in_100
+++ in_101 in_102 in_103 in_104 in_105 in_106 in_107 in_108 in_109 in_110
+++ in_111 in_112 in_113 in_114 in_115 in_116 in_117 in_118 in_119 in_120
+++ in_121 in_122 in_123 in_124 in_125 in_126 in_127 wl_0 wl_1 wl_2 wl_3
+++ wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15
+++ wl_16 wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26
+++ wl_27 wl_28 wl_29 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36 wl_37
+++ wl_38 wl_39 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47 wl_48
+++ wl_49 wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58 wl_59
+++ wl_60 wl_61 wl_62 wl_63 wl_64 wl_65 wl_66 wl_67 wl_68 wl_69 wl_70
+++ wl_71 wl_72 wl_73 wl_74 wl_75 wl_76 wl_77 wl_78 wl_79 wl_80 wl_81
+++ wl_82 wl_83 wl_84 wl_85 wl_86 wl_87 wl_88 wl_89 wl_90 wl_91 wl_92
+++ wl_93 wl_94 wl_95 wl_96 wl_97 wl_98 wl_99 wl_100 wl_101 wl_102 wl_103
+++ wl_104 wl_105 wl_106 wl_107 wl_108 wl_109 wl_110 wl_111 wl_112 wl_113
+++ wl_114 wl_115 wl_116 wl_117 wl_118 wl_119 wl_120 wl_121 wl_122 wl_123
+++ wl_124 wl_125 wl_126 wl_127 en vdd gnd
++xwl_driver_and0
+++ in_0 en wl_0 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and1
+++ in_1 en wl_1 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and2
+++ in_2 en wl_2 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and3
+++ in_3 en wl_3 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and4
+++ in_4 en wl_4 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and5
+++ in_5 en wl_5 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and6
+++ in_6 en wl_6 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and7
+++ in_7 en wl_7 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and8
+++ in_8 en wl_8 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and9
+++ in_9 en wl_9 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and10
+++ in_10 en wl_10 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and11
+++ in_11 en wl_11 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and12
+++ in_12 en wl_12 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and13
+++ in_13 en wl_13 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and14
+++ in_14 en wl_14 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and15
+++ in_15 en wl_15 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and16
+++ in_16 en wl_16 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and17
+++ in_17 en wl_17 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and18
+++ in_18 en wl_18 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and19
+++ in_19 en wl_19 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and20
+++ in_20 en wl_20 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and21
+++ in_21 en wl_21 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and22
+++ in_22 en wl_22 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and23
+++ in_23 en wl_23 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and24
+++ in_24 en wl_24 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and25
+++ in_25 en wl_25 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and26
+++ in_26 en wl_26 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and27
+++ in_27 en wl_27 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and28
+++ in_28 en wl_28 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and29
+++ in_29 en wl_29 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and30
+++ in_30 en wl_30 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and31
+++ in_31 en wl_31 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and32
+++ in_32 en wl_32 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and33
+++ in_33 en wl_33 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and34
+++ in_34 en wl_34 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and35
+++ in_35 en wl_35 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and36
+++ in_36 en wl_36 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and37
+++ in_37 en wl_37 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and38
+++ in_38 en wl_38 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and39
+++ in_39 en wl_39 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and40
+++ in_40 en wl_40 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and41
+++ in_41 en wl_41 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and42
+++ in_42 en wl_42 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and43
+++ in_43 en wl_43 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and44
+++ in_44 en wl_44 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and45
+++ in_45 en wl_45 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and46
+++ in_46 en wl_46 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and47
+++ in_47 en wl_47 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and48
+++ in_48 en wl_48 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and49
+++ in_49 en wl_49 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and50
+++ in_50 en wl_50 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and51
+++ in_51 en wl_51 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and52
+++ in_52 en wl_52 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and53
+++ in_53 en wl_53 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and54
+++ in_54 en wl_54 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and55
+++ in_55 en wl_55 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and56
+++ in_56 en wl_56 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and57
+++ in_57 en wl_57 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and58
+++ in_58 en wl_58 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and59
+++ in_59 en wl_59 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and60
+++ in_60 en wl_60 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and61
+++ in_61 en wl_61 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and62
+++ in_62 en wl_62 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and63
+++ in_63 en wl_63 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and64
+++ in_64 en wl_64 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and65
+++ in_65 en wl_65 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and66
+++ in_66 en wl_66 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and67
+++ in_67 en wl_67 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and68
+++ in_68 en wl_68 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and69
+++ in_69 en wl_69 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and70
+++ in_70 en wl_70 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and71
+++ in_71 en wl_71 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and72
+++ in_72 en wl_72 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and73
+++ in_73 en wl_73 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and74
+++ in_74 en wl_74 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and75
+++ in_75 en wl_75 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and76
+++ in_76 en wl_76 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and77
+++ in_77 en wl_77 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and78
+++ in_78 en wl_78 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and79
+++ in_79 en wl_79 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and80
+++ in_80 en wl_80 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and81
+++ in_81 en wl_81 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and82
+++ in_82 en wl_82 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and83
+++ in_83 en wl_83 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and84
+++ in_84 en wl_84 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and85
+++ in_85 en wl_85 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and86
+++ in_86 en wl_86 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and87
+++ in_87 en wl_87 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and88
+++ in_88 en wl_88 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and89
+++ in_89 en wl_89 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and90
+++ in_90 en wl_90 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and91
+++ in_91 en wl_91 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and92
+++ in_92 en wl_92 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and93
+++ in_93 en wl_93 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and94
+++ in_94 en wl_94 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and95
+++ in_95 en wl_95 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and96
+++ in_96 en wl_96 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and97
+++ in_97 en wl_97 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and98
+++ in_98 en wl_98 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and99
+++ in_99 en wl_99 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and100
+++ in_100 en wl_100 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and101
+++ in_101 en wl_101 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and102
+++ in_102 en wl_102 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and103
+++ in_103 en wl_103 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and104
+++ in_104 en wl_104 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and105
+++ in_105 en wl_105 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and106
+++ in_106 en wl_106 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and107
+++ in_107 en wl_107 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and108
+++ in_108 en wl_108 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and109
+++ in_109 en wl_109 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and110
+++ in_110 en wl_110 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and111
+++ in_111 en wl_111 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and112
+++ in_112 en wl_112 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and113
+++ in_113 en wl_113 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and114
+++ in_114 en wl_114 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and115
+++ in_115 en wl_115 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and116
+++ in_116 en wl_116 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and117
+++ in_117 en wl_117 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and118
+++ in_118 en wl_118 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and119
+++ in_119 en wl_119 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and120
+++ in_120 en wl_120 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and121
+++ in_121 en wl_121 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and122
+++ in_122 en wl_122 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and123
+++ in_123 en wl_123 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and124
+++ in_124 en wl_124 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and125
+++ in_125 en wl_125 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and126
+++ in_126 en wl_126 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++xwl_driver_and127
+++ in_127 en wl_127 vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver
++.ends routeb_new_1w1r_8x128_wordline_driver_array
++.subckt routeb_new_1w1r_8x128_pinv_dec
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_dec
++.subckt sky130_fd_bd_sram__openram_dp_nand3_dec a b c z vdd gnd
++x1001 z a a_n346_328# gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
++x1002 a_n346_256# c gnd gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
++x1003 a_n346_328# b a_n346_256# gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
++x1000 z b vdd vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
++x1004 z a vdd vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
++x1005 z c vdd vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
++.ends
++.subckt routeb_new_1w1r_8x128_and3_dec
+++ a b c z vdd gnd
++xpand3_dec_nand
+++ a b c zb_int vdd gnd
+++ sky130_fd_bd_sram__openram_dp_nand3_dec
++xpand3_dec_inv
+++ zb_int z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec
++.ends routeb_new_1w1r_8x128_and3_dec
++.subckt routeb_new_1w1r_8x128_hierarchical_predecode3x8
+++ in_0 in_1 in_2 out_0 out_1 out_2 out_3 out_4 out_5 out_6 out_7 vdd gnd
++xpre_inv_0
+++ in_0 inbar_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec
++xpre_inv_1
+++ in_1 inbar_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec
++xpre_inv_2
+++ in_2 inbar_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec
++xxpre3x8_and_0
+++ inbar_0 inbar_1 inbar_2 out_0 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xxpre3x8_and_1
+++ in_0 inbar_1 inbar_2 out_1 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xxpre3x8_and_2
+++ inbar_0 in_1 inbar_2 out_2 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xxpre3x8_and_3
+++ in_0 in_1 inbar_2 out_3 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xxpre3x8_and_4
+++ inbar_0 inbar_1 in_2 out_4 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xxpre3x8_and_5
+++ in_0 inbar_1 in_2 out_5 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xxpre3x8_and_6
+++ inbar_0 in_1 in_2 out_6 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xxpre3x8_and_7
+++ in_0 in_1 in_2 out_7 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++.ends routeb_new_1w1r_8x128_hierarchical_predecode3x8
++.subckt routeb_new_1w1r_8x128_and2_dec
+++ a b z vdd gnd
++xpand2_dec_nand
+++ a b zb_int vdd gnd
+++ sky130_fd_bd_sram__openram_dp_nand2_dec
++xpand2_dec_inv
+++ zb_int z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec
++.ends routeb_new_1w1r_8x128_and2_dec
++.subckt routeb_new_1w1r_8x128_hierarchical_predecode2x4
+++ in_0 in_1 out_0 out_1 out_2 out_3 vdd gnd
++xpre_inv_0
+++ in_0 inbar_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec
++xpre_inv_1
+++ in_1 inbar_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_dec
++xxpre2x4_and_0
+++ inbar_0 inbar_1 out_0 vdd gnd
+++ routeb_new_1w1r_8x128_and2_dec
++xxpre2x4_and_1
+++ in_0 inbar_1 out_1 vdd gnd
+++ routeb_new_1w1r_8x128_and2_dec
++xxpre2x4_and_2
+++ inbar_0 in_1 out_2 vdd gnd
+++ routeb_new_1w1r_8x128_and2_dec
++xxpre2x4_and_3
+++ in_0 in_1 out_3 vdd gnd
+++ routeb_new_1w1r_8x128_and2_dec
++.ends routeb_new_1w1r_8x128_hierarchical_predecode2x4
++.subckt routeb_new_1w1r_8x128_hierarchical_decoder
+++ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 addr_6 decode_0 decode_1
+++ decode_2 decode_3 decode_4 decode_5 decode_6 decode_7 decode_8
+++ decode_9 decode_10 decode_11 decode_12 decode_13 decode_14 decode_15
+++ decode_16 decode_17 decode_18 decode_19 decode_20 decode_21 decode_22
+++ decode_23 decode_24 decode_25 decode_26 decode_27 decode_28 decode_29
+++ decode_30 decode_31 decode_32 decode_33 decode_34 decode_35 decode_36
+++ decode_37 decode_38 decode_39 decode_40 decode_41 decode_42 decode_43
+++ decode_44 decode_45 decode_46 decode_47 decode_48 decode_49 decode_50
+++ decode_51 decode_52 decode_53 decode_54 decode_55 decode_56 decode_57
+++ decode_58 decode_59 decode_60 decode_61 decode_62 decode_63 decode_64
+++ decode_65 decode_66 decode_67 decode_68 decode_69 decode_70 decode_71
+++ decode_72 decode_73 decode_74 decode_75 decode_76 decode_77 decode_78
+++ decode_79 decode_80 decode_81 decode_82 decode_83 decode_84 decode_85
+++ decode_86 decode_87 decode_88 decode_89 decode_90 decode_91 decode_92
+++ decode_93 decode_94 decode_95 decode_96 decode_97 decode_98 decode_99
+++ decode_100 decode_101 decode_102 decode_103 decode_104 decode_105
+++ decode_106 decode_107 decode_108 decode_109 decode_110 decode_111
+++ decode_112 decode_113 decode_114 decode_115 decode_116 decode_117
+++ decode_118 decode_119 decode_120 decode_121 decode_122 decode_123
+++ decode_124 decode_125 decode_126 decode_127 vdd gnd
++xpre_0
+++ addr_0 addr_1 out_0 out_1 out_2 out_3 vdd gnd
+++ routeb_new_1w1r_8x128_hierarchical_predecode2x4
++xpre_1
+++ addr_2 addr_3 out_4 out_5 out_6 out_7 vdd gnd
+++ routeb_new_1w1r_8x128_hierarchical_predecode2x4
++xpre3x8_0
+++ addr_4 addr_5 addr_6 out_8 out_9 out_10 out_11 out_12 out_13 out_14
+++ out_15 vdd gnd
+++ routeb_new_1w1r_8x128_hierarchical_predecode3x8
++xdec_and_0
+++ out_0 out_4 out_8 decode_0 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_16
+++ out_0 out_4 out_9 decode_16 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_32
+++ out_0 out_4 out_10 decode_32 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_48
+++ out_0 out_4 out_11 decode_48 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_64
+++ out_0 out_4 out_12 decode_64 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_80
+++ out_0 out_4 out_13 decode_80 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_96
+++ out_0 out_4 out_14 decode_96 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_112
+++ out_0 out_4 out_15 decode_112 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_4
+++ out_0 out_5 out_8 decode_4 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_20
+++ out_0 out_5 out_9 decode_20 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_36
+++ out_0 out_5 out_10 decode_36 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_52
+++ out_0 out_5 out_11 decode_52 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_68
+++ out_0 out_5 out_12 decode_68 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_84
+++ out_0 out_5 out_13 decode_84 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_100
+++ out_0 out_5 out_14 decode_100 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_116
+++ out_0 out_5 out_15 decode_116 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_8
+++ out_0 out_6 out_8 decode_8 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_24
+++ out_0 out_6 out_9 decode_24 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_40
+++ out_0 out_6 out_10 decode_40 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_56
+++ out_0 out_6 out_11 decode_56 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_72
+++ out_0 out_6 out_12 decode_72 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_88
+++ out_0 out_6 out_13 decode_88 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_104
+++ out_0 out_6 out_14 decode_104 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_120
+++ out_0 out_6 out_15 decode_120 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_12
+++ out_0 out_7 out_8 decode_12 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_28
+++ out_0 out_7 out_9 decode_28 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_44
+++ out_0 out_7 out_10 decode_44 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_60
+++ out_0 out_7 out_11 decode_60 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_76
+++ out_0 out_7 out_12 decode_76 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_92
+++ out_0 out_7 out_13 decode_92 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_108
+++ out_0 out_7 out_14 decode_108 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_124
+++ out_0 out_7 out_15 decode_124 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_1
+++ out_1 out_4 out_8 decode_1 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_17
+++ out_1 out_4 out_9 decode_17 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_33
+++ out_1 out_4 out_10 decode_33 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_49
+++ out_1 out_4 out_11 decode_49 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_65
+++ out_1 out_4 out_12 decode_65 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_81
+++ out_1 out_4 out_13 decode_81 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_97
+++ out_1 out_4 out_14 decode_97 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_113
+++ out_1 out_4 out_15 decode_113 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_5
+++ out_1 out_5 out_8 decode_5 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_21
+++ out_1 out_5 out_9 decode_21 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_37
+++ out_1 out_5 out_10 decode_37 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_53
+++ out_1 out_5 out_11 decode_53 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_69
+++ out_1 out_5 out_12 decode_69 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_85
+++ out_1 out_5 out_13 decode_85 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_101
+++ out_1 out_5 out_14 decode_101 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_117
+++ out_1 out_5 out_15 decode_117 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_9
+++ out_1 out_6 out_8 decode_9 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_25
+++ out_1 out_6 out_9 decode_25 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_41
+++ out_1 out_6 out_10 decode_41 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_57
+++ out_1 out_6 out_11 decode_57 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_73
+++ out_1 out_6 out_12 decode_73 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_89
+++ out_1 out_6 out_13 decode_89 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_105
+++ out_1 out_6 out_14 decode_105 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_121
+++ out_1 out_6 out_15 decode_121 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_13
+++ out_1 out_7 out_8 decode_13 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_29
+++ out_1 out_7 out_9 decode_29 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_45
+++ out_1 out_7 out_10 decode_45 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_61
+++ out_1 out_7 out_11 decode_61 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_77
+++ out_1 out_7 out_12 decode_77 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_93
+++ out_1 out_7 out_13 decode_93 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_109
+++ out_1 out_7 out_14 decode_109 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_125
+++ out_1 out_7 out_15 decode_125 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_2
+++ out_2 out_4 out_8 decode_2 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_18
+++ out_2 out_4 out_9 decode_18 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_34
+++ out_2 out_4 out_10 decode_34 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_50
+++ out_2 out_4 out_11 decode_50 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_66
+++ out_2 out_4 out_12 decode_66 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_82
+++ out_2 out_4 out_13 decode_82 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_98
+++ out_2 out_4 out_14 decode_98 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_114
+++ out_2 out_4 out_15 decode_114 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_6
+++ out_2 out_5 out_8 decode_6 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_22
+++ out_2 out_5 out_9 decode_22 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_38
+++ out_2 out_5 out_10 decode_38 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_54
+++ out_2 out_5 out_11 decode_54 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_70
+++ out_2 out_5 out_12 decode_70 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_86
+++ out_2 out_5 out_13 decode_86 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_102
+++ out_2 out_5 out_14 decode_102 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_118
+++ out_2 out_5 out_15 decode_118 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_10
+++ out_2 out_6 out_8 decode_10 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_26
+++ out_2 out_6 out_9 decode_26 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_42
+++ out_2 out_6 out_10 decode_42 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_58
+++ out_2 out_6 out_11 decode_58 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_74
+++ out_2 out_6 out_12 decode_74 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_90
+++ out_2 out_6 out_13 decode_90 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_106
+++ out_2 out_6 out_14 decode_106 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_122
+++ out_2 out_6 out_15 decode_122 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_14
+++ out_2 out_7 out_8 decode_14 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_30
+++ out_2 out_7 out_9 decode_30 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_46
+++ out_2 out_7 out_10 decode_46 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_62
+++ out_2 out_7 out_11 decode_62 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_78
+++ out_2 out_7 out_12 decode_78 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_94
+++ out_2 out_7 out_13 decode_94 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_110
+++ out_2 out_7 out_14 decode_110 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_126
+++ out_2 out_7 out_15 decode_126 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_3
+++ out_3 out_4 out_8 decode_3 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_19
+++ out_3 out_4 out_9 decode_19 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_35
+++ out_3 out_4 out_10 decode_35 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_51
+++ out_3 out_4 out_11 decode_51 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_67
+++ out_3 out_4 out_12 decode_67 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_83
+++ out_3 out_4 out_13 decode_83 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_99
+++ out_3 out_4 out_14 decode_99 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_115
+++ out_3 out_4 out_15 decode_115 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_7
+++ out_3 out_5 out_8 decode_7 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_23
+++ out_3 out_5 out_9 decode_23 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_39
+++ out_3 out_5 out_10 decode_39 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_55
+++ out_3 out_5 out_11 decode_55 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_71
+++ out_3 out_5 out_12 decode_71 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_87
+++ out_3 out_5 out_13 decode_87 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_103
+++ out_3 out_5 out_14 decode_103 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_119
+++ out_3 out_5 out_15 decode_119 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_11
+++ out_3 out_6 out_8 decode_11 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_27
+++ out_3 out_6 out_9 decode_27 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_43
+++ out_3 out_6 out_10 decode_43 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_59
+++ out_3 out_6 out_11 decode_59 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_75
+++ out_3 out_6 out_12 decode_75 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_91
+++ out_3 out_6 out_13 decode_91 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_107
+++ out_3 out_6 out_14 decode_107 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_123
+++ out_3 out_6 out_15 decode_123 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_15
+++ out_3 out_7 out_8 decode_15 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_31
+++ out_3 out_7 out_9 decode_31 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_47
+++ out_3 out_7 out_10 decode_47 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_63
+++ out_3 out_7 out_11 decode_63 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_79
+++ out_3 out_7 out_12 decode_79 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_95
+++ out_3 out_7 out_13 decode_95 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_111
+++ out_3 out_7 out_14 decode_111 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++xdec_and_127
+++ out_3 out_7 out_15 decode_127 vdd gnd
+++ routeb_new_1w1r_8x128_and3_dec
++.ends routeb_new_1w1r_8x128_hierarchical_decoder
++.subckt routeb_new_1w1r_8x128_port_address
+++ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 addr_6 wl_en wl_0 wl_1 wl_2
+++ wl_3 wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15
+++ wl_16 wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26
+++ wl_27 wl_28 wl_29 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36 wl_37
+++ wl_38 wl_39 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47 wl_48
+++ wl_49 wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58 wl_59
+++ wl_60 wl_61 wl_62 wl_63 wl_64 wl_65 wl_66 wl_67 wl_68 wl_69 wl_70
+++ wl_71 wl_72 wl_73 wl_74 wl_75 wl_76 wl_77 wl_78 wl_79 wl_80 wl_81
+++ wl_82 wl_83 wl_84 wl_85 wl_86 wl_87 wl_88 wl_89 wl_90 wl_91 wl_92
+++ wl_93 wl_94 wl_95 wl_96 wl_97 wl_98 wl_99 wl_100 wl_101 wl_102 wl_103
+++ wl_104 wl_105 wl_106 wl_107 wl_108 wl_109 wl_110 wl_111 wl_112 wl_113
+++ wl_114 wl_115 wl_116 wl_117 wl_118 wl_119 wl_120 wl_121 wl_122 wl_123
+++ wl_124 wl_125 wl_126 wl_127 rbl_wl vdd gnd
++xrow_decoder
+++ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 addr_6 dec_out_0 dec_out_1
+++ dec_out_2 dec_out_3 dec_out_4 dec_out_5 dec_out_6 dec_out_7 dec_out_8
+++ dec_out_9 dec_out_10 dec_out_11 dec_out_12 dec_out_13 dec_out_14
+++ dec_out_15 dec_out_16 dec_out_17 dec_out_18 dec_out_19 dec_out_20
+++ dec_out_21 dec_out_22 dec_out_23 dec_out_24 dec_out_25 dec_out_26
+++ dec_out_27 dec_out_28 dec_out_29 dec_out_30 dec_out_31 dec_out_32
+++ dec_out_33 dec_out_34 dec_out_35 dec_out_36 dec_out_37 dec_out_38
+++ dec_out_39 dec_out_40 dec_out_41 dec_out_42 dec_out_43 dec_out_44
+++ dec_out_45 dec_out_46 dec_out_47 dec_out_48 dec_out_49 dec_out_50
+++ dec_out_51 dec_out_52 dec_out_53 dec_out_54 dec_out_55 dec_out_56
+++ dec_out_57 dec_out_58 dec_out_59 dec_out_60 dec_out_61 dec_out_62
+++ dec_out_63 dec_out_64 dec_out_65 dec_out_66 dec_out_67 dec_out_68
+++ dec_out_69 dec_out_70 dec_out_71 dec_out_72 dec_out_73 dec_out_74
+++ dec_out_75 dec_out_76 dec_out_77 dec_out_78 dec_out_79 dec_out_80
+++ dec_out_81 dec_out_82 dec_out_83 dec_out_84 dec_out_85 dec_out_86
+++ dec_out_87 dec_out_88 dec_out_89 dec_out_90 dec_out_91 dec_out_92
+++ dec_out_93 dec_out_94 dec_out_95 dec_out_96 dec_out_97 dec_out_98
+++ dec_out_99 dec_out_100 dec_out_101 dec_out_102 dec_out_103 dec_out_104
+++ dec_out_105 dec_out_106 dec_out_107 dec_out_108 dec_out_109
+++ dec_out_110 dec_out_111 dec_out_112 dec_out_113 dec_out_114
+++ dec_out_115 dec_out_116 dec_out_117 dec_out_118 dec_out_119
+++ dec_out_120 dec_out_121 dec_out_122 dec_out_123 dec_out_124
+++ dec_out_125 dec_out_126 dec_out_127 vdd gnd
+++ routeb_new_1w1r_8x128_hierarchical_decoder
++xwordline_driver
+++ dec_out_0 dec_out_1 dec_out_2 dec_out_3 dec_out_4 dec_out_5 dec_out_6
+++ dec_out_7 dec_out_8 dec_out_9 dec_out_10 dec_out_11 dec_out_12
+++ dec_out_13 dec_out_14 dec_out_15 dec_out_16 dec_out_17 dec_out_18
+++ dec_out_19 dec_out_20 dec_out_21 dec_out_22 dec_out_23 dec_out_24
+++ dec_out_25 dec_out_26 dec_out_27 dec_out_28 dec_out_29 dec_out_30
+++ dec_out_31 dec_out_32 dec_out_33 dec_out_34 dec_out_35 dec_out_36
+++ dec_out_37 dec_out_38 dec_out_39 dec_out_40 dec_out_41 dec_out_42
+++ dec_out_43 dec_out_44 dec_out_45 dec_out_46 dec_out_47 dec_out_48
+++ dec_out_49 dec_out_50 dec_out_51 dec_out_52 dec_out_53 dec_out_54
+++ dec_out_55 dec_out_56 dec_out_57 dec_out_58 dec_out_59 dec_out_60
+++ dec_out_61 dec_out_62 dec_out_63 dec_out_64 dec_out_65 dec_out_66
+++ dec_out_67 dec_out_68 dec_out_69 dec_out_70 dec_out_71 dec_out_72
+++ dec_out_73 dec_out_74 dec_out_75 dec_out_76 dec_out_77 dec_out_78
+++ dec_out_79 dec_out_80 dec_out_81 dec_out_82 dec_out_83 dec_out_84
+++ dec_out_85 dec_out_86 dec_out_87 dec_out_88 dec_out_89 dec_out_90
+++ dec_out_91 dec_out_92 dec_out_93 dec_out_94 dec_out_95 dec_out_96
+++ dec_out_97 dec_out_98 dec_out_99 dec_out_100 dec_out_101 dec_out_102
+++ dec_out_103 dec_out_104 dec_out_105 dec_out_106 dec_out_107
+++ dec_out_108 dec_out_109 dec_out_110 dec_out_111 dec_out_112
+++ dec_out_113 dec_out_114 dec_out_115 dec_out_116 dec_out_117
+++ dec_out_118 dec_out_119 dec_out_120 dec_out_121 dec_out_122
+++ dec_out_123 dec_out_124 dec_out_125 dec_out_126 dec_out_127 wl_0 wl_1
+++ wl_2 wl_3 wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14
+++ wl_15 wl_16 wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25
+++ wl_26 wl_27 wl_28 wl_29 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36
+++ wl_37 wl_38 wl_39 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47
+++ wl_48 wl_49 wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58
+++ wl_59 wl_60 wl_61 wl_62 wl_63 wl_64 wl_65 wl_66 wl_67 wl_68 wl_69
+++ wl_70 wl_71 wl_72 wl_73 wl_74 wl_75 wl_76 wl_77 wl_78 wl_79 wl_80
+++ wl_81 wl_82 wl_83 wl_84 wl_85 wl_86 wl_87 wl_88 wl_89 wl_90 wl_91
+++ wl_92 wl_93 wl_94 wl_95 wl_96 wl_97 wl_98 wl_99 wl_100 wl_101 wl_102
+++ wl_103 wl_104 wl_105 wl_106 wl_107 wl_108 wl_109 wl_110 wl_111 wl_112
+++ wl_113 wl_114 wl_115 wl_116 wl_117 wl_118 wl_119 wl_120 wl_121 wl_122
+++ wl_123 wl_124 wl_125 wl_126 wl_127 wl_en vdd gnd
+++ routeb_new_1w1r_8x128_wordline_driver_array
++xrbl_driver
+++ wl_en vdd rbl_wl vdd gnd
+++ routeb_new_1w1r_8x128_and2_dec_0
++.ends routeb_new_1w1r_8x128_port_address
+ .subckt sky130_fd_bd_sram__openram_dp_cell_dummy bl0 br0 bl1 br1 wl0 wl1 vdd gnd
+@@ -251,3 +1175,3 @@
+
+ .ends
+-.subckt routeb_new_1w1r_8x128_replica_column_0
++.subckt routeb_new_1w1r_8x128_replica_column
+ + bl_0_0 bl_1_0 br_0_0 br_1_0 wl_0_0 wl_1_0 wl_0_1 wl_1_1 wl_0_2 wl_1_2
+@@ -288,3 +1212,3 @@
+
+ + bl_0_0 br_0_0 bl_1_0 br_1_0 wl_0_0 wl_1_0 vdd gnd
+-+ sky130_fd_bd_sram__openram_dp_cell_dummy
+++ sky130_fd_bd_sram__openram_dp_cell_replica
+ xrbc_1
+@@ -675,4 +1599,4 @@
+
+ + bl_0_0 br_0_0 bl_1_0 br_1_0 wl_0_129 wl_1_129 vdd gnd
+-+ sky130_fd_bd_sram__openram_dp_cell_replica
+-.ends routeb_new_1w1r_8x128_replica_column_0
+++ sky130_fd_bd_sram__openram_dp_cell_dummy
++.ends routeb_new_1w1r_8x128_replica_column
+ .subckt sky130_fd_bd_sram__openram_dp_cell bl0 br0 bl1 br1 wl0 wl1 vdd gnd
+@@ -3805,3 +4729,3 @@
+
+ .ends routeb_new_1w1r_8x128_bitcell_array
+-.subckt routeb_new_1w1r_8x128_replica_column
++.subckt routeb_new_1w1r_8x128_replica_column_0
+ + bl_0_0 bl_1_0 br_0_0 br_1_0 wl_0_0 wl_1_0 wl_0_1 wl_1_1 wl_0_2 wl_1_2
+@@ -3842,3 +4766,3 @@
+
+ + bl_0_0 br_0_0 bl_1_0 br_1_0 wl_0_0 wl_1_0 vdd gnd
+-+ sky130_fd_bd_sram__openram_dp_cell_replica
+++ sky130_fd_bd_sram__openram_dp_cell_dummy
+ xrbc_1
+@@ -4229,4 +5153,4 @@
+
+ + bl_0_0 br_0_0 bl_1_0 br_1_0 wl_0_129 wl_1_129 vdd gnd
+-+ sky130_fd_bd_sram__openram_dp_cell_dummy
+-.ends routeb_new_1w1r_8x128_replica_column
+++ sky130_fd_bd_sram__openram_dp_cell_replica
++.ends routeb_new_1w1r_8x128_replica_column_0
+ .subckt routeb_new_1w1r_8x128_replica_bitcell_array
+@@ -4473,1024 +5397,100 @@
+
+ .ends routeb_new_1w1r_8x128_capped_replica_bitcell_array
+-.subckt sky130_fd_bd_sram__openram_dp_nand2_dec a b z vdd gnd
+-x1001 z b vdd vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
+-x1002 vdd a z vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
+-x1000 z a a_n722_276# gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
+-x1003 a_n722_276# b gnd gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
+-.ends
+-.subckt routeb_new_1w1r_8x128_pinv_dec_0
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=3.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_dec_0
+-.subckt routeb_new_1w1r_8x128_wordline_driver
+-+ a b z vdd gnd
+-xwld_nand
+-+ a b zb_int vdd gnd
+-+ sky130_fd_bd_sram__openram_dp_nand2_dec
+-xwl_driver
+-+ zb_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec_0
+-.ends routeb_new_1w1r_8x128_wordline_driver
+-.subckt routeb_new_1w1r_8x128_wordline_driver_array
+-+ in_0 in_1 in_2 in_3 in_4 in_5 in_6 in_7 in_8 in_9 in_10 in_11 in_12
+-+ in_13 in_14 in_15 in_16 in_17 in_18 in_19 in_20 in_21 in_22 in_23
+-+ in_24 in_25 in_26 in_27 in_28 in_29 in_30 in_31 in_32 in_33 in_34
+-+ in_35 in_36 in_37 in_38 in_39 in_40 in_41 in_42 in_43 in_44 in_45
+-+ in_46 in_47 in_48 in_49 in_50 in_51 in_52 in_53 in_54 in_55 in_56
+-+ in_57 in_58 in_59 in_60 in_61 in_62 in_63 in_64 in_65 in_66 in_67
+-+ in_68 in_69 in_70 in_71 in_72 in_73 in_74 in_75 in_76 in_77 in_78
+-+ in_79 in_80 in_81 in_82 in_83 in_84 in_85 in_86 in_87 in_88 in_89
+-+ in_90 in_91 in_92 in_93 in_94 in_95 in_96 in_97 in_98 in_99 in_100
+-+ in_101 in_102 in_103 in_104 in_105 in_106 in_107 in_108 in_109 in_110
+-+ in_111 in_112 in_113 in_114 in_115 in_116 in_117 in_118 in_119 in_120
+-+ in_121 in_122 in_123 in_124 in_125 in_126 in_127 wl_0 wl_1 wl_2 wl_3
+-+ wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15
+-+ wl_16 wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26
+-+ wl_27 wl_28 wl_29 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36 wl_37
+-+ wl_38 wl_39 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47 wl_48
+-+ wl_49 wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58 wl_59
+-+ wl_60 wl_61 wl_62 wl_63 wl_64 wl_65 wl_66 wl_67 wl_68 wl_69 wl_70
+-+ wl_71 wl_72 wl_73 wl_74 wl_75 wl_76 wl_77 wl_78 wl_79 wl_80 wl_81
+-+ wl_82 wl_83 wl_84 wl_85 wl_86 wl_87 wl_88 wl_89 wl_90 wl_91 wl_92
+-+ wl_93 wl_94 wl_95 wl_96 wl_97 wl_98 wl_99 wl_100 wl_101 wl_102 wl_103
+-+ wl_104 wl_105 wl_106 wl_107 wl_108 wl_109 wl_110 wl_111 wl_112 wl_113
+-+ wl_114 wl_115 wl_116 wl_117 wl_118 wl_119 wl_120 wl_121 wl_122 wl_123
+-+ wl_124 wl_125 wl_126 wl_127 en vdd gnd
+-xwl_driver_and0
+-+ in_0 en wl_0 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and1
+-+ in_1 en wl_1 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and2
+-+ in_2 en wl_2 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and3
+-+ in_3 en wl_3 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and4
+-+ in_4 en wl_4 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and5
+-+ in_5 en wl_5 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and6
+-+ in_6 en wl_6 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and7
+-+ in_7 en wl_7 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and8
+-+ in_8 en wl_8 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and9
+-+ in_9 en wl_9 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and10
+-+ in_10 en wl_10 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and11
+-+ in_11 en wl_11 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and12
+-+ in_12 en wl_12 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and13
+-+ in_13 en wl_13 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and14
+-+ in_14 en wl_14 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and15
+-+ in_15 en wl_15 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and16
+-+ in_16 en wl_16 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and17
+-+ in_17 en wl_17 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and18
+-+ in_18 en wl_18 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and19
+-+ in_19 en wl_19 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and20
+-+ in_20 en wl_20 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and21
+-+ in_21 en wl_21 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and22
+-+ in_22 en wl_22 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and23
+-+ in_23 en wl_23 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and24
+-+ in_24 en wl_24 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and25
+-+ in_25 en wl_25 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and26
+-+ in_26 en wl_26 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and27
+-+ in_27 en wl_27 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and28
+-+ in_28 en wl_28 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and29
+-+ in_29 en wl_29 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and30
+-+ in_30 en wl_30 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and31
+-+ in_31 en wl_31 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and32
+-+ in_32 en wl_32 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and33
+-+ in_33 en wl_33 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and34
+-+ in_34 en wl_34 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and35
+-+ in_35 en wl_35 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and36
+-+ in_36 en wl_36 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and37
+-+ in_37 en wl_37 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and38
+-+ in_38 en wl_38 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and39
+-+ in_39 en wl_39 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and40
+-+ in_40 en wl_40 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and41
+-+ in_41 en wl_41 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and42
+-+ in_42 en wl_42 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and43
+-+ in_43 en wl_43 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and44
+-+ in_44 en wl_44 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and45
+-+ in_45 en wl_45 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and46
+-+ in_46 en wl_46 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and47
+-+ in_47 en wl_47 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and48
+-+ in_48 en wl_48 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and49
+-+ in_49 en wl_49 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and50
+-+ in_50 en wl_50 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and51
+-+ in_51 en wl_51 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and52
+-+ in_52 en wl_52 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and53
+-+ in_53 en wl_53 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and54
+-+ in_54 en wl_54 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and55
+-+ in_55 en wl_55 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and56
+-+ in_56 en wl_56 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and57
+-+ in_57 en wl_57 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and58
+-+ in_58 en wl_58 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and59
+-+ in_59 en wl_59 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and60
+-+ in_60 en wl_60 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and61
+-+ in_61 en wl_61 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and62
+-+ in_62 en wl_62 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and63
+-+ in_63 en wl_63 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and64
+-+ in_64 en wl_64 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and65
+-+ in_65 en wl_65 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and66
+-+ in_66 en wl_66 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and67
+-+ in_67 en wl_67 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and68
+-+ in_68 en wl_68 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and69
+-+ in_69 en wl_69 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and70
+-+ in_70 en wl_70 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and71
+-+ in_71 en wl_71 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and72
+-+ in_72 en wl_72 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and73
+-+ in_73 en wl_73 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and74
+-+ in_74 en wl_74 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and75
+-+ in_75 en wl_75 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and76
+-+ in_76 en wl_76 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and77
+-+ in_77 en wl_77 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and78
+-+ in_78 en wl_78 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and79
+-+ in_79 en wl_79 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and80
+-+ in_80 en wl_80 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and81
+-+ in_81 en wl_81 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and82
+-+ in_82 en wl_82 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and83
+-+ in_83 en wl_83 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and84
+-+ in_84 en wl_84 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and85
+-+ in_85 en wl_85 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and86
+-+ in_86 en wl_86 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and87
+-+ in_87 en wl_87 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and88
+-+ in_88 en wl_88 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and89
+-+ in_89 en wl_89 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and90
+-+ in_90 en wl_90 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and91
+-+ in_91 en wl_91 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and92
+-+ in_92 en wl_92 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and93
+-+ in_93 en wl_93 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and94
+-+ in_94 en wl_94 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and95
+-+ in_95 en wl_95 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and96
+-+ in_96 en wl_96 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and97
+-+ in_97 en wl_97 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and98
+-+ in_98 en wl_98 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and99
+-+ in_99 en wl_99 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and100
+-+ in_100 en wl_100 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and101
+-+ in_101 en wl_101 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and102
+-+ in_102 en wl_102 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and103
+-+ in_103 en wl_103 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and104
+-+ in_104 en wl_104 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and105
+-+ in_105 en wl_105 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and106
+-+ in_106 en wl_106 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and107
+-+ in_107 en wl_107 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and108
+-+ in_108 en wl_108 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and109
+-+ in_109 en wl_109 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and110
+-+ in_110 en wl_110 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and111
+-+ in_111 en wl_111 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and112
+-+ in_112 en wl_112 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and113
+-+ in_113 en wl_113 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and114
+-+ in_114 en wl_114 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and115
+-+ in_115 en wl_115 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and116
+-+ in_116 en wl_116 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and117
+-+ in_117 en wl_117 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and118
+-+ in_118 en wl_118 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and119
+-+ in_119 en wl_119 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and120
+-+ in_120 en wl_120 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and121
+-+ in_121 en wl_121 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and122
+-+ in_122 en wl_122 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and123
+-+ in_123 en wl_123 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and124
+-+ in_124 en wl_124 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and125
+-+ in_125 en wl_125 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and126
+-+ in_126 en wl_126 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-xwl_driver_and127
+-+ in_127 en wl_127 vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver
+-.ends routeb_new_1w1r_8x128_wordline_driver_array
+-.subckt routeb_new_1w1r_8x128_pinv_dec
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_dec
+-.subckt routeb_new_1w1r_8x128_and2_dec
+-+ a b z vdd gnd
+-xpand2_dec_nand
+-+ a b zb_int vdd gnd
+-+ sky130_fd_bd_sram__openram_dp_nand2_dec
+-xpand2_dec_inv
+-+ zb_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec
+-.ends routeb_new_1w1r_8x128_and2_dec
+-.subckt routeb_new_1w1r_8x128_hierarchical_predecode2x4
+-+ in_0 in_1 out_0 out_1 out_2 out_3 vdd gnd
+-xpre_inv_0
+-+ in_0 inbar_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec
+-xpre_inv_1
+-+ in_1 inbar_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec
+-xxpre2x4_and_0
+-+ inbar_0 inbar_1 out_0 vdd gnd
+-+ routeb_new_1w1r_8x128_and2_dec
+-xxpre2x4_and_1
+-+ in_0 inbar_1 out_1 vdd gnd
+-+ routeb_new_1w1r_8x128_and2_dec
+-xxpre2x4_and_2
+-+ inbar_0 in_1 out_2 vdd gnd
+-+ routeb_new_1w1r_8x128_and2_dec
+-xxpre2x4_and_3
+-+ in_0 in_1 out_3 vdd gnd
+-+ routeb_new_1w1r_8x128_and2_dec
+-.ends routeb_new_1w1r_8x128_hierarchical_predecode2x4
+-.subckt sky130_fd_bd_sram__openram_dp_nand3_dec a b c z vdd gnd
+-x1001 z a a_n346_328# gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
+-x1002 a_n346_256# c gnd gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
+-x1003 a_n346_328# b a_n346_256# gnd sky130_fd_pr__nfet_01v8 w=0.74u l=0.15u m=1
+-x1000 z b vdd vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
+-x1004 z a vdd vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
+-x1005 z c vdd vdd sky130_fd_pr__pfet_01v8 w=1.12u l=0.15u m=1
+-.ends
+-.subckt routeb_new_1w1r_8x128_and3_dec
+-+ a b c z vdd gnd
+-xpand3_dec_nand
+-+ a b c zb_int vdd gnd
+-+ sky130_fd_bd_sram__openram_dp_nand3_dec
+-xpand3_dec_inv
+-+ zb_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec
+-.ends routeb_new_1w1r_8x128_and3_dec
+-.subckt routeb_new_1w1r_8x128_hierarchical_predecode3x8
+-+ in_0 in_1 in_2 out_0 out_1 out_2 out_3 out_4 out_5 out_6 out_7 vdd gnd
+-xpre_inv_0
+-+ in_0 inbar_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec
+-xpre_inv_1
+-+ in_1 inbar_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec
+-xpre_inv_2
+-+ in_2 inbar_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec
+-xxpre3x8_and_0
+-+ inbar_0 inbar_1 inbar_2 out_0 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xxpre3x8_and_1
+-+ in_0 inbar_1 inbar_2 out_1 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xxpre3x8_and_2
+-+ inbar_0 in_1 inbar_2 out_2 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xxpre3x8_and_3
+-+ in_0 in_1 inbar_2 out_3 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xxpre3x8_and_4
+-+ inbar_0 inbar_1 in_2 out_4 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xxpre3x8_and_5
+-+ in_0 inbar_1 in_2 out_5 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xxpre3x8_and_6
+-+ inbar_0 in_1 in_2 out_6 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xxpre3x8_and_7
+-+ in_0 in_1 in_2 out_7 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-.ends routeb_new_1w1r_8x128_hierarchical_predecode3x8
+-.subckt routeb_new_1w1r_8x128_hierarchical_decoder
+-+ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 addr_6 decode_0 decode_1
+-+ decode_2 decode_3 decode_4 decode_5 decode_6 decode_7 decode_8
+-+ decode_9 decode_10 decode_11 decode_12 decode_13 decode_14 decode_15
+-+ decode_16 decode_17 decode_18 decode_19 decode_20 decode_21 decode_22
+-+ decode_23 decode_24 decode_25 decode_26 decode_27 decode_28 decode_29
+-+ decode_30 decode_31 decode_32 decode_33 decode_34 decode_35 decode_36
+-+ decode_37 decode_38 decode_39 decode_40 decode_41 decode_42 decode_43
+-+ decode_44 decode_45 decode_46 decode_47 decode_48 decode_49 decode_50
+-+ decode_51 decode_52 decode_53 decode_54 decode_55 decode_56 decode_57
+-+ decode_58 decode_59 decode_60 decode_61 decode_62 decode_63 decode_64
+-+ decode_65 decode_66 decode_67 decode_68 decode_69 decode_70 decode_71
+-+ decode_72 decode_73 decode_74 decode_75 decode_76 decode_77 decode_78
+-+ decode_79 decode_80 decode_81 decode_82 decode_83 decode_84 decode_85
+-+ decode_86 decode_87 decode_88 decode_89 decode_90 decode_91 decode_92
+-+ decode_93 decode_94 decode_95 decode_96 decode_97 decode_98 decode_99
+-+ decode_100 decode_101 decode_102 decode_103 decode_104 decode_105
+-+ decode_106 decode_107 decode_108 decode_109 decode_110 decode_111
+-+ decode_112 decode_113 decode_114 decode_115 decode_116 decode_117
+-+ decode_118 decode_119 decode_120 decode_121 decode_122 decode_123
+-+ decode_124 decode_125 decode_126 decode_127 vdd gnd
+-xpre_0
+-+ addr_0 addr_1 out_0 out_1 out_2 out_3 vdd gnd
+-+ routeb_new_1w1r_8x128_hierarchical_predecode2x4
+-xpre_1
+-+ addr_2 addr_3 out_4 out_5 out_6 out_7 vdd gnd
+-+ routeb_new_1w1r_8x128_hierarchical_predecode2x4
+-xpre3x8_0
+-+ addr_4 addr_5 addr_6 out_8 out_9 out_10 out_11 out_12 out_13 out_14
+-+ out_15 vdd gnd
+-+ routeb_new_1w1r_8x128_hierarchical_predecode3x8
+-xdec_and_0
+-+ out_0 out_4 out_8 decode_0 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_16
+-+ out_0 out_4 out_9 decode_16 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_32
+-+ out_0 out_4 out_10 decode_32 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_48
+-+ out_0 out_4 out_11 decode_48 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_64
+-+ out_0 out_4 out_12 decode_64 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_80
+-+ out_0 out_4 out_13 decode_80 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_96
+-+ out_0 out_4 out_14 decode_96 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_112
+-+ out_0 out_4 out_15 decode_112 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_4
+-+ out_0 out_5 out_8 decode_4 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_20
+-+ out_0 out_5 out_9 decode_20 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_36
+-+ out_0 out_5 out_10 decode_36 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_52
+-+ out_0 out_5 out_11 decode_52 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_68
+-+ out_0 out_5 out_12 decode_68 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_84
+-+ out_0 out_5 out_13 decode_84 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_100
+-+ out_0 out_5 out_14 decode_100 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_116
+-+ out_0 out_5 out_15 decode_116 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_8
+-+ out_0 out_6 out_8 decode_8 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_24
+-+ out_0 out_6 out_9 decode_24 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_40
+-+ out_0 out_6 out_10 decode_40 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_56
+-+ out_0 out_6 out_11 decode_56 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_72
+-+ out_0 out_6 out_12 decode_72 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_88
+-+ out_0 out_6 out_13 decode_88 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_104
+-+ out_0 out_6 out_14 decode_104 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_120
+-+ out_0 out_6 out_15 decode_120 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_12
+-+ out_0 out_7 out_8 decode_12 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_28
+-+ out_0 out_7 out_9 decode_28 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_44
+-+ out_0 out_7 out_10 decode_44 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_60
+-+ out_0 out_7 out_11 decode_60 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_76
+-+ out_0 out_7 out_12 decode_76 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_92
+-+ out_0 out_7 out_13 decode_92 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_108
+-+ out_0 out_7 out_14 decode_108 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_124
+-+ out_0 out_7 out_15 decode_124 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_1
+-+ out_1 out_4 out_8 decode_1 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_17
+-+ out_1 out_4 out_9 decode_17 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_33
+-+ out_1 out_4 out_10 decode_33 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_49
+-+ out_1 out_4 out_11 decode_49 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_65
+-+ out_1 out_4 out_12 decode_65 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_81
+-+ out_1 out_4 out_13 decode_81 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_97
+-+ out_1 out_4 out_14 decode_97 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_113
+-+ out_1 out_4 out_15 decode_113 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_5
+-+ out_1 out_5 out_8 decode_5 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_21
+-+ out_1 out_5 out_9 decode_21 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_37
+-+ out_1 out_5 out_10 decode_37 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_53
+-+ out_1 out_5 out_11 decode_53 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_69
+-+ out_1 out_5 out_12 decode_69 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_85
+-+ out_1 out_5 out_13 decode_85 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_101
+-+ out_1 out_5 out_14 decode_101 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_117
+-+ out_1 out_5 out_15 decode_117 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_9
+-+ out_1 out_6 out_8 decode_9 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_25
+-+ out_1 out_6 out_9 decode_25 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_41
+-+ out_1 out_6 out_10 decode_41 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_57
+-+ out_1 out_6 out_11 decode_57 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_73
+-+ out_1 out_6 out_12 decode_73 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_89
+-+ out_1 out_6 out_13 decode_89 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_105
+-+ out_1 out_6 out_14 decode_105 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_121
+-+ out_1 out_6 out_15 decode_121 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_13
+-+ out_1 out_7 out_8 decode_13 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_29
+-+ out_1 out_7 out_9 decode_29 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_45
+-+ out_1 out_7 out_10 decode_45 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_61
+-+ out_1 out_7 out_11 decode_61 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_77
+-+ out_1 out_7 out_12 decode_77 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_93
+-+ out_1 out_7 out_13 decode_93 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_109
+-+ out_1 out_7 out_14 decode_109 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_125
+-+ out_1 out_7 out_15 decode_125 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_2
+-+ out_2 out_4 out_8 decode_2 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_18
+-+ out_2 out_4 out_9 decode_18 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_34
+-+ out_2 out_4 out_10 decode_34 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_50
+-+ out_2 out_4 out_11 decode_50 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_66
+-+ out_2 out_4 out_12 decode_66 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_82
+-+ out_2 out_4 out_13 decode_82 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_98
+-+ out_2 out_4 out_14 decode_98 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_114
+-+ out_2 out_4 out_15 decode_114 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_6
+-+ out_2 out_5 out_8 decode_6 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_22
+-+ out_2 out_5 out_9 decode_22 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_38
+-+ out_2 out_5 out_10 decode_38 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_54
+-+ out_2 out_5 out_11 decode_54 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_70
+-+ out_2 out_5 out_12 decode_70 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_86
+-+ out_2 out_5 out_13 decode_86 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_102
+-+ out_2 out_5 out_14 decode_102 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_118
+-+ out_2 out_5 out_15 decode_118 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_10
+-+ out_2 out_6 out_8 decode_10 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_26
+-+ out_2 out_6 out_9 decode_26 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_42
+-+ out_2 out_6 out_10 decode_42 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_58
+-+ out_2 out_6 out_11 decode_58 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_74
+-+ out_2 out_6 out_12 decode_74 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_90
+-+ out_2 out_6 out_13 decode_90 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_106
+-+ out_2 out_6 out_14 decode_106 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_122
+-+ out_2 out_6 out_15 decode_122 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_14
+-+ out_2 out_7 out_8 decode_14 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_30
+-+ out_2 out_7 out_9 decode_30 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_46
+-+ out_2 out_7 out_10 decode_46 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_62
+-+ out_2 out_7 out_11 decode_62 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_78
+-+ out_2 out_7 out_12 decode_78 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_94
+-+ out_2 out_7 out_13 decode_94 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_110
+-+ out_2 out_7 out_14 decode_110 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_126
+-+ out_2 out_7 out_15 decode_126 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_3
+-+ out_3 out_4 out_8 decode_3 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_19
+-+ out_3 out_4 out_9 decode_19 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_35
+-+ out_3 out_4 out_10 decode_35 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_51
+-+ out_3 out_4 out_11 decode_51 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_67
+-+ out_3 out_4 out_12 decode_67 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_83
+-+ out_3 out_4 out_13 decode_83 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_99
+-+ out_3 out_4 out_14 decode_99 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_115
+-+ out_3 out_4 out_15 decode_115 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_7
+-+ out_3 out_5 out_8 decode_7 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_23
+-+ out_3 out_5 out_9 decode_23 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_39
+-+ out_3 out_5 out_10 decode_39 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_55
+-+ out_3 out_5 out_11 decode_55 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_71
+-+ out_3 out_5 out_12 decode_71 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_87
+-+ out_3 out_5 out_13 decode_87 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_103
+-+ out_3 out_5 out_14 decode_103 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_119
+-+ out_3 out_5 out_15 decode_119 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_11
+-+ out_3 out_6 out_8 decode_11 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_27
+-+ out_3 out_6 out_9 decode_27 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_43
+-+ out_3 out_6 out_10 decode_43 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_59
+-+ out_3 out_6 out_11 decode_59 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_75
+-+ out_3 out_6 out_12 decode_75 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_91
+-+ out_3 out_6 out_13 decode_91 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_107
+-+ out_3 out_6 out_14 decode_107 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_123
+-+ out_3 out_6 out_15 decode_123 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_15
+-+ out_3 out_7 out_8 decode_15 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_31
+-+ out_3 out_7 out_9 decode_31 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_47
+-+ out_3 out_7 out_10 decode_47 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_63
+-+ out_3 out_7 out_11 decode_63 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_79
+-+ out_3 out_7 out_12 decode_79 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_95
+-+ out_3 out_7 out_13 decode_95 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_111
+-+ out_3 out_7 out_14 decode_111 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-xdec_and_127
+-+ out_3 out_7 out_15 decode_127 vdd gnd
+-+ routeb_new_1w1r_8x128_and3_dec
+-.ends routeb_new_1w1r_8x128_hierarchical_decoder
+-.subckt routeb_new_1w1r_8x128_and2_dec_0
+-+ a b z vdd gnd
+-xpand2_dec_nand
+-+ a b zb_int vdd gnd
+-+ sky130_fd_bd_sram__openram_dp_nand2_dec
+-xpand2_dec_inv
+-+ zb_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_dec_0
+-.ends routeb_new_1w1r_8x128_and2_dec_0
+-.subckt routeb_new_1w1r_8x128_port_address
+-+ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 addr_6 wl_en wl_0 wl_1 wl_2
+-+ wl_3 wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14 wl_15
+-+ wl_16 wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25 wl_26
+-+ wl_27 wl_28 wl_29 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36 wl_37
+-+ wl_38 wl_39 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47 wl_48
+-+ wl_49 wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58 wl_59
+-+ wl_60 wl_61 wl_62 wl_63 wl_64 wl_65 wl_66 wl_67 wl_68 wl_69 wl_70
+-+ wl_71 wl_72 wl_73 wl_74 wl_75 wl_76 wl_77 wl_78 wl_79 wl_80 wl_81
+-+ wl_82 wl_83 wl_84 wl_85 wl_86 wl_87 wl_88 wl_89 wl_90 wl_91 wl_92
+-+ wl_93 wl_94 wl_95 wl_96 wl_97 wl_98 wl_99 wl_100 wl_101 wl_102 wl_103
+-+ wl_104 wl_105 wl_106 wl_107 wl_108 wl_109 wl_110 wl_111 wl_112 wl_113
+-+ wl_114 wl_115 wl_116 wl_117 wl_118 wl_119 wl_120 wl_121 wl_122 wl_123
+-+ wl_124 wl_125 wl_126 wl_127 rbl_wl vdd gnd
+-xrow_decoder
+-+ addr_0 addr_1 addr_2 addr_3 addr_4 addr_5 addr_6 dec_out_0 dec_out_1
+-+ dec_out_2 dec_out_3 dec_out_4 dec_out_5 dec_out_6 dec_out_7 dec_out_8
+-+ dec_out_9 dec_out_10 dec_out_11 dec_out_12 dec_out_13 dec_out_14
+-+ dec_out_15 dec_out_16 dec_out_17 dec_out_18 dec_out_19 dec_out_20
+-+ dec_out_21 dec_out_22 dec_out_23 dec_out_24 dec_out_25 dec_out_26
+-+ dec_out_27 dec_out_28 dec_out_29 dec_out_30 dec_out_31 dec_out_32
+-+ dec_out_33 dec_out_34 dec_out_35 dec_out_36 dec_out_37 dec_out_38
+-+ dec_out_39 dec_out_40 dec_out_41 dec_out_42 dec_out_43 dec_out_44
+-+ dec_out_45 dec_out_46 dec_out_47 dec_out_48 dec_out_49 dec_out_50
+-+ dec_out_51 dec_out_52 dec_out_53 dec_out_54 dec_out_55 dec_out_56
+-+ dec_out_57 dec_out_58 dec_out_59 dec_out_60 dec_out_61 dec_out_62
+-+ dec_out_63 dec_out_64 dec_out_65 dec_out_66 dec_out_67 dec_out_68
+-+ dec_out_69 dec_out_70 dec_out_71 dec_out_72 dec_out_73 dec_out_74
+-+ dec_out_75 dec_out_76 dec_out_77 dec_out_78 dec_out_79 dec_out_80
+-+ dec_out_81 dec_out_82 dec_out_83 dec_out_84 dec_out_85 dec_out_86
+-+ dec_out_87 dec_out_88 dec_out_89 dec_out_90 dec_out_91 dec_out_92
+-+ dec_out_93 dec_out_94 dec_out_95 dec_out_96 dec_out_97 dec_out_98
+-+ dec_out_99 dec_out_100 dec_out_101 dec_out_102 dec_out_103 dec_out_104
+-+ dec_out_105 dec_out_106 dec_out_107 dec_out_108 dec_out_109
+-+ dec_out_110 dec_out_111 dec_out_112 dec_out_113 dec_out_114
+-+ dec_out_115 dec_out_116 dec_out_117 dec_out_118 dec_out_119
+-+ dec_out_120 dec_out_121 dec_out_122 dec_out_123 dec_out_124
+-+ dec_out_125 dec_out_126 dec_out_127 vdd gnd
+-+ routeb_new_1w1r_8x128_hierarchical_decoder
+-xwordline_driver
+-+ dec_out_0 dec_out_1 dec_out_2 dec_out_3 dec_out_4 dec_out_5 dec_out_6
+-+ dec_out_7 dec_out_8 dec_out_9 dec_out_10 dec_out_11 dec_out_12
+-+ dec_out_13 dec_out_14 dec_out_15 dec_out_16 dec_out_17 dec_out_18
+-+ dec_out_19 dec_out_20 dec_out_21 dec_out_22 dec_out_23 dec_out_24
+-+ dec_out_25 dec_out_26 dec_out_27 dec_out_28 dec_out_29 dec_out_30
+-+ dec_out_31 dec_out_32 dec_out_33 dec_out_34 dec_out_35 dec_out_36
+-+ dec_out_37 dec_out_38 dec_out_39 dec_out_40 dec_out_41 dec_out_42
+-+ dec_out_43 dec_out_44 dec_out_45 dec_out_46 dec_out_47 dec_out_48
+-+ dec_out_49 dec_out_50 dec_out_51 dec_out_52 dec_out_53 dec_out_54
+-+ dec_out_55 dec_out_56 dec_out_57 dec_out_58 dec_out_59 dec_out_60
+-+ dec_out_61 dec_out_62 dec_out_63 dec_out_64 dec_out_65 dec_out_66
+-+ dec_out_67 dec_out_68 dec_out_69 dec_out_70 dec_out_71 dec_out_72
+-+ dec_out_73 dec_out_74 dec_out_75 dec_out_76 dec_out_77 dec_out_78
+-+ dec_out_79 dec_out_80 dec_out_81 dec_out_82 dec_out_83 dec_out_84
+-+ dec_out_85 dec_out_86 dec_out_87 dec_out_88 dec_out_89 dec_out_90
+-+ dec_out_91 dec_out_92 dec_out_93 dec_out_94 dec_out_95 dec_out_96
+-+ dec_out_97 dec_out_98 dec_out_99 dec_out_100 dec_out_101 dec_out_102
+-+ dec_out_103 dec_out_104 dec_out_105 dec_out_106 dec_out_107
+-+ dec_out_108 dec_out_109 dec_out_110 dec_out_111 dec_out_112
+-+ dec_out_113 dec_out_114 dec_out_115 dec_out_116 dec_out_117
+-+ dec_out_118 dec_out_119 dec_out_120 dec_out_121 dec_out_122
+-+ dec_out_123 dec_out_124 dec_out_125 dec_out_126 dec_out_127 wl_0 wl_1
+-+ wl_2 wl_3 wl_4 wl_5 wl_6 wl_7 wl_8 wl_9 wl_10 wl_11 wl_12 wl_13 wl_14
+-+ wl_15 wl_16 wl_17 wl_18 wl_19 wl_20 wl_21 wl_22 wl_23 wl_24 wl_25
+-+ wl_26 wl_27 wl_28 wl_29 wl_30 wl_31 wl_32 wl_33 wl_34 wl_35 wl_36
+-+ wl_37 wl_38 wl_39 wl_40 wl_41 wl_42 wl_43 wl_44 wl_45 wl_46 wl_47
+-+ wl_48 wl_49 wl_50 wl_51 wl_52 wl_53 wl_54 wl_55 wl_56 wl_57 wl_58
+-+ wl_59 wl_60 wl_61 wl_62 wl_63 wl_64 wl_65 wl_66 wl_67 wl_68 wl_69
+-+ wl_70 wl_71 wl_72 wl_73 wl_74 wl_75 wl_76 wl_77 wl_78 wl_79 wl_80
+-+ wl_81 wl_82 wl_83 wl_84 wl_85 wl_86 wl_87 wl_88 wl_89 wl_90 wl_91
+-+ wl_92 wl_93 wl_94 wl_95 wl_96 wl_97 wl_98 wl_99 wl_100 wl_101 wl_102
+-+ wl_103 wl_104 wl_105 wl_106 wl_107 wl_108 wl_109 wl_110 wl_111 wl_112
+-+ wl_113 wl_114 wl_115 wl_116 wl_117 wl_118 wl_119 wl_120 wl_121 wl_122
+-+ wl_123 wl_124 wl_125 wl_126 wl_127 wl_en vdd gnd
+-+ routeb_new_1w1r_8x128_wordline_driver_array
+-xrbl_driver
+-+ wl_en vdd rbl_wl vdd gnd
+-+ routeb_new_1w1r_8x128_and2_dec_0
+-.ends routeb_new_1w1r_8x128_port_address
++.subckt sky130_fd_bd_sram__openram_write_driver din bl br en vdd gnd
++x_1 din_bar din gnd gnd sky130_fd_pr__nfet_01v8 w=0.36u l=0.15u m=1
++x_2 din_bar din vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
++x_3 din_bar_gated en net_7 gnd sky130_fd_pr__nfet_01v8 w=0.55u l=0.15u m=1
++x_4 net_7 din gnd gnd sky130_fd_pr__nfet_01v8 w=0.55u l=0.15u m=1
++x_5 din_bar_gated en vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
++x_6 din_bar_gated din vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
++x_7 din_bar_gated_bar din_bar_gated vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
++x_8 din_bar_gated_bar din_bar_gated gnd gnd sky130_fd_pr__nfet_01v8 w=0.36u l=0.15u m=1
++x_9 din_gated en vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
++x_10 din_gated en net_8 gnd sky130_fd_pr__nfet_01v8 w=0.55u l=0.15u m=1
++x_11 net_8 din_bar gnd gnd sky130_fd_pr__nfet_01v8 w=0.55u l=0.15u m=1
++x_12 din_gated din_bar vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
++x_13 din_gated_bar din_gated vdd vdd sky130_fd_pr__pfet_01v8 w=0.55u l=0.15u m=1
++x_14 din_gated_bar din_gated gnd gnd sky130_fd_pr__nfet_01v8 w=0.36u l=0.15u m=1
++x_15 bl din_gated_bar gnd gnd sky130_fd_pr__nfet_01v8 w=1u l=0.15u m=1
++x_16 br din_bar_gated_bar gnd gnd sky130_fd_pr__nfet_01v8 w=1u l=0.15u m=1
++.ends sky130_fd_bd_sram__openram_write_driver
++.subckt routeb_new_1w1r_8x128_write_driver_array
+++ data_0 data_1 data_2 data_3 data_4 data_5 data_6 data_7 bl_0 br_0 bl_1
+++ br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5 br_5 bl_6 br_6 bl_7 br_7 en
+++ vdd gnd
++xwrite_driver0
+++ data_0 bl_0 br_0 en vdd gnd
+++ sky130_fd_bd_sram__openram_write_driver
++xwrite_driver1
+++ data_1 bl_1 br_1 en vdd gnd
+++ sky130_fd_bd_sram__openram_write_driver
++xwrite_driver2
+++ data_2 bl_2 br_2 en vdd gnd
+++ sky130_fd_bd_sram__openram_write_driver
++xwrite_driver3
+++ data_3 bl_3 br_3 en vdd gnd
+++ sky130_fd_bd_sram__openram_write_driver
++xwrite_driver4
+++ data_4 bl_4 br_4 en vdd gnd
+++ sky130_fd_bd_sram__openram_write_driver
++xwrite_driver5
+++ data_5 bl_5 br_5 en vdd gnd
+++ sky130_fd_bd_sram__openram_write_driver
++xwrite_driver6
+++ data_6 bl_6 br_6 en vdd gnd
+++ sky130_fd_bd_sram__openram_write_driver
++xwrite_driver7
+++ data_7 bl_7 br_7 en vdd gnd
+++ sky130_fd_bd_sram__openram_write_driver
++.ends routeb_new_1w1r_8x128_write_driver_array
++.subckt routeb_new_1w1r_8x128_precharge_0
+++ bl br en_bar vdd
++xlower_pmos bl en_bar br vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
++xupper_pmos1 bl en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
++xupper_pmos2 br en_bar vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=0.55u l=0.15u
++.ends routeb_new_1w1r_8x128_precharge_0
++.subckt routeb_new_1w1r_8x128_precharge_array
+++ bl_0 br_0 bl_1 br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5 br_5 bl_6 br_6
+++ bl_7 br_7 bl_8 br_8 en_bar vdd
++xpre_column_0
+++ bl_0 br_0 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++xpre_column_1
+++ bl_1 br_1 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++xpre_column_2
+++ bl_2 br_2 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++xpre_column_3
+++ bl_3 br_3 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++xpre_column_4
+++ bl_4 br_4 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++xpre_column_5
+++ bl_5 br_5 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++xpre_column_6
+++ bl_6 br_6 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++xpre_column_7
+++ bl_7 br_7 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++xpre_column_8
+++ bl_8 br_8 en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_0
++.ends routeb_new_1w1r_8x128_precharge_array
++.subckt routeb_new_1w1r_8x128_port_data
+++ rbl_bl rbl_br bl_0 br_0 bl_1 br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5
+++ br_5 bl_6 br_6 bl_7 br_7 din_0 din_1 din_2 din_3 din_4 din_5 din_6
+++ din_7 p_en_bar w_en vdd gnd
++xprecharge_array0
+++ rbl_bl rbl_br bl_0 br_0 bl_1 br_1 bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5
+++ br_5 bl_6 br_6 bl_7 br_7 p_en_bar vdd
+++ routeb_new_1w1r_8x128_precharge_array
++xwrite_driver_array0
+++ din_0 din_1 din_2 din_3 din_4 din_5 din_6 din_7 bl_0 br_0 bl_1 br_1
+++ bl_2 br_2 bl_3 br_3 bl_4 br_4 bl_5 br_5 bl_6 br_6 bl_7 br_7 w_en vdd
+++ gnd
+++ routeb_new_1w1r_8x128_write_driver_array
++.ends routeb_new_1w1r_8x128_port_data
+ .subckt routeb_new_1w1r_8x128_port_address_0
+@@ -5697,418 +5697,2 @@
+
+ .ends
+-.subckt routeb_new_1w1r_8x128_row_addr_dff
+-+ din_0 din_1 din_2 din_3 din_4 din_5 din_6 dout_0 dout_1 dout_2 dout_3
+-+ dout_4 dout_5 dout_6 clk vdd gnd
+-xdff_r0_c0
+-+ din_0 dout_0 clk vdd gnd
+-+ sky130_fd_bd_sram__openram_dff
+-xdff_r1_c0
+-+ din_1 dout_1 clk vdd gnd
+-+ sky130_fd_bd_sram__openram_dff
+-xdff_r2_c0
+-+ din_2 dout_2 clk vdd gnd
+-+ sky130_fd_bd_sram__openram_dff
+-xdff_r3_c0
+-+ din_3 dout_3 clk vdd gnd
+-+ sky130_fd_bd_sram__openram_dff
+-xdff_r4_c0
+-+ din_4 dout_4 clk vdd gnd
+-+ sky130_fd_bd_sram__openram_dff
+-xdff_r5_c0
+-+ din_5 dout_5 clk vdd gnd
+-+ sky130_fd_bd_sram__openram_dff
+-xdff_r6_c0
+-+ din_6 dout_6 clk vdd gnd
+-+ sky130_fd_bd_sram__openram_dff
+-.ends routeb_new_1w1r_8x128_row_addr_dff
+-.subckt routeb_new_1w1r_8x128_pnand3
+-+ a b c z vdd gnd
+-xpnand3_pmos1 vdd a z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpnand3_pmos2 z b vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpnand3_pmos3 z c vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpnand3_nmos1 z c net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+-xpnand3_nmos2 net1 b net2 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+-xpnand3_nmos3 net2 a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+-.ends routeb_new_1w1r_8x128_pnand3
+-.subckt routeb_new_1w1r_8x128_pinv_9
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=9 w=2.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=9 w=2.0u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_9
+-.subckt routeb_new_1w1r_8x128_pdriver_2
+-+ a z vdd gnd
+-xbuf_inv1
+-+ a z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_9
+-.ends routeb_new_1w1r_8x128_pdriver_2
+-.subckt routeb_new_1w1r_8x128_pand3
+-+ a b c z vdd gnd
+-xpand3_nand
+-+ a b c zb_int vdd gnd
+-+ routeb_new_1w1r_8x128_pnand3
+-xpand3_inv
+-+ zb_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver_2
+-.ends routeb_new_1w1r_8x128_pand3
+-.subckt routeb_new_1w1r_8x128_pinv_5
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=5 w=2.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=5 w=2.0u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_5
+-.subckt routeb_new_1w1r_8x128_pinv_4
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=2.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=1.26u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_4
+-.subckt routeb_new_1w1r_8x128_pinv_3
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_3
+-.subckt routeb_new_1w1r_8x128_pinv_6
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=16 w=2.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=16 w=2.0u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_6
+-.subckt routeb_new_1w1r_8x128_pdriver_0
+-+ a z vdd gnd
+-xbuf_inv1
+-+ a zb1_int vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_3
+-xbuf_inv2
+-+ zb1_int zb2_int vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_4
+-xbuf_inv3
+-+ zb2_int zb3_int vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_5
+-xbuf_inv4
+-+ zb3_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_6
+-.ends routeb_new_1w1r_8x128_pdriver_0
+-.subckt routeb_new_1w1r_8x128_pinv
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=1.26u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=0.74u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv
+-.subckt routeb_new_1w1r_8x128_pinv_0
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=3 w=1.68u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=3 w=1.68u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_0
+-.subckt routeb_new_1w1r_8x128_dff_buf_0
+-+ d q qb clk vdd gnd
+-xdff_buf_dff
+-+ d qint clk vdd gnd
+-+ sky130_fd_bd_sram__openram_dff
+-xdff_buf_inv1
+-+ qint qb vdd gnd
+-+ routeb_new_1w1r_8x128_pinv
+-xdff_buf_inv2
+-+ qb q vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_0
+-.ends routeb_new_1w1r_8x128_dff_buf_0
+-.subckt routeb_new_1w1r_8x128_dff_buf_array
+-+ din_0 dout_0 dout_bar_0 clk vdd gnd
+-xdff_r0_c0
+-+ din_0 dout_0 dout_bar_0 clk vdd gnd
+-+ routeb_new_1w1r_8x128_dff_buf_0
+-.ends routeb_new_1w1r_8x128_dff_buf_array
+-.subckt routeb_new_1w1r_8x128_pinv_1
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=7 w=2.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=7 w=1.68u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_1
+-.subckt routeb_new_1w1r_8x128_pdriver
+-+ a z vdd gnd
+-xbuf_inv1
+-+ a z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_1
+-.ends routeb_new_1w1r_8x128_pdriver
+-.subckt routeb_new_1w1r_8x128_pnand2
+-+ a b z vdd gnd
+-xpnand2_pmos1 vdd a z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpnand2_pmos2 z b vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpnand2_nmos1 z b net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+-xpnand2_nmos2 net1 a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+-.ends routeb_new_1w1r_8x128_pnand2
+-.subckt routeb_new_1w1r_8x128_pand2
+-+ a b z vdd gnd
+-xpand2_nand
+-+ a b zb_int vdd gnd
+-+ routeb_new_1w1r_8x128_pnand2
+-xpand2_inv
+-+ zb_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver
+-.ends routeb_new_1w1r_8x128_pand2
+-.subckt routeb_new_1w1r_8x128_pnand2_0
+-+ a b z vdd gnd
+-xpnand2_pmos1 vdd a z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpnand2_pmos2 z b vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpnand2_nmos1 z b net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+-xpnand2_nmos2 net1 a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
+-.ends routeb_new_1w1r_8x128_pnand2_0
+-.subckt routeb_new_1w1r_8x128_pinv_11
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_11
+-.subckt routeb_new_1w1r_8x128_pinv_8
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=23 w=2.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=23 w=2.0u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_8
+-.subckt routeb_new_1w1r_8x128_pinv_7
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=8 w=2.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=8 w=2.0u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_7
+-.subckt routeb_new_1w1r_8x128_pdriver_1
+-+ a z vdd gnd
+-xbuf_inv1
+-+ a zb1_int vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_7
+-xbuf_inv2
+-+ zb1_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_8
+-.ends routeb_new_1w1r_8x128_pdriver_1
+-.subckt routeb_new_1w1r_8x128_pdriver_4
+-+ a z vdd gnd
+-xbuf_inv1
+-+ a zb1_int vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_3
+-xbuf_inv2
+-+ zb1_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_4
+-.ends routeb_new_1w1r_8x128_pdriver_4
+-.subckt routeb_new_1w1r_8x128_pinv_12
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_12
+-.subckt routeb_new_1w1r_8x128_delay_chain
+-+ in out vdd gnd
+-xdinv0
+-+ in dout_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_0_0
+-+ dout_1 n_0_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_0_1
+-+ dout_1 n_0_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_0_2
+-+ dout_1 n_0_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_0_3
+-+ dout_1 n_0_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdinv1
+-+ dout_1 dout_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_1_0
+-+ dout_2 n_1_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_1_1
+-+ dout_2 n_1_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_1_2
+-+ dout_2 n_1_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_1_3
+-+ dout_2 n_1_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdinv2
+-+ dout_2 dout_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_2_0
+-+ dout_3 n_2_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_2_1
+-+ dout_3 n_2_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_2_2
+-+ dout_3 n_2_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_2_3
+-+ dout_3 n_2_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdinv3
+-+ dout_3 dout_4 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_3_0
+-+ dout_4 n_3_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_3_1
+-+ dout_4 n_3_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_3_2
+-+ dout_4 n_3_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_3_3
+-+ dout_4 n_3_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdinv4
+-+ dout_4 dout_5 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_4_0
+-+ dout_5 n_4_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_4_1
+-+ dout_5 n_4_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_4_2
+-+ dout_5 n_4_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_4_3
+-+ dout_5 n_4_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdinv5
+-+ dout_5 dout_6 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_5_0
+-+ dout_6 n_5_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_5_1
+-+ dout_6 n_5_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_5_2
+-+ dout_6 n_5_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_5_3
+-+ dout_6 n_5_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdinv6
+-+ dout_6 dout_7 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_6_0
+-+ dout_7 n_6_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_6_1
+-+ dout_7 n_6_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_6_2
+-+ dout_7 n_6_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_6_3
+-+ dout_7 n_6_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdinv7
+-+ dout_7 dout_8 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_7_0
+-+ dout_8 n_7_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_7_1
+-+ dout_8 n_7_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_7_2
+-+ dout_8 n_7_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_7_3
+-+ dout_8 n_7_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdinv8
+-+ dout_8 out vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_8_0
+-+ out n_8_0 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_8_1
+-+ out n_8_1 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_8_2
+-+ out n_8_2 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-xdload_8_3
+-+ out n_8_3 vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_12
+-.ends routeb_new_1w1r_8x128_delay_chain
+-.subckt routeb_new_1w1r_8x128_control_logic_w
+-+ csb clk rbl_bl w_en p_en_bar wl_en clk_buf vdd gnd
+-xctrl_dffs
+-+ csb cs_bar cs clk_buf vdd gnd
+-+ routeb_new_1w1r_8x128_dff_buf_array
+-xclkbuf
+-+ clk clk_buf vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver_0
+-xinv_clk_bar
+-+ clk_buf clk_bar vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_11
+-xand2_gated_clk_bar
+-+ clk_bar cs gated_clk_bar vdd gnd
+-+ routeb_new_1w1r_8x128_pand2
+-xand2_gated_clk_buf
+-+ clk_buf cs gated_clk_buf vdd gnd
+-+ routeb_new_1w1r_8x128_pand2
+-xbuf_wl_en
+-+ gated_clk_bar wl_en vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver_1
+-xrbl_bl_delay_inv
+-+ rbl_bl_delay rbl_bl_delay_bar vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_11
+-xw_en_and
+-+ cs rbl_bl_delay_bar gated_clk_bar w_en vdd gnd
+-+ routeb_new_1w1r_8x128_pand3
+-xdelay_chain
+-+ rbl_bl rbl_bl_delay vdd gnd
+-+ routeb_new_1w1r_8x128_delay_chain
+-xnand_p_en_bar
+-+ gated_clk_buf rbl_bl_delay p_en_bar_unbuf vdd gnd
+-+ routeb_new_1w1r_8x128_pnand2_0
+-xbuf_p_en_bar
+-+ p_en_bar_unbuf p_en_bar vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver_4
+-.ends routeb_new_1w1r_8x128_control_logic_w
+-.subckt routeb_new_1w1r_8x128_pinv_10
+-+ a z vdd gnd
+-xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=5 w=2.0u l=0.15u
+-xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=5 w=1.68u l=0.15u
+-.ends routeb_new_1w1r_8x128_pinv_10
+-.subckt routeb_new_1w1r_8x128_pdriver_3
+-+ a z vdd gnd
+-xbuf_inv1
+-+ a z vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_10
+-.ends routeb_new_1w1r_8x128_pdriver_3
+-.subckt routeb_new_1w1r_8x128_pand3_0
+-+ a b c z vdd gnd
+-xpand3_nand
+-+ a b c zb_int vdd gnd
+-+ routeb_new_1w1r_8x128_pnand3
+-xpand3_inv
+-+ zb_int z vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver_3
+-.ends routeb_new_1w1r_8x128_pand3_0
+-.subckt routeb_new_1w1r_8x128_control_logic_r
+-+ csb clk rbl_bl s_en p_en_bar wl_en clk_buf vdd gnd
+-xctrl_dffs
+-+ csb cs_bar cs clk_buf vdd gnd
+-+ routeb_new_1w1r_8x128_dff_buf_array
+-xclkbuf
+-+ clk clk_buf vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver_0
+-xinv_clk_bar
+-+ clk_buf clk_bar vdd gnd
+-+ routeb_new_1w1r_8x128_pinv_11
+-xand2_gated_clk_bar
+-+ clk_bar cs gated_clk_bar vdd gnd
+-+ routeb_new_1w1r_8x128_pand2
+-xand2_gated_clk_buf
+-+ clk_buf cs gated_clk_buf vdd gnd
+-+ routeb_new_1w1r_8x128_pand2
+-xbuf_wl_en
+-+ gated_clk_bar wl_en vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver_1
+-xbuf_s_en_and
+-+ rbl_bl_delay gated_clk_bar cs s_en vdd gnd
+-+ routeb_new_1w1r_8x128_pand3_0
+-xdelay_chain
+-+ rbl_bl rbl_bl_delay vdd gnd
+-+ routeb_new_1w1r_8x128_delay_chain
+-xnand_p_en_bar
+-+ gated_clk_buf rbl_bl_delay p_en_bar_unbuf vdd gnd
+-+ routeb_new_1w1r_8x128_pnand2_0
+-xbuf_p_en_bar
+-+ p_en_bar_unbuf p_en_bar vdd gnd
+-+ routeb_new_1w1r_8x128_pdriver_4
+-.ends routeb_new_1w1r_8x128_control_logic_r
+ .subckt routeb_new_1w1r_8x128_data_dff
+@@ -6141,2 +5725,418 @@
+
+ .ends routeb_new_1w1r_8x128_data_dff
++.subckt routeb_new_1w1r_8x128_pinv_4
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_4
++.subckt routeb_new_1w1r_8x128_pinv_5
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=2.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=1.26u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_5
++.subckt routeb_new_1w1r_8x128_pdriver_4
+++ a z vdd gnd
++xbuf_inv1
+++ a zb1_int vdd gnd
+++ routeb_new_1w1r_8x128_pinv_4
++xbuf_inv2
+++ zb1_int z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_5
++.ends routeb_new_1w1r_8x128_pdriver_4
++.subckt routeb_new_1w1r_8x128_pinv_0
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=5.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=1.68u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_0
++.subckt routeb_new_1w1r_8x128_pinv
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=1.26u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=0.74u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv
++.subckt routeb_new_1w1r_8x128_dff_buf_0
+++ d q qb clk vdd gnd
++xdff_buf_dff
+++ d qint clk vdd gnd
+++ sky130_fd_bd_sram__openram_dff
++xdff_buf_inv1
+++ qint qb vdd gnd
+++ routeb_new_1w1r_8x128_pinv
++xdff_buf_inv2
+++ qb q vdd gnd
+++ routeb_new_1w1r_8x128_pinv_0
++.ends routeb_new_1w1r_8x128_dff_buf_0
++.subckt routeb_new_1w1r_8x128_dff_buf_array
+++ din_0 dout_0 dout_bar_0 clk vdd gnd
++xdff_r0_c0
+++ din_0 dout_0 dout_bar_0 clk vdd gnd
+++ routeb_new_1w1r_8x128_dff_buf_0
++.ends routeb_new_1w1r_8x128_dff_buf_array
++.subckt routeb_new_1w1r_8x128_pinv_8
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=6 w=3.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=6 w=3.0u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_8
++.subckt routeb_new_1w1r_8x128_pinv_9
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=10 w=5.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=10 w=3.0u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_9
++.subckt routeb_new_1w1r_8x128_pdriver_1
+++ a z vdd gnd
++xbuf_inv1
+++ a zb1_int vdd gnd
+++ routeb_new_1w1r_8x128_pinv_8
++xbuf_inv2
+++ zb1_int z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_9
++.ends routeb_new_1w1r_8x128_pdriver_1
++.subckt routeb_new_1w1r_8x128_pnand2_0
+++ a b z vdd gnd
++xpnand2_pmos1 vdd a z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpnand2_pmos2 z b vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpnand2_nmos1 z b net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
++xpnand2_nmos2 net1 a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
++.ends routeb_new_1w1r_8x128_pnand2_0
++.subckt routeb_new_1w1r_8x128_pnand3
+++ a b c z vdd gnd
++xpnand3_pmos1 vdd a z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpnand3_pmos2 z b vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpnand3_pmos3 z c vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpnand3_nmos1 z c net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
++xpnand3_nmos2 net1 b net2 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
++xpnand3_nmos3 net2 a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
++.ends routeb_new_1w1r_8x128_pnand3
++.subckt routeb_new_1w1r_8x128_pinv_11
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=7.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=3.0u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_11
++.subckt routeb_new_1w1r_8x128_pdriver_3
+++ a z vdd gnd
++xbuf_inv1
+++ a z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_11
++.ends routeb_new_1w1r_8x128_pdriver_3
++.subckt routeb_new_1w1r_8x128_pand3_0
+++ a b c z vdd gnd
++xpand3_nand
+++ a b c zb_int vdd gnd
+++ routeb_new_1w1r_8x128_pnand3
++xpand3_inv
+++ zb_int z vdd gnd
+++ routeb_new_1w1r_8x128_pdriver_3
++.ends routeb_new_1w1r_8x128_pand3_0
++.subckt routeb_new_1w1r_8x128_pinv_12
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_12
++.subckt routeb_new_1w1r_8x128_pinv_7
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=7 w=5.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=7 w=3.0u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_7
++.subckt routeb_new_1w1r_8x128_pinv_6
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=2 w=5.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=2 w=2.0u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_6
++.subckt routeb_new_1w1r_8x128_pdriver_0
+++ a z vdd gnd
++xbuf_inv1
+++ a zb1_int vdd gnd
+++ routeb_new_1w1r_8x128_pinv_4
++xbuf_inv2
+++ zb1_int zb2_int vdd gnd
+++ routeb_new_1w1r_8x128_pinv_5
++xbuf_inv3
+++ zb2_int zb3_int vdd gnd
+++ routeb_new_1w1r_8x128_pinv_6
++xbuf_inv4
+++ zb3_int z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_7
++.ends routeb_new_1w1r_8x128_pdriver_0
++.subckt routeb_new_1w1r_8x128_pinv_1
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=3 w=5.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=3 w=5.0u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_1
++.subckt routeb_new_1w1r_8x128_pdriver
+++ a z vdd gnd
++xbuf_inv1
+++ a z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_1
++.ends routeb_new_1w1r_8x128_pdriver
++.subckt routeb_new_1w1r_8x128_pnand2
+++ a b z vdd gnd
++xpnand2_pmos1 vdd a z vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpnand2_pmos2 z b vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpnand2_nmos1 z b net1 gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
++xpnand2_nmos2 net1 a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.74u l=0.15u
++.ends routeb_new_1w1r_8x128_pnand2
++.subckt routeb_new_1w1r_8x128_pand2
+++ a b z vdd gnd
++xpand2_nand
+++ a b zb_int vdd gnd
+++ routeb_new_1w1r_8x128_pnand2
++xpand2_inv
+++ zb_int z vdd gnd
+++ routeb_new_1w1r_8x128_pdriver
++.ends routeb_new_1w1r_8x128_pand2
++.subckt routeb_new_1w1r_8x128_pinv_13
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=1 w=1.12u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=1 w=0.36u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_13
++.subckt routeb_new_1w1r_8x128_delay_chain
+++ in out vdd gnd
++xdinv0
+++ in dout_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_0_0
+++ dout_1 n_0_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_0_1
+++ dout_1 n_0_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_0_2
+++ dout_1 n_0_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_0_3
+++ dout_1 n_0_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdinv1
+++ dout_1 dout_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_1_0
+++ dout_2 n_1_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_1_1
+++ dout_2 n_1_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_1_2
+++ dout_2 n_1_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_1_3
+++ dout_2 n_1_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdinv2
+++ dout_2 dout_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_2_0
+++ dout_3 n_2_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_2_1
+++ dout_3 n_2_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_2_2
+++ dout_3 n_2_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_2_3
+++ dout_3 n_2_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdinv3
+++ dout_3 dout_4 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_3_0
+++ dout_4 n_3_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_3_1
+++ dout_4 n_3_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_3_2
+++ dout_4 n_3_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_3_3
+++ dout_4 n_3_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdinv4
+++ dout_4 dout_5 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_4_0
+++ dout_5 n_4_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_4_1
+++ dout_5 n_4_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_4_2
+++ dout_5 n_4_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_4_3
+++ dout_5 n_4_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdinv5
+++ dout_5 dout_6 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_5_0
+++ dout_6 n_5_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_5_1
+++ dout_6 n_5_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_5_2
+++ dout_6 n_5_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_5_3
+++ dout_6 n_5_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdinv6
+++ dout_6 dout_7 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_6_0
+++ dout_7 n_6_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_6_1
+++ dout_7 n_6_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_6_2
+++ dout_7 n_6_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_6_3
+++ dout_7 n_6_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdinv7
+++ dout_7 dout_8 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_7_0
+++ dout_8 n_7_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_7_1
+++ dout_8 n_7_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_7_2
+++ dout_8 n_7_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_7_3
+++ dout_8 n_7_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdinv8
+++ dout_8 out vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_8_0
+++ out n_8_0 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_8_1
+++ out n_8_1 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_8_2
+++ out n_8_2 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++xdload_8_3
+++ out n_8_3 vdd gnd
+++ routeb_new_1w1r_8x128_pinv_13
++.ends routeb_new_1w1r_8x128_delay_chain
++.subckt routeb_new_1w1r_8x128_control_logic_r
+++ csb clk rbl_bl s_en p_en_bar wl_en clk_buf vdd gnd
++xctrl_dffs
+++ csb cs_bar cs clk_buf vdd gnd
+++ routeb_new_1w1r_8x128_dff_buf_array
++xclkbuf
+++ clk clk_buf vdd gnd
+++ routeb_new_1w1r_8x128_pdriver_0
++xinv_clk_bar
+++ clk_buf clk_bar vdd gnd
+++ routeb_new_1w1r_8x128_pinv_12
++xand2_gated_clk_bar
+++ clk_bar cs gated_clk_bar vdd gnd
+++ routeb_new_1w1r_8x128_pand2
++xand2_gated_clk_buf
+++ clk_buf cs gated_clk_buf vdd gnd
+++ routeb_new_1w1r_8x128_pand2
++xbuf_wl_en
+++ gated_clk_bar wl_en vdd gnd
+++ routeb_new_1w1r_8x128_pdriver_1
++xbuf_s_en_and
+++ rbl_bl_delay gated_clk_bar cs s_en vdd gnd
+++ routeb_new_1w1r_8x128_pand3_0
++xdelay_chain
+++ rbl_bl rbl_bl_delay vdd gnd
+++ routeb_new_1w1r_8x128_delay_chain
++xnand_p_en_bar
+++ gated_clk_buf rbl_bl_delay p_en_bar_unbuf vdd gnd
+++ routeb_new_1w1r_8x128_pnand2_0
++xbuf_p_en_bar
+++ p_en_bar_unbuf p_en_bar vdd gnd
+++ routeb_new_1w1r_8x128_pdriver_4
++.ends routeb_new_1w1r_8x128_control_logic_r
++.subckt routeb_new_1w1r_8x128_pinv_10
+++ a z vdd gnd
++xpinv_pmos z a vdd vdd sky130_fd_pr__pfet_01v8 m=4 w=5.0u l=0.15u
++xpinv_nmos z a gnd gnd sky130_fd_pr__nfet_01v8 m=4 w=7.0u l=0.15u
++.ends routeb_new_1w1r_8x128_pinv_10
++.subckt routeb_new_1w1r_8x128_pdriver_2
+++ a z vdd gnd
++xbuf_inv1
+++ a z vdd gnd
+++ routeb_new_1w1r_8x128_pinv_10
++.ends routeb_new_1w1r_8x128_pdriver_2
++.subckt routeb_new_1w1r_8x128_pand3
+++ a b c z vdd gnd
++xpand3_nand
+++ a b c zb_int vdd gnd
+++ routeb_new_1w1r_8x128_pnand3
++xpand3_inv
+++ zb_int z vdd gnd
+++ routeb_new_1w1r_8x128_pdriver_2
++.ends routeb_new_1w1r_8x128_pand3
++.subckt routeb_new_1w1r_8x128_control_logic_w
+++ csb clk rbl_bl w_en p_en_bar wl_en clk_buf vdd gnd
++xctrl_dffs
+++ csb cs_bar cs clk_buf vdd gnd
+++ routeb_new_1w1r_8x128_dff_buf_array
++xclkbuf
+++ clk clk_buf vdd gnd
+++ routeb_new_1w1r_8x128_pdriver_0
++xinv_clk_bar
+++ clk_buf clk_bar vdd gnd
+++ routeb_new_1w1r_8x128_pinv_12
++xand2_gated_clk_bar
+++ clk_bar cs gated_clk_bar vdd gnd
+++ routeb_new_1w1r_8x128_pand2
++xand2_gated_clk_buf
+++ clk_buf cs gated_clk_buf vdd gnd
+++ routeb_new_1w1r_8x128_pand2
++xbuf_wl_en
+++ gated_clk_bar wl_en vdd gnd
+++ routeb_new_1w1r_8x128_pdriver_1
++xrbl_bl_delay_inv
+++ rbl_bl_delay rbl_bl_delay_bar vdd gnd
+++ routeb_new_1w1r_8x128_pinv_12
++xw_en_and
+++ cs rbl_bl_delay_bar gated_clk_bar w_en vdd gnd
+++ routeb_new_1w1r_8x128_pand3
++xdelay_chain
+++ rbl_bl rbl_bl_delay vdd gnd
+++ routeb_new_1w1r_8x128_delay_chain
++xnand_p_en_bar
+++ gated_clk_buf rbl_bl_delay p_en_bar_unbuf vdd gnd
+++ routeb_new_1w1r_8x128_pnand2_0
++xbuf_p_en_bar
+++ p_en_bar_unbuf p_en_bar vdd gnd
+++ routeb_new_1w1r_8x128_pdriver_4
++.ends routeb_new_1w1r_8x128_control_logic_w
++.subckt routeb_new_1w1r_8x128_row_addr_dff
+++ din_0 din_1 din_2 din_3 din_4 din_5 din_6 dout_0 dout_1 dout_2 dout_3
+++ dout_4 dout_5 dout_6 clk vdd gnd
++xdff_r0_c0
+++ din_0 dout_0 clk vdd gnd
+++ sky130_fd_bd_sram__openram_dff
++xdff_r1_c0
+++ din_1 dout_1 clk vdd gnd
+++ sky130_fd_bd_sram__openram_dff
++xdff_r2_c0
+++ din_2 dout_2 clk vdd gnd
+++ sky130_fd_bd_sram__openram_dff
++xdff_r3_c0
+++ din_3 dout_3 clk vdd gnd
+++ sky130_fd_bd_sram__openram_dff
++xdff_r4_c0
+++ din_4 dout_4 clk vdd gnd
+++ sky130_fd_bd_sram__openram_dff
++xdff_r5_c0
+++ din_5 dout_5 clk vdd gnd
+++ sky130_fd_bd_sram__openram_dff
++xdff_r6_c0
+++ din_6 dout_6 clk vdd gnd
+++ sky130_fd_bd_sram__openram_dff
++.ends routeb_new_1w1r_8x128_row_addr_dff
+ .subckt routeb_new_1w1r_8x128

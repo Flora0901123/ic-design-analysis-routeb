@@ -1,0 +1,12 @@
+--- r1a-scalar-hoist/student_mini.cu
++++ ablate_no_word_zero/student_mini.cu
+@@ -328,8 +328,7 @@
+ }
+ 
+ __device__ void student_mini_execute(const uint8_t *p, student_mini_result *r) {
+-    uint32_t *rw = (uint32_t *)r;
+-    for (unsigned z = 0; z < sizeof(*r) / 4; ++z) rw[z] = 0;
++    for (unsigned zero = 0; zero < sizeof(*r); ++zero) ((uint8_t *)r)[zero] = 0;
+     unsigned op = word(p, 1), rows = word(p, 4), n = word(p, 5), k = word(p, 6), splits = word(p, 7);
+     const int8_t *x = (const int8_t *)(p + 128), *keys = x + 32, *v = keys + 96, *iq = v + 64, *ik = iq + 16;
+     const int8_t *gate = ik + 64, *up = gate + 512, *down = up + 512;

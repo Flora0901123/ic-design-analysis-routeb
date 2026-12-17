@@ -1,0 +1,70 @@
+{
+  "status": "INDEPENDENT_FMA_PIPELINE_DIFFERENTIAL_EVIDENCE_VERIFIED",
+  "observed_utc": "2026-11-20T10:39:52.718778+00:00",
+  "cycles_across_four_instances": 20000,
+  "valid_output_comparison_samples": 18129,
+  "sample_count_note": "Includes repeated valid outputs during enable stalls; not unique transactions or IEEE oracle vectors.",
+  "rows": [
+    {
+      "id": 0,
+      "width": 16,
+      "cycles": 5000,
+      "valid_output_samples": 4527,
+      "stalls": 298,
+      "resets": 22,
+      "bubbles": 328
+    },
+    {
+      "id": 1,
+      "width": 32,
+      "cycles": 5000,
+      "valid_output_samples": 4522,
+      "stalls": 321,
+      "resets": 22,
+      "bubbles": 321
+    },
+    {
+      "id": 2,
+      "width": 64,
+      "cycles": 5000,
+      "valid_output_samples": 4543,
+      "stalls": 303,
+      "resets": 22,
+      "bubbles": 315
+    },
+    {
+      "id": 3,
+      "width": 32,
+      "cycles": 5000,
+      "valid_output_samples": 4537,
+      "stalls": 303,
+      "resets": 22,
+      "bubbles": 343
+    }
+  ],
+  "pipeline_depths": {
+    "half": 8,
+    "single": 8,
+    "double": 8,
+    "additional_single": 6
+  },
+  "coverage": "four legal FMA op_type choices, four fmt/sign values, five frm rounding values; special value bit patterns and pseudorandom operands; enable stalls, bubbles, resets",
+  "files": {
+    "compile.log": "bb5fdb2c07b9a24d6debf20fa33277a1c7a7c70ae952b6b8a879f67638f0960d",
+    "dut_fma.v": "a6de801623ee5f783bec6e936fc10e21c5083f79f999647e34cb32f9d35d9bb7",
+    "ref_fma.v": "269653dba8647db53ede72ab8bff8bb1eaef6200f128aa28030788f73e19098c",
+    "simulation.log": "1c7ed3736ec47f85e39486548dd2d30f6ee760fb559cf2edc865dac3194f3168",
+    "status.json": "a75e55192abee46e891f10d44aee0561a83cf5a5b77082d53217a8edbb2be424",
+    "tb.sv": "198dfe367c20822bece7ae6391b06a98e1fcf9a92399a5e0ae1ff9824535345e",
+    "Vtb": "ed26afdc659115ea6f0a0b06aab59952ea8a73c7a31cbd0330c7eb398e2f6508",
+    "runner": "26e9a289b09bf6a340c230a34c874dd7ae219463cac059c05806d278839a04ea"
+  },
+  "source_sha256": {
+    "8-本轮实验/GPU新身份物理输入准备-20261110/snapshot/project-physical.v": "ce93aaba3171155f57c42f73112eccd221a96d71444fef423e12d4f525033709",
+    "8-本轮实验/GPU-FMA分组进位候选-20261112/project-physical-fma.v": "b03509698ed1c1d26836d61f21d3bf6fb71101dc89053f7ed2fad7cdd7858b4c"
+  },
+  "verilator_bin_sha256": "2b21379faf14b4557cb074d0f979cdfcdff96defad3440ef7bf8bbd649d94951",
+  "physical_signoff": false,
+  "integrated_llm_with_this_circuit_verified": false,
+  "scope": "two-state cycle-by-cycle equivalence to original FMA for this stimulus; arithmetic SAT receipts separately cover combinational equivalence; not independent IEEE correctness, four-state or final PPA"
+}

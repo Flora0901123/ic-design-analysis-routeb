@@ -1,0 +1,20 @@
+read_verilog gold.v
+prep -top gold -flatten
+memory_map
+opt
+rename gold gold_flat
+design -stash gold
+read_verilog /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-probes-20261125/32x256/memory.v
+prep -top routeb_sc_gpu_memory_32x256 -flatten
+memory_map
+opt
+rename routeb_sc_gpu_memory_32x256 gate_flat
+design -stash gate
+design -copy-from gold -as gold gold_flat
+design -copy-from gate -as gate gate_flat
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_struct
+equiv_simple -seq 4
+equiv_induct -seq 4
+equiv_status -assert

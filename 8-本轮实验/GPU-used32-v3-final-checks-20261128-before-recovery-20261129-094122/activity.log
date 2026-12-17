@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/activity_used_port_32x256_v3_20261128.py", line 10, in <module>
+    run(['iverilog','-g2012','-DFUNCTIONAL','-DUSE_POWER_PINS','-DUNIT_DELAY=#0','-s','tb','-o','sim.vvp','timescale.v',str(pdk/'verilog/primitives.v'),str(models),str(ref),str(C/'routed.v'),'tb.v'],'compile');run(['vvp','sim.vvp'],'simulation');assert 'USED_PORT_VALID_SAMPLES_PASS' in (O/'simulation.log').read_text();assert (O/'activity.vcd').stat().st_size>10000
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/activity_used_port_32x256_v3_20261128.py", line 9, in run
+    with (O/(tag+'.log')).open('xb') as log:subprocess.run(cmd,cwd=O,env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=timeout)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['iverilog', '-g2012', '-DFUNCTIONAL', '-DUSE_POWER_PINS', '-DUNIT_DELAY=#0', '-s', 'tb', '-o', 'sim.vvp', 'timescale.v', '/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/downloads/openram-b2b069c/pdk/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v', '/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-standard-cell-memory-8x128-physical-v7-20261121/sky130-functional-compatible.v', '/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU公开SRAM视图-20261111/sky130_sram_1kbyte_1rw1r_32x256_8/sky130_sram_1kbyte_1rw1r_32x256_8.v', '/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-32x256-physical-v3-20261128/routed.v', 'tb.v']' returned non-zero exit status 46.

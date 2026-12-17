@@ -1,0 +1,19 @@
+--- r1a-scalar-hoist/student_mini.cu
++++ ablate_no_route_zero_skip/student_mini.cu
+@@ -418,13 +418,9 @@
+                 else course_gpu_q22_requantize_int8(prod, raw_rq, &intermediate[j]);
+             }
+             float route = real(p, 23 + row), scale = p1920 * route;
+-            if (route == 0.0f) {
+-                for (unsigned j = 0; j < 16; ++j) r->output[r->count++] = 0;
+-            } else {
+-                for (unsigned j = 0; j < 16; ++j) {
+-                    int32_t acc = dot16(intermediate, dbase + j * 16);
+-                    r->output[r->count++] = course_gpu_bf16_rne_bits((float)acc * scale);
+-                }
++            for (unsigned j = 0; j < 16; ++j) {
++                int32_t acc = dot16(intermediate, dbase + j * 16);
++                r->output[r->count++] = route == 0.0f ? 0 : course_gpu_bf16_rne_bits((float)acc * scale);
+             }
+         }
+     }

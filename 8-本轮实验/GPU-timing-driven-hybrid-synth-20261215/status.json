@@ -1,0 +1,63 @@
+{
+  "status": "GPU_HYBRID_TIMING_DRIVEN_SYNTH_AND_BINDING_PASS",
+  "purpose": "Surgical hybrid timing-driven zero-RTL-change synthesis: map -D 5500 on arithmetic/cache modules, compact &nf on RAM/FIFO/arbiter mux modules",
+  "rtl_latency_changed": false,
+  "physical_signoff": false,
+  "input_hashes": {
+    "9-GPU复现/downloads/openram-b2b069c/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib": "8725d472becbb2d016ee59cdc0207e1102f24a5c6f5fb4ed194cecc278372575",
+    "8-本轮实验/GPU-FMA分组进位候选-20261112/project-physical-fma.v": "b03509698ed1c1d26836d61f21d3bf6fb71101dc89053f7ed2fad7cdd7858b4c",
+    "8-本轮实验/GPU新身份物理输入准备-20261110/snapshot/gpu_fault_physical_top.sv": "f844bc6ece4fa9364afd48459999f348771db37e8a29708060fb7c8c5754e255",
+    "student-mini-v1-cpu-gpu/sources/integration/student-mini/gpu_status_command_adapter.sv": "be1bfa47470ecf242547e7b3a497a6384e2b69e34d041904de04d0e194e1d131",
+    "8-本轮实验/GPU新身份物理输入准备-20261110/snapshot/gpu_fault_memory_adapter.sv": "5ef56b0c67bc08c9e3629b6bdbd0b0fe443f084a413075e9e0210f36ab402663",
+    "8-本轮实验/GPU新身份物理输入准备-20261110/snapshot/vortex_banked_large_sram_wrappers.sv": "ec85edb5b99cbcdad47ec94edcd72446d47ab7925205a2b375d26a540cd3c528",
+    "8-本轮实验/GPU新身份物理输入准备-20261110/rtl/openram_wrappers.v": "556f077d43bc7a68811e928cc334f4a8cdd67685f9a93716bab56b5ff61cbc5d",
+    "8-本轮实验/GPU公开SRAM视图-20261111/sky130_sram_1kbyte_1rw1r_32x256_8/sky130_sram_1kbyte_1rw1r_32x256_8_TT_1p8V_25C.lib": "f36f91f35700d936c1c82aeaffed0084b938aceed60551588ae9a02cbd706f56",
+    "8-本轮实验/GPU公开SRAM原版模型预检-20261111/32x256-adapter.sv": "05471e4a9e51713688ae8c6f747f9515072fd092c937b81fcb565a00724e6da5",
+    "8-本轮实验/GPU公开SRAM视图-20261111/sky130_sram_1kbyte_1rw1r_8x1024_8/sky130_sram_1kbyte_1rw1r_8x1024_8_TT_1p8V_25C.lib": "7cd70c91074a336d3ca9182237be49e1f3339fba293381fd8153f7e2e95b2a89",
+    "8-本轮实验/GPU公开SRAM原版模型预检-20261111/8x1024-adapter.sv": "efbcba50181305b888921b44027a659fbaf610e936559050a75539bae2c2f594",
+    "8-本轮实验/GPU-SRAM宏生成-20261111/run-20261112-175857/8x128/routeb_new_1w1r_8x128_TT_1p8V_25C.lib": "656589955205efa2a989b8af308bfb63e4f200b7b629cec3848c6fde19033a85",
+    "8-本轮实验/GPU-SRAM宏生成-20261111/run-20261112-175857/20x64/routeb_new_1w1r_20x64_TT_1p8V_25C.lib": "51005e460c83663a624a5aab4da15f61daae18ac5a44760f06fdb0437833139d"
+  },
+  "seconds": 905.5324393150001,
+  "resources": {
+    "path": "/sys/fs/cgroup/routeb-course-qualification",
+    "observed_epoch": 1797326669.731824,
+    "limits": {
+      "cpu.max": "200000 100000",
+      "cpu.stat": "usage_usec 1205362701\nuser_usec 1115711738\nsystem_usec 89650963\nnice_usec 0\nnr_periods 17366\nnr_throttled 35\nthrottled_usec 58359\nnr_bursts 0\nburst_usec 0",
+      "memory.max": "8589934592",
+      "memory.current": "3485696",
+      "memory.peak": "5288562688",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.max": "0",
+      "memory.swap.current": "0",
+      "cgroup.procs": "1522"
+    }
+  },
+  "expected_macros": {
+    "sky130_sram_1kbyte_1rw1r_32x256_8": 16,
+    "sky130_sram_1kbyte_1rw1r_8x1024_8": 16,
+    "routeb_new_1w1r_8x128": 128,
+    "routeb_new_1w1r_20x64": 4
+  },
+  "fast_module_selection": "Vortex *VX_fdivsqrt_unit* *VX_multiplier* *VX_wallace_mul* *VX_serial_div* *VX_fma_unit_rtl* *VX_fcvt_unit* *VX_lsu_agu* *VX_mem_scheduler* *VX_cache_bank* *VX_cache_tags* *VX_cache_data*",
+  "total_cells": 507563,
+  "cell_area_um2": 5376453.945609,
+  "maj3_count": 5518,
+  "macro_counts": {
+    "routeb_sc_gpu_memory_32x256": 16,
+    "routeb_sc_gpu_memory_8x1024": 16,
+    "routeb_sc_memory_8x128": 128,
+    "routeb_sc_memory_20x64": 4
+  },
+  "flat_repaired_wns_ns": -4.08,
+  "flat_repaired_hold_ns": 0.31,
+  "flat_repaired_tns_ns": -293.84,
+  "artifacts": {
+    "gpu-sram-mapped-hybrid.v": "1fb7b1ffd0bc1067c33951d0630ef7178e8daf1915a1603ffe3269a681d96b14",
+    "gpu-used-port-family-mapped-hybrid-statusfff.v": "b5c57d2293e2ea38ed2f7fe5073eebdb87c90e774b9715fa82b066f24081dfe8",
+    "stat.json": "c4de77f9d1dcf0f09319d3085ca97b60b718922d79678c2f02f2f2f2ed8e244a",
+    "synthesis.log": "01c4e78e87056488eb551946951b5c9ff85f2be2336c20574f9fa5209b3463bb",
+    "flat-sta/sta.log": "1e07a119fb36065721fb16e35a7769e56f783fe7a15644ee7276833097cc0d50"
+  }
+}

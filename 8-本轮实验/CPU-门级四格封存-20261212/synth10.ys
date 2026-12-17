@@ -1,0 +1,27 @@
+read_verilog -sv sim_dut_bank128.v
+read_verilog -sv VexRiscv_Full_4k.v
+read_verilog -sv course_csr.sv
+read_verilog -sv litex_wishbone_csr_bridge.sv
+read_verilog -sv litex_descriptor_engine.sv
+read_verilog -sv litex_native_dma_bridge.sv
+read_verilog -sv student_mini_native_dma_bridge.sv
+read_verilog -sv accelerator_shell.sv
+read_verilog -lib bank_bb.v
+hierarchy -top cpu_student_mini_dut
+proc
+opt_expr
+memory_collect
+memory_map
+opt_expr
+techmap -map +/techmap.v
+opt_expr
+flatten
+opt_clean
+simplemap
+opt_clean
+dfflibmap -liberty sky130.lib
+abc -liberty sky130.lib
+delete t:$print
+opt_clean
+stat
+write_verilog -noattr dut_gate10.v

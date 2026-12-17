@@ -1,0 +1,205 @@
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+=== BEFORE_ECO_ACTUAL_RCX ===
+worst slack max -0.435782
+worst slack min 0.107891
+tns max -0.810100
+Startpoint: _56348_ (rising edge-triggered flip-flop clocked by clk1)
+Endpoint: _47429_ (rising edge-triggered flip-flop clocked by clk1')
+Path Group: clk1
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk1 (rise edge)
+                       1.2482    1.2482   clock network delay (propagated)
+             0.0811    0.0000    1.2482 ^ _56348_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.0389    0.1826    0.4305    1.6787 v _56348_/Q (sky130_fd_sc_hd__dfxtp_1)
+             0.1826    0.0028    1.6814 v _32064_/B1 (sky130_fd_sc_hd__a22oi_2)
+   0.0856    1.0116    0.8170    2.4985 ^ _32064_/Y (sky130_fd_sc_hd__a22oi_2)
+             1.0116    0.0013    2.4998 ^ _32363_/B (sky130_fd_sc_hd__nand4_1)
+   0.1256    1.5007    1.3785    3.8783 v _32363_/Y (sky130_fd_sc_hd__nand4_1)
+             1.5025    0.0437    3.9219 v _32369_/C (sky130_fd_sc_hd__or4_4)
+   0.0155    0.1173    1.0240    4.9459 v _32369_/X (sky130_fd_sc_hd__or4_4)
+             0.1173    0.0007    4.9467 v _32388_/B (sky130_fd_sc_hd__nor4_4)
+   0.0242    0.4251    0.4463    5.3930 ^ _32388_/Y (sky130_fd_sc_hd__nor4_4)
+             0.4251    0.0022    5.3952 ^ _32474_/C (sky130_fd_sc_hd__nand4_1)
+   0.0601    0.7839    0.6628    6.0580 v _32474_/Y (sky130_fd_sc_hd__nand4_1)
+             0.7840    0.0039    6.0618 v _32704_/B2 (sky130_fd_sc_hd__o22a_1)
+   0.0042    0.0668    0.4084    6.4703 v _32704_/X (sky130_fd_sc_hd__o22a_1)
+             0.0668    0.0002    6.4705 v _47429_/D (sky130_fd_sc_hd__dfxtp_1)
+                                 6.4705   data arrival time
+
+                       5.0000    5.0000   clock clk1' (rise edge)
+                       1.1534    6.1534   clock network delay (propagated)
+                       0.0000    6.1534   clock reconvergence pessimism
+                                 6.1534 ^ _47429_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                      -0.1188    6.0347   library setup time
+                                 6.0347   data required time
+-------------------------------------------------------------------------------
+                                 6.0347   data required time
+                                -6.4705   data arrival time
+-------------------------------------------------------------------------------
+                                -0.4358   slack (VIOLATED)
+
+
+Startpoint: _56330_ (rising edge-triggered flip-flop clocked by clk1)
+Endpoint: _47425_ (rising edge-triggered flip-flop clocked by clk1')
+Path Group: clk1
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk1 (rise edge)
+                       1.2328    1.2328   clock network delay (propagated)
+             0.0614    0.0000    1.2328 ^ _56330_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.0396    0.0717    0.3843    1.6171 v _56330_/Q (sky130_fd_sc_hd__dfxtp_4)
+             0.0718    0.0011    1.6182 v _35094_/A1 (sky130_fd_sc_hd__a22oi_2)
+   0.0914    1.0736    0.8425    2.4606 ^ _35094_/Y (sky130_fd_sc_hd__a22oi_2)
+             1.0736    0.0062    2.4668 ^ _35095_/A (sky130_fd_sc_hd__nand4_1)
+   0.1260    1.5017    1.4225    3.8893 v _35095_/Y (sky130_fd_sc_hd__nand4_1)
+             1.5019    0.0161    3.9054 v _35101_/B (sky130_fd_sc_hd__or4_4)
+   0.0171    0.1208    1.0209    4.9263 v _35101_/X (sky130_fd_sc_hd__or4_4)
+             0.1208    0.0008    4.9271 v _35120_/A (sky130_fd_sc_hd__nor4_4)
+   0.0265    0.4469    0.4866    5.4138 ^ _35120_/Y (sky130_fd_sc_hd__nor4_4)
+             0.4469    0.0020    5.4158 ^ _35206_/C (sky130_fd_sc_hd__nand4_1)
+   0.0456    0.5847    0.5442    5.9600 v _35206_/Y (sky130_fd_sc_hd__nand4_1)
+             0.5849    0.0031    5.9631 v _35436_/B2 (sky130_fd_sc_hd__o22a_1)
+   0.0029    0.0540    0.3463    6.3094 v _35436_/X (sky130_fd_sc_hd__o22a_1)
+             0.0540    0.0001    6.3095 v _47425_/D (sky130_fd_sc_hd__dfxtp_1)
+                                 6.3095   data arrival time
+
+                       5.0000    5.0000   clock clk1' (rise edge)
+                       1.1521    6.1521   clock network delay (propagated)
+                       0.0000    6.1521   clock reconvergence pessimism
+                                 6.1521 ^ _47425_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                      -0.1127    6.0394   library setup time
+                                 6.0394   data required time
+-------------------------------------------------------------------------------
+                                 6.0394   data required time
+                                -6.3095   data arrival time
+-------------------------------------------------------------------------------
+                                -0.2702   slack (VIOLATED)
+
+
+Startpoint: _55656_ (rising edge-triggered flip-flop clocked by clk1)
+Endpoint: _47428_ (rising edge-triggered flip-flop clocked by clk1')
+Path Group: clk1
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk1 (rise edge)
+                       1.2371    1.2371   clock network delay (propagated)
+             0.0708    0.0000    1.2371 ^ _55656_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.0322    0.1525    0.4051    1.6422 v _55656_/Q (sky130_fd_sc_hd__dfxtp_1)
+             0.1525    0.0017    1.6439 v _33120_/A2 (sky130_fd_sc_hd__a22oi_1)
+   0.0119    0.3129    0.3423    1.9862 ^ _33120_/Y (sky130_fd_sc_hd__a22oi_1)
+             0.3129    0.0008    1.9870 ^ _33123_/B (sky130_fd_sc_hd__nand4_1)
+   0.0419    0.5128    0.4876    2.4745 v _33123_/Y (sky130_fd_sc_hd__nand4_1)
+             0.5129    0.0045    2.4790 v _33134_/B (sky130_fd_sc_hd__nor4_4)
+   0.2185    2.7225    2.2452    4.7242 ^ _33134_/Y (sky130_fd_sc_hd__nor4_4)
+             2.7244    0.0607    4.7849 ^ _33156_/C (sky130_fd_sc_hd__and4_1)
+   0.0052    0.1163    0.4423    5.2272 ^ _33156_/X (sky130_fd_sc_hd__and4_1)
+             0.1163    0.0002    5.2274 ^ _33157_/B (sky130_fd_sc_hd__nand4_1)
+   0.0440    0.7379    0.4495    5.6770 v _33157_/Y (sky130_fd_sc_hd__nand4_1)
+             0.7379    0.0033    5.6802 v _33387_/B1 (sky130_fd_sc_hd__o22a_1)
+   0.0027    0.0510    0.3895    6.0697 v _33387_/X (sky130_fd_sc_hd__o22a_1)
+             0.0510    0.0001    6.0698 v _47428_/D (sky130_fd_sc_hd__dfxtp_1)
+                                 6.0698   data arrival time
+
+                       5.0000    5.0000   clock clk1' (rise edge)
+                       1.1200    6.1200   clock network delay (propagated)
+                       0.0000    6.1200   clock reconvergence pessimism
+                                 6.1200 ^ _47428_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                      -0.1179    6.0020   library setup time
+                                 6.0020   data required time
+-------------------------------------------------------------------------------
+                                 6.0020   data required time
+                                -6.0698   data arrival time
+-------------------------------------------------------------------------------
+                                -0.0678   slack (VIOLATED)
+
+
+Startpoint: _55718_ (rising edge-triggered flip-flop clocked by clk1)
+Endpoint: _47427_ (rising edge-triggered flip-flop clocked by clk1')
+Path Group: clk1
+Path Type: max
+
+      Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------
+                       0.0000    0.0000   clock clk1 (rise edge)
+                       1.2363    1.2363   clock network delay (propagated)
+             0.0937    0.0000    1.2363 ^ _55718_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.0346    0.1632    0.4214    1.6577 v _55718_/Q (sky130_fd_sc_hd__dfxtp_1)
+             0.1632    0.0018    1.6595 v _33814_/A2 (sky130_fd_sc_hd__a22oi_1)
+   0.0142    0.3572    0.3794    2.0389 ^ _33814_/Y (sky130_fd_sc_hd__a22oi_1)
+             0.3572    0.0005    2.0394 ^ _33816_/C (sky130_fd_sc_hd__nand4_1)
+   0.1081    1.2734    1.0416    3.0810 v _33816_/Y (sky130_fd_sc_hd__nand4_1)
+             1.2734    0.0019    3.0829 v _33817_/C (sky130_fd_sc_hd__nor4_4)
+   0.1336    1.7152    1.7707    4.8535 ^ _33817_/Y (sky130_fd_sc_hd__nor4_4)
+             1.7158    0.0267    4.8802 ^ _33839_/C (sky130_fd_sc_hd__and4_1)
+   0.0049    0.0980    0.3715    5.2517 ^ _33839_/X (sky130_fd_sc_hd__and4_1)
+             0.0980    0.0002    5.2519 ^ _33840_/B (sky130_fd_sc_hd__nand4_1)
+   0.0416    0.5848    0.4228    5.6747 v _33840_/Y (sky130_fd_sc_hd__nand4_1)
+             0.5848    0.0031    5.6778 v _34070_/B1 (sky130_fd_sc_hd__o22a_1)
+   0.0044    0.0582    0.3638    6.0416 v _34070_/X (sky130_fd_sc_hd__o22a_1)
+             0.0582    0.0002    6.0418 v _47427_/D (sky130_fd_sc_hd__dfxtp_1)
+                                 6.0418   data arrival time
+
+                       5.0000    5.0000   clock clk1' (rise edge)
+                       1.1255    6.1255   clock network delay (propagated)
+                       0.0000    6.1255   clock reconvergence pessimism
+                                 6.1255 ^ _47427_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                      -0.1201    6.0054   library setup time
+                                 6.0054   data required time
+-------------------------------------------------------------------------------
+                                 6.0054   data required time
+                                -6.0418   data arrival time
+-------------------------------------------------------------------------------
+                                -0.0364   slack (VIOLATED)
+
+
+ROUTEB_EXTRA_NATIVE_ANTENNA_DIODES 39
+[INFO RSZ-0100] Repair move sequence: SizeUpMove 
+[INFO RSZ-0094] Found 8 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 8 out of 8 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.436 |       -3.1 |       -0.8 |      8 | _47429_/D
+Signal 11 received
+Stack trace:
+ 0# 0x0000000000DD092A in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 1# 0x0000000000045330 in /lib/x86_64-linux-gnu/libc.so.6
+ 2# grt::GlobalRouter::addDirtyNet(odb::dbNet*) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 3# grt::GRouteDbCbk::instItermsDirty(odb::dbInst*) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 4# odb::dbInst::swapMaster(odb::dbMaster*) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 5# rsz::Resizer::replaceCell(sta::Instance*, sta::LibertyCell const*, bool) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 6# rsz::SizeUpCandidate::applyReplacement() in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 7# rsz::SizeUpCandidate::apply() in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 8# rsz::MoveCommitter::commit(rsz::MoveCandidate&) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+ 9# rsz::SetupLegacyBase::tryCandidateSequence(rsz::MoveGenerator&, rsz::Target const&, int, int&, std::optional<rsz::MoveType>&) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+10# rsz::SetupLegacyBase::tryRepairTarget(rsz::Target const&, int, int&, std::unordered_set<rsz::MoveType, std::hash<rsz::MoveType>, std::equal_to<rsz::MoveType>, std::allocator<rsz::MoveType> > const*, std::optional<rsz::MoveType>&) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+11# rsz::SetupLegacyBase::repairPath(sta::Path*, sta::Delay, bool) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+12# rsz::SetupLegacyPolicy::repairEndpoint(rsz::SetupLegacyBase::EndpointRepairState&, rsz::SetupLegacyPolicy::MainRepairState&) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+13# rsz::SetupLegacyPolicy::runMainRepairLoop(std::vector<std::pair<sta::Vertex*, sta::Delay>, std::allocator<std::pair<sta::Vertex*, sta::Delay> > > const&, rsz::SetupLegacyPolicy::MainRepairState&) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+14# rsz::SetupLegacyPolicy::iterate() in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+15# rsz::Optimizer::run() in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+16# rsz::Resizer::repairSetup(double, double, int, int, int, bool, bool, std::vector<rsz::MoveType, std::allocator<rsz::MoveType> > const&, char const*, bool, bool, bool, bool, bool, bool, bool, bool) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+17# 0x0000000000ED8299 in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+18# TclNRRunCallbacks in /lib/x86_64-linux-gnu/libtcl8.6.so
+19# 0x000000000003F6BC in /lib/x86_64-linux-gnu/libtcl8.6.so
+20# Tcl_EvalEx in /lib/x86_64-linux-gnu/libtcl8.6.so
+21# Tcl_Eval in /lib/x86_64-linux-gnu/libtcl8.6.so
+22# sta::sourceTclFile(char const*, bool, bool, Tcl_Interp*) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+23# 0x000000000343A275 in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+24# ord::tclAppInit(Tcl_Interp*) in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+25# Tcl_MainEx in /lib/x86_64-linux-gnu/libtcl8.6.so
+26# main in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad
+27# 0x000000000002A1CA in /lib/x86_64-linux-gnu/libc.so.6
+28# __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6
+29# _start in /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/9-GPU复现/tools/openroad-08f67ee5ec/usr/bin/openroad

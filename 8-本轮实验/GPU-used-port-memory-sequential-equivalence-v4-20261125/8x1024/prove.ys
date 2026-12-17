@@ -1,0 +1,24 @@
+read_verilog gold.v
+prep -top gold -flatten
+memory_map
+opt
+techmap
+opt -full
+rename gold gold_flat
+design -stash gold
+read_verilog gate-state-aliases.v
+prep -top routeb_sc_gpu_memory_8x1024 -flatten
+memory_map
+opt
+techmap
+opt -full
+rename routeb_sc_gpu_memory_8x1024 gate_flat
+design -stash gate
+design -copy-from gold -as gold gold_flat
+design -copy-from gate -as gate gate_flat
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_struct
+equiv_simple -seq 4
+equiv_induct -seq 4
+equiv_status -assert
