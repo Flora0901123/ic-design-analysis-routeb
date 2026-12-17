@@ -1,0 +1,3 @@
+from pathlib import Path
+import json,os,subprocess
+R=next(Path('/mnt/d/Users/Camellia/Desktop').glob('*-RouteB*'));P=R/'8-本轮实验/GPU-physical-acceptance-20261114';O=P/'repair-api-inspection-20261121';O.mkdir(exist_ok=False);meta=json.loads((P/'gpu-floorplan/inputs.json').read_text());exe=R/meta['openroad']['binary'];(O/'help.tcl').write_text('help *buffer*\nhelp repair_design\nhelp size_cell\nhelp repair_timing\nexit\n');env=os.environ|{'LD_LIBRARY_PATH':str(exe.parents[2]/'opt/or-tools/lib')};p=subprocess.run([str(exe),'-no_init','-exit','help.tcl'],cwd=O,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=60);(O/'help.log').write_text(p.stdout);print(p.stdout[-12000:])

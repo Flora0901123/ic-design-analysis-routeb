@@ -1,0 +1,2 @@
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];A=R/'7-审计与验收';s=(A/'resume_used32_checkpoint_20261126.py').read_text().replace("O=C/'resume-20261126'","O=C/'resume-20261127'");s=s.replace("(C/'checkpoints').glob('drt_iter*.odb')","list((C/'checkpoints').glob('drt_iter*.odb'))+list((C/'resume-20261126/checkpoints').glob('drt_iter*.odb'))");s=s.replace("key=lambda p:int(re.search(r'iter(\\d+)',p.name)[1])","key=lambda p:p.stat().st_mtime");(A/'resume_used32_checkpoint_20261127.py').write_text(s)

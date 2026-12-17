@@ -1,0 +1,6 @@
+from pathlib import Path
+import py_compile
+R=Path(__file__).resolve().parents[1];A=R/'7-审计与验收';E=R/'8-本轮实验';s=(A/'repair_used8_predecode_fanout_v3_20261126.py').read_text();s=s.replace("C=E/'GPU-used-port-memory-8x1024-physical-v1-20261125'","C=E/'GPU-used-port-memory-8x1024-physical-v3-20261126'").replace("O=E/'GPU-used-port-memory-8x1024-physical-v3-20261126'","O=E/'GPU-used-port-memory-8x1024-physical-v4-20261127'").replace("prior['status']=='GLOBAL_ROUTE_EXPORTED_DETAILED_ROUTE_PENDING'","prior['status']=='PREDECODE_REPAIR_FAILED'");s=s.replace("C/'global-route.odb'","C/'timing-repair-intermediate.odb'").replace("prior['files']['global-route.odb']","prior['files']['timing-repair-intermediate.odb']").replace('{C}/global-route.odb','{C}/timing-repair-intermediate.odb')
+base=(E/'GPU-used-port-memory-8x1024-physical-v1-20261125/run.tcl').read_text();start=base.index('set_voltage_domain -name CORE');end=base.index('pdngen\n',start)+len('pdngen\n');grid=base[start:end].replace('{','{{').replace('}','}}')
+s=s.replace('check_power_grid -net VDD','pdngen -ripup\n'+grid+'global_connect\ncheck_power_grid -net VDD');p=A/'repair_used8_power_and_timing_v4_20261127.py';p.write_text(s);py_compile.compile(str(p),doraise=True)
+

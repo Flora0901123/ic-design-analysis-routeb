@@ -1,0 +1,768 @@
+{
+  "generated_at": "2026-12-11 22:54:51",
+  "source_sha256": {
+    "sky130_tt_lib": "8725d472becbb2d016ee59cdc0207e1102f24a5c6f5fb4ed194cecc278372575",
+    "routed_v": "a93232abcff5ddc68ca72529255dd084e20b2b17eb9913d750ae9b4a615f9c57",
+    "routed_spef": "d7f3b09ca0d0c1a52e40b951c249eb271a802d8c3d851f792b20d2bb622bbad1",
+    "rcx_v5r14_log": "35e6ec5c1889ef8add27af2321fac8665200f47dff1968cc08d7e2729d1cb0a3",
+    "area_tsv": "cb6d76253ff5ab1d790a2ccf9f66808c3de3ad85014e78d9a9e9896bca96c649",
+    "activity_power_log": "3c69faf4ada29a7df6d15ff4fb3926932abec4ed2e6c1fa447663761e4e98dd6"
+  },
+  "study1_logical_effort": {
+    "path_name": "32x256 v5r14 clk1 critical setup path (_52032_ -> _43788_)",
+    "tau_sky130_tt_ns": 0.05,
+    "buf16_cin_pf": 0.013639,
+    "dfxtp_d_cin_pf": 0.001678,
+    "H_path": 0.12303,
+    "G_prod": 134.0345,
+    "B_wire_branch_prod": 893127.785,
+    "P_sum": 24.0,
+    "D_hat_gate_only_tau": 34.447,
+    "D_hat_with_wire_opt_tau": 97.981,
+    "D_hat_actual_discrete_sizing_tau": 183.545,
+    "pred_gate_only_ns": 1.7223,
+    "pred_wire_opt_ns": 4.899,
+    "pred_actual_discrete_sizing_ns": 9.1773,
+    "actual_sta_comb_delay_ns": 3.48,
+    "err_gate_only_pct": -50.51,
+    "err_wire_opt_pct": 40.78,
+    "err_actual_sizing_pct": 163.72,
+    "stages": [
+      {
+        "driver_inst": "routeb_root_222735",
+        "driver_cell": "sky130_fd_sc_hd__buf_16",
+        "driver_mean_cin_pf": 0.013639,
+        "net": "readsel1[40]",
+        "net_wire_cap_pf": 0.132699,
+        "net_res_ohm": 1500.0832,
+        "sink_count": 32,
+        "receiver_cell": "sky130_fd_sc_hd__a222oi_1",
+        "receiver_pin": "A2",
+        "receiver_pin_cap_pf": 0.002247,
+        "g_i": 1.0,
+        "p_i": 2.0,
+        "gate_only_h_i": 0.165,
+        "wire_branch_b_i": 91.056,
+        "stage_effort_f_i": 15.001,
+        "actual_sta_stage_delay_ns": 0.2,
+        "net_elmore_069_ns": 0.013095
+      },
+      {
+        "driver_inst": "_27235_",
+        "driver_cell": "sky130_fd_sc_hd__a222oi_1",
+        "driver_mean_cin_pf": 0.002258,
+        "net": "_18315_",
+        "net_wire_cap_pf": 0.003086,
+        "net_res_ohm": 55.7012,
+        "sink_count": 1,
+        "receiver_cell": "sky130_fd_sc_hd__nand3_1",
+        "receiver_pin": "A",
+        "receiver_pin_cap_pf": 0.002301,
+        "g_i": 2.67,
+        "p_i": 4.0,
+        "gate_only_h_i": 1.019,
+        "wire_branch_b_i": 2.341,
+        "stage_effort_f_i": 6.37,
+        "actual_sta_stage_delay_ns": 0.44,
+        "net_elmore_069_ns": 5.7e-05
+      },
+      {
+        "driver_inst": "_27238_",
+        "driver_cell": "sky130_fd_sc_hd__nand3_1",
+        "driver_mean_cin_pf": 0.00235,
+        "net": "_18318_",
+        "net_wire_cap_pf": 0.021058,
+        "net_res_ohm": 173.803,
+        "sink_count": 1,
+        "receiver_cell": "sky130_fd_sc_hd__nor4_4",
+        "receiver_pin": "B",
+        "receiver_pin_cap_pf": 0.008566,
+        "g_i": 1.67,
+        "p_i": 3.0,
+        "gate_only_h_i": 3.645,
+        "wire_branch_b_i": 3.458,
+        "stage_effort_f_i": 21.049,
+        "actual_sta_stage_delay_ns": 0.33,
+        "net_elmore_069_ns": 0.001161
+      },
+      {
+        "driver_inst": "_27246_",
+        "driver_cell": "sky130_fd_sc_hd__nor4_4",
+        "driver_mean_cin_pf": 0.008526,
+        "net": "_18326_",
+        "net_wire_cap_pf": 0.046214,
+        "net_res_ohm": 387.1935,
+        "sink_count": 1,
+        "receiver_cell": "sky130_fd_sc_hd__nand4_1",
+        "receiver_pin": "D",
+        "receiver_pin_cap_pf": 0.002296,
+        "g_i": 3.0,
+        "p_i": 4.0,
+        "gate_only_h_i": 0.269,
+        "wire_branch_b_i": 21.128,
+        "stage_effort_f_i": 17.07,
+        "actual_sta_stage_delay_ns": 0.72,
+        "net_elmore_069_ns": 0.006
+      },
+      {
+        "driver_inst": "_27247_",
+        "driver_cell": "sky130_fd_sc_hd__nand4_1",
+        "driver_mean_cin_pf": 0.002337,
+        "net": "_18327_",
+        "net_wire_cap_pf": 0.094734,
+        "net_res_ohm": 672.7284,
+        "sink_count": 2,
+        "receiver_cell": "sky130_fd_sc_hd__nor4_4",
+        "receiver_pin": "A",
+        "receiver_pin_cap_pf": 0.008629,
+        "g_i": 2.0,
+        "p_i": 4.0,
+        "gate_only_h_i": 3.692,
+        "wire_branch_b_i": 12.979,
+        "stage_effort_f_i": 95.843,
+        "actual_sta_stage_delay_ns": 1.07,
+        "net_elmore_069_ns": 0.022523
+      },
+      {
+        "driver_inst": "_27278_",
+        "driver_cell": "sky130_fd_sc_hd__nor4_4",
+        "driver_mean_cin_pf": 0.008526,
+        "net": "_18358_",
+        "net_wire_cap_pf": 0.002767,
+        "net_res_ohm": 39.0239,
+        "sink_count": 1,
+        "receiver_cell": "sky130_fd_sc_hd__a21oi_1",
+        "receiver_pin": "A2",
+        "receiver_pin_cap_pf": 0.002321,
+        "g_i": 3.0,
+        "p_i": 4.0,
+        "gate_only_h_i": 0.272,
+        "wire_branch_b_i": 2.192,
+        "stage_effort_f_i": 1.79,
+        "actual_sta_stage_delay_ns": 0.61,
+        "net_elmore_069_ns": 4.2e-05
+      },
+      {
+        "driver_inst": "_27279_",
+        "driver_cell": "sky130_fd_sc_hd__a21oi_1",
+        "driver_mean_cin_pf": 0.002332,
+        "net": "_08247_",
+        "net_wire_cap_pf": 0.001704,
+        "net_res_ohm": 40.4578,
+        "sink_count": 1,
+        "receiver_cell": "sky130_fd_sc_hd__dfxtp_1",
+        "receiver_pin": "D",
+        "receiver_pin_cap_pf": 0.001678,
+        "g_i": 1.67,
+        "p_i": 3.0,
+        "gate_only_h_i": 0.72,
+        "wire_branch_b_i": 2.015,
+        "stage_effort_f_i": 2.422,
+        "actual_sta_stage_delay_ns": 0.11,
+        "net_elmore_069_ns": 3e-05
+      }
+    ]
+  },
+  "study2_elmore_rcx": {
+    "parse_seconds": 1.48,
+    "total_nets": 33197,
+    "total_wire_cap_pf": 271.4869,
+    "clock_wire_cap_pf": 20.7184,
+    "non_clock_wire_cap_pf": 250.7685,
+    "wire_cap_quantiles_pf": {
+      "median": 0.001454,
+      "p95": 0.030969,
+      "p99": 0.153665,
+      "max": 0.469983
+    },
+    "net_res_quantiles_ohm": {
+      "median": 39.0945,
+      "p95": 245.8432,
+      "p99": 1435.3569,
+      "max": 3157.2212
+    },
+    "top_rc_nets_raw": [
+      {
+        "net": "data_r[2]",
+        "cap_pf": 0.464299,
+        "res_ohm": 3157.221,
+        "rsegs": 102,
+        "cc": 1001
+      },
+      {
+        "net": "_21609_",
+        "cap_pf": 0.458348,
+        "res_ohm": 2904.612,
+        "rsegs": 90,
+        "cc": 855
+      },
+      {
+        "net": "data_r[0]",
+        "cap_pf": 0.426624,
+        "res_ohm": 3104.547,
+        "rsegs": 96,
+        "cc": 1003
+      },
+      {
+        "net": "data_r[18]",
+        "cap_pf": 0.446641,
+        "res_ohm": 2925.874,
+        "rsegs": 97,
+        "cc": 1038
+      },
+      {
+        "net": "data_r[4]",
+        "cap_pf": 0.44641,
+        "res_ohm": 2720.423,
+        "rsegs": 93,
+        "cc": 888
+      },
+      {
+        "net": "data_r[15]",
+        "cap_pf": 0.457557,
+        "res_ohm": 2574.406,
+        "rsegs": 82,
+        "cc": 823
+      },
+      {
+        "net": "data_r[12]",
+        "cap_pf": 0.452324,
+        "res_ohm": 2586.385,
+        "rsegs": 89,
+        "cc": 843
+      },
+      {
+        "net": "data_r[28]",
+        "cap_pf": 0.416711,
+        "res_ohm": 2760.816,
+        "rsegs": 89,
+        "cc": 863
+      }
+    ],
+    "watched_elmore": {
+      "_08247_": {
+        "net": "_08247_",
+        "declared_cap_pf": 0.00170391,
+        "sum_node_cap_pf": 0.001704,
+        "total_r_ohm": 40.4578,
+        "res_segments": 1,
+        "gnd_caps": 2,
+        "coupling_caps": 9,
+        "driver": {
+          "type": "*I",
+          "node": "_27279_:Y",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__a21oi_1"
+        },
+        "sink_count": 1,
+        "max_elmore_tau_ps": 0.044,
+        "delay_069_elmore_ns": 3e-05,
+        "lumped_rc_delay_069_ns": 4.8e-05,
+        "dist_line_delay_035_ns": 2.4e-05,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "_43788_:D": 0.044
+        }
+      },
+      "_18315_": {
+        "net": "_18315_",
+        "declared_cap_pf": 0.00308592,
+        "sum_node_cap_pf": 0.003086,
+        "total_r_ohm": 55.7012,
+        "res_segments": 2,
+        "gnd_caps": 3,
+        "coupling_caps": 18,
+        "driver": {
+          "type": "*I",
+          "node": "_27235_:Y",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__a222oi_1"
+        },
+        "sink_count": 1,
+        "max_elmore_tau_ps": 0.082,
+        "delay_069_elmore_ns": 5.7e-05,
+        "lumped_rc_delay_069_ns": 0.000119,
+        "dist_line_delay_035_ns": 6e-05,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "_27238_:A": 0.082
+        }
+      },
+      "_18318_": {
+        "net": "_18318_",
+        "declared_cap_pf": 0.0210583,
+        "sum_node_cap_pf": 0.021058,
+        "total_r_ohm": 173.803,
+        "res_segments": 4,
+        "gnd_caps": 5,
+        "coupling_caps": 34,
+        "driver": {
+          "type": "*I",
+          "node": "_27238_:Y",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__nand3_1"
+        },
+        "sink_count": 1,
+        "max_elmore_tau_ps": 1.682,
+        "delay_069_elmore_ns": 0.001161,
+        "lumped_rc_delay_069_ns": 0.002525,
+        "dist_line_delay_035_ns": 0.001281,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "_27246_:B": 1.682
+        }
+      },
+      "_18326_": {
+        "net": "_18326_",
+        "declared_cap_pf": 0.0462138,
+        "sum_node_cap_pf": 0.046214,
+        "total_r_ohm": 387.1935,
+        "res_segments": 9,
+        "gnd_caps": 10,
+        "coupling_caps": 108,
+        "driver": {
+          "type": "*I",
+          "node": "_27246_:Y",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__nor4_4"
+        },
+        "sink_count": 1,
+        "max_elmore_tau_ps": 8.6963,
+        "delay_069_elmore_ns": 0.006,
+        "lumped_rc_delay_069_ns": 0.012347,
+        "dist_line_delay_035_ns": 0.006263,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "_27247_:D": 8.6963
+        }
+      },
+      "_18327_": {
+        "net": "_18327_",
+        "declared_cap_pf": 0.0947342,
+        "sum_node_cap_pf": 0.094734,
+        "total_r_ohm": 672.7284,
+        "res_segments": 17,
+        "gnd_caps": 18,
+        "coupling_caps": 196,
+        "driver": {
+          "type": "*I",
+          "node": "_27247_:Y",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__nand4_1"
+        },
+        "sink_count": 2,
+        "max_elmore_tau_ps": 32.642,
+        "delay_069_elmore_ns": 0.022523,
+        "lumped_rc_delay_069_ns": 0.043974,
+        "dist_line_delay_035_ns": 0.022306,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "_27278_:A": 32.642,
+          "ANTENNA_379:DIODE": 32.6348
+        }
+      },
+      "_18358_": {
+        "net": "_18358_",
+        "declared_cap_pf": 0.00276681,
+        "sum_node_cap_pf": 0.002767,
+        "total_r_ohm": 39.0239,
+        "res_segments": 1,
+        "gnd_caps": 2,
+        "coupling_caps": 7,
+        "driver": {
+          "type": "*I",
+          "node": "_27278_:Y",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__nor4_4"
+        },
+        "sink_count": 1,
+        "max_elmore_tau_ps": 0.0604,
+        "delay_069_elmore_ns": 4.2e-05,
+        "lumped_rc_delay_069_ns": 7.5e-05,
+        "dist_line_delay_035_ns": 3.8e-05,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "_27279_:A2": 0.0604
+        }
+      },
+      "readsel1[40]": {
+        "net": "readsel1[40]",
+        "declared_cap_pf": 0.132699,
+        "sum_node_cap_pf": 0.132699,
+        "total_r_ohm": 1500.0832,
+        "res_segments": 66,
+        "gnd_caps": 67,
+        "coupling_caps": 415,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_root_222735:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_16"
+        },
+        "sink_count": 32,
+        "max_elmore_tau_ps": 18.9787,
+        "delay_069_elmore_ns": 0.013095,
+        "lumped_rc_delay_069_ns": 0.137352,
+        "dist_line_delay_035_ns": 0.069671,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "_25795_:A2": 0.2021,
+          "_27555_:A2": 9.45,
+          "_28515_:A2": 9.3637,
+          "_28355_:A2": 9.2843,
+          "_26435_:A2": 13.748,
+          "_28195_:A2": 14.1779,
+          "_25635_:A2": 14.4727,
+          "_25955_:A2": 14.7153
+        }
+      },
+      "routeb_leaf_net_18_112315": {
+        "net": "routeb_leaf_net_18_112315",
+        "declared_cap_pf": 0.166621,
+        "sum_node_cap_pf": 0.166621,
+        "total_r_ohm": 877.3465,
+        "res_segments": 42,
+        "gnd_caps": 43,
+        "coupling_caps": 260,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_leaf_18_112315:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_4"
+        },
+        "sink_count": 19,
+        "max_elmore_tau_ps": 16.393,
+        "delay_069_elmore_ns": 0.011311,
+        "lumped_rc_delay_069_ns": 0.100867,
+        "dist_line_delay_035_ns": 0.051165,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "_40208_:A1": 16.393,
+          "_40240_:A1": 16.3823,
+          "_40272_:A1": 16.3006,
+          "_40176_:A1": 16.2495,
+          "_40144_:A1": 16.1411,
+          "_24789_:A1": 3.9259,
+          "_21685_:A1": 6.7812,
+          "ANTENNA_871:DIODE": 3.1198
+        }
+      },
+      "routeb_root_net_222735": {
+        "net": "routeb_root_net_222735",
+        "declared_cap_pf": 0.00195464,
+        "sum_node_cap_pf": 0.001955,
+        "total_r_ohm": 40.1862,
+        "res_segments": 1,
+        "gnd_caps": 2,
+        "coupling_caps": 8,
+        "driver": {
+          "type": "*I",
+          "node": "_52032_:Q",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__dfxtp_1"
+        },
+        "sink_count": 1,
+        "max_elmore_tau_ps": 0.0171,
+        "delay_069_elmore_ns": 1.2e-05,
+        "lumped_rc_delay_069_ns": 5.4e-05,
+        "dist_line_delay_035_ns": 2.7e-05,
+        "has_rc_loops": false,
+        "sink_taus_ps": {
+          "routeb_root_222735:A": 0.0171
+        }
+      },
+      "_21609_": {
+        "net": "_21609_",
+        "declared_cap_pf": 0.458348,
+        "sum_node_cap_pf": 0.458348,
+        "total_r_ohm": 2904.6118,
+        "res_segments": 90,
+        "gnd_caps": 91,
+        "coupling_caps": 855,
+        "driver": {
+          "type": "*I",
+          "node": "_30820_:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__or3_1"
+        },
+        "sink_count": 19,
+        "max_elmore_tau_ps": 216.8415,
+        "delay_069_elmore_ns": 0.149621,
+        "lumped_rc_delay_069_ns": 0.918613,
+        "dist_line_delay_035_ns": 0.465963,
+        "has_rc_loops": false
+      },
+      "data_r[0]": {
+        "net": "data_r[0]",
+        "declared_cap_pf": 0.426624,
+        "sum_node_cap_pf": 0.426624,
+        "total_r_ohm": 3104.5466,
+        "res_segments": 96,
+        "gnd_caps": 97,
+        "coupling_caps": 1003,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_root_01:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_16"
+        },
+        "sink_count": 25,
+        "max_elmore_tau_ps": 242.6858,
+        "delay_069_elmore_ns": 0.167453,
+        "lumped_rc_delay_069_ns": 0.913888,
+        "dist_line_delay_035_ns": 0.463566,
+        "has_rc_loops": false
+      },
+      "data_r[12]": {
+        "net": "data_r[12]",
+        "declared_cap_pf": 0.452324,
+        "sum_node_cap_pf": 0.452324,
+        "total_r_ohm": 2586.3849,
+        "res_segments": 89,
+        "gnd_caps": 90,
+        "coupling_caps": 843,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_root_352:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_16"
+        },
+        "sink_count": 25,
+        "max_elmore_tau_ps": 121.3638,
+        "delay_069_elmore_ns": 0.083741,
+        "lumped_rc_delay_069_ns": 0.80722,
+        "dist_line_delay_035_ns": 0.409459,
+        "has_rc_loops": false
+      },
+      "data_r[15]": {
+        "net": "data_r[15]",
+        "declared_cap_pf": 0.457557,
+        "sum_node_cap_pf": 0.457557,
+        "total_r_ohm": 2574.4064,
+        "res_segments": 82,
+        "gnd_caps": 83,
+        "coupling_caps": 823,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_root_6103:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_16"
+        },
+        "sink_count": 28,
+        "max_elmore_tau_ps": 136.7825,
+        "delay_069_elmore_ns": 0.09438,
+        "lumped_rc_delay_069_ns": 0.812776,
+        "dist_line_delay_035_ns": 0.412278,
+        "has_rc_loops": false
+      },
+      "data_r[18]": {
+        "net": "data_r[18]",
+        "declared_cap_pf": 0.446641,
+        "sum_node_cap_pf": 0.446641,
+        "total_r_ohm": 2925.8736,
+        "res_segments": 97,
+        "gnd_caps": 98,
+        "coupling_caps": 1038,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_root_9154:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_16"
+        },
+        "sink_count": 28,
+        "max_elmore_tau_ps": 139.0754,
+        "delay_069_elmore_ns": 0.095962,
+        "lumped_rc_delay_069_ns": 0.901702,
+        "dist_line_delay_035_ns": 0.457385,
+        "has_rc_loops": false
+      },
+      "data_r[28]": {
+        "net": "data_r[28]",
+        "declared_cap_pf": 0.416711,
+        "sum_node_cap_pf": 0.416711,
+        "total_r_ohm": 2760.8164,
+        "res_segments": 89,
+        "gnd_caps": 90,
+        "coupling_caps": 863,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_root_20341:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_16"
+        },
+        "sink_count": 28,
+        "max_elmore_tau_ps": 105.056,
+        "delay_069_elmore_ns": 0.072489,
+        "lumped_rc_delay_069_ns": 0.793819,
+        "dist_line_delay_035_ns": 0.402662,
+        "has_rc_loops": false
+      },
+      "data_r[2]": {
+        "net": "data_r[2]",
+        "declared_cap_pf": 0.464299,
+        "sum_node_cap_pf": 0.464299,
+        "total_r_ohm": 3157.2212,
+        "res_segments": 102,
+        "gnd_caps": 103,
+        "coupling_caps": 1001,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_root_22375:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_16"
+        },
+        "sink_count": 28,
+        "max_elmore_tau_ps": 97.9957,
+        "delay_069_elmore_ns": 0.067617,
+        "lumped_rc_delay_069_ns": 1.011467,
+        "dist_line_delay_035_ns": 0.513063,
+        "has_rc_loops": false
+      },
+      "data_r[4]": {
+        "net": "data_r[4]",
+        "declared_cap_pf": 0.44641,
+        "sum_node_cap_pf": 0.44641,
+        "total_r_ohm": 2720.4227,
+        "res_segments": 93,
+        "gnd_caps": 94,
+        "coupling_caps": 888,
+        "driver": {
+          "type": "*I",
+          "node": "routeb_root_26443:X",
+          "dir": "O",
+          "cell": "sky130_fd_sc_hd__buf_16"
+        },
+        "sink_count": 26,
+        "max_elmore_tau_ps": 142.0271,
+        "delay_069_elmore_ns": 0.097999,
+        "lumped_rc_delay_069_ns": 0.837953,
+        "dist_line_delay_035_ns": 0.425049,
+        "has_rc_loops": false
+      }
+    }
+  },
+  "study3_dynamic_power": {
+    "V_dd": 1.8,
+    "freq_hz": 100000000.0,
+    "instances_total": 113966,
+    "dff_count": 8769,
+    "clock_wire_cap_pf": 20.7184,
+    "clock_pin_cap_pf": 48.297,
+    "clock_total_cap_pf": 69.015,
+    "non_clock_wire_cap_pf": 250.7685,
+    "non_clock_pin_cap_pf": 145.727,
+    "non_clock_total_cap_pf": 396.496,
+    "p_clk_theory_CV2f_mW": 22.361,
+    "p_data_alpha005_mW": 6.423,
+    "p_data_alpha010_mW": 12.846,
+    "p_total_switching_theory_a010_mW": 35.207,
+    "tool_power_breakdown": {
+      "Sequential": {
+        "internal_W": 0.0353,
+        "switching_W": 0.000237,
+        "leakage_W": 7.32e-08,
+        "total_W": 0.0355
+      },
+      "Combinational": {
+        "internal_W": 0.00134,
+        "switching_W": 0.00962,
+        "leakage_W": 5.18e-08,
+        "total_W": 0.011
+      },
+      "Clock": {
+        "internal_W": 0.0205,
+        "switching_W": 0.0262,
+        "leakage_W": 2.76e-08,
+        "total_W": 0.0468
+      },
+      "Total": {
+        "internal_W": 0.0571,
+        "switching_W": 0.0361,
+        "leakage_W": 1.53e-07,
+        "total_W": 0.0932
+      }
+    },
+    "err_clk_switching_pct": -14.65,
+    "err_total_switching_a010_vs_tool_switching_pct": -2.47,
+    "err_total_switching_a010_vs_tool_total_pct": -62.22
+  },
+  "study4_timing_equations": {
+    "v5r14_worst_setup_ns": 0.925351,
+    "v5r14_worst_hold_ns": 0.00532,
+    "v5r13_worst_setup_ns": 0.925362,
+    "v5r13_worst_hold_ns": 0.004869,
+    "v5r14_minus_v5r13_setup_ps": -0.011,
+    "v5r14_minus_v5r13_hold_ps": 0.451,
+    "paths": [
+      {
+        "path_group": "clk0",
+        "path_type": "max",
+        "startpoint": "_52378_ (rising edge-triggered flip-flop clocked by clk0)",
+        "endpoint": "_46904_ (rising edge-triggered flip-flop clocked by clk0')",
+        "launch_clk_ns": 1.51,
+        "capture_clk_base_ns": 5.0,
+        "capture_clk_arrival_ns": 6.32,
+        "arrival_ns": 4.14,
+        "required_ns": 6.19,
+        "reported_slack_ns": 2.05
+      },
+      {
+        "path_group": "clk1",
+        "path_type": "max",
+        "startpoint": "_52032_ (rising edge-triggered flip-flop clocked by clk1)",
+        "endpoint": "_43788_ (rising edge-triggered flip-flop clocked by clk1')",
+        "launch_clk_ns": 1.05,
+        "capture_clk_base_ns": 5.0,
+        "capture_clk_arrival_ns": 5.92,
+        "arrival_ns": 4.87,
+        "required_ns": 5.8,
+        "reported_slack_ns": 0.93
+      },
+      {
+        "path_group": "clk0",
+        "path_type": "min",
+        "startpoint": "din0[28] (input port clocked by clk0)",
+        "endpoint": "_52277_ (rising edge-triggered flip-flop clocked by clk0)",
+        "launch_clk_ns": 1.57,
+        "capture_clk_base_ns": 0.0,
+        "capture_clk_arrival_ns": 0.0,
+        "arrival_ns": 1.6,
+        "required_ns": 1.54,
+        "reported_slack_ns": 0.06
+      },
+      {
+        "path_group": "clk1",
+        "path_type": "min",
+        "startpoint": "addr1[2] (input port clocked by clk1)",
+        "endpoint": "_52010_ (rising edge-triggered flip-flop clocked by clk1)",
+        "launch_clk_ns": 1.14,
+        "capture_clk_base_ns": 0.0,
+        "capture_clk_arrival_ns": 0.0,
+        "arrival_ns": 1.1,
+        "required_ns": 1.1,
+        "reported_slack_ns": 0.01
+      }
+    ],
+    "clk1_setup_equation_check": {
+      "T_half_ns": 5.0,
+      "t_clk_launch_ns": 1.05,
+      "t_clk_capture_delta_ns": 0.92,
+      "clock_skew_ns": -0.13,
+      "t_cq_ns": 0.34,
+      "t_logic_ns": 3.48,
+      "t_setup_ns": 0.13,
+      "hand_slack_ns": 0.92,
+      "exact_sta_slack_ns": 0.925351
+    },
+    "clk1_hold_equation_check": {
+      "t_ext_in_ns": 0.5,
+      "t_nor4_ns": 0.05,
+      "t_holdbuf_ns": 0.55,
+      "t_clk_capture_ns": 1.14,
+      "t_hold_ns": -0.05,
+      "hand_req_ns": 1.09,
+      "hand_slack_ns": 0.01,
+      "exact_sta_slack_ns": 0.00532
+    }
+  }
+}

@@ -9,7 +9,7 @@ def prepare():
  GROUP.mkdir(exist_ok=True)
  (GROUP/'cpu.max').write_text('200000 100000')
  (GROUP/'memory.max').write_text(str(8*1024**3))
- (GROUP/'memory.swap.max').write_text('0')
+ (GROUP/'memory.swap.max').write_text(str(10*1024**3))
  assert (GROUP/'cpu.max').read_text().split()==['200000','100000']
  assert int((GROUP/'memory.max').read_text())==8*1024**3
  return snapshot()

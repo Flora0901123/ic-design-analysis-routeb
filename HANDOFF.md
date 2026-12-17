@@ -1,3 +1,94 @@
+> **2026-12-12 09:01 暂停存档快照（全部后台任务已安全停止，`NO_OPENROAD_RUNNING`，随时可“继续”无缝断点续跑）**：
+> 1. **已完成并独立封存的高分核心成果**：
+>    - **GPU R1a 算子全 1000/1000 RTLSIM 正式封存（零 RTL 改动）**：[验收结论.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/验收结论.json) 等权 **`+9.570%`**（两级 `+9.607%`，P1 `+5.078%` / P2 `+5.912%` / P3 **`+18.320%`**，**`>5%` 回退 0 例**）。
+>    - **GPU NanoChat 冻结 12 题全 12/12 配对（24/24 运行）独立封存**：[验收结论-12对-20261212.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-frozen12-timed-pair-20261120/验收结论-12对-20261212.json)（48 份日志/结果 SHA256 全验、12/12 逐位一致；100 MHz 几何平均 **TTFT `-38.702%` / TPOT `-27.168%` / E2E `-32.624%`**）。
+>    - **CPU 四格 4,000/4,000 零失配封存**：[验收结论-CPU四格4000次-20261212.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/CPU-门级四格封存-20261212/验收结论-CPU四格4000次-20261212.json)（优前/优后 RTL+门级各 1000 条 9 字段全 0 失配，等权 **`+5.7105%`**，`>5%` 回退 0 例；归档 `dut_gate10.v` 274,647 单元与候选 80+4 bank DRC=0，已备好 `synth11` 补 `(* blackbox *)` 修复脚本 [prepare_cpu_synth11_20261212.py](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/CPU-门级四格封存-20261212/prepare_cpu_synth11_20261212.py)）。
+>    - **`32×256 v5r14` 单宏全 6 项 + Netgen 双负对照封存**：[nominal-acceptance-v5r14-20261212.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json)（DRC=0、LVS 34,501=34,501、Magic rev306 天线 0、RCX `+0.925351 / +0.005320 ns`、VCD `111,980` 引脚 `unannotated=0` / `93.3 mW`）+ [strict-native-acceptance-v5r14-20261212/acceptance.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/strict-native-acceptance-v5r14-20261212/acceptance.json)。
+>    - **`8×1024 V7` 全 6 项诊断完成**：DRC=`[0]`、严格 LVS+双负对照 PASS、RCX Hold=`+0.107891 ns`、VCD 功耗 `125,765` 引脚 `unannotated=0` / `107.0 mW`；定位 2 项待修点：RCX `clk1` Setup `-0.435782 ns`（4 终点 `nand4_1` / `nor4_4` 负载过大）+ Magic 原生天线 34 处（已 100% 映射 33 网至 [mapped_nets.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-8x1024-physical-v7-20261127/v7r2-antenna-map-20261212/mapped_nets.json)）。
+> 2. **当前暂停断点（`8×1024 V8`）**：
+>    - 目录：`8-本轮实验/GPU-used-port-memory-8x1024-physical-v8-20261212/`
+>    - 已完成：`preroute`（插 39 只原生天线二极管 + 基于 `v7/routed.spef` 放大 63 门/克隆 16 门/76 引脚交换，GRT 估算 Setup `+0.976 ns` / Hold `+0.444 ns`）+ `detail-round-00`（`DRC=0`, `antenna=112`，已封存 `detail-round-00-closed.odb` 与 `detail-round-00.guide`）；
+>    - 暂停点：`detail-round-01` 已推进至第 22 轮 stubborn tiles（仅余 22 个违例），最新完整检查点 **`detail-round-01-checkpoints/drt_iter21.odb`**（63 MB，Dec 12 08:59）已安全落盘。
+> 3. **用户说“继续”后的精确接续顺序**：
+>    - ① 从 `detail-round-01-checkpoints/drt_iter21.odb`（配 `detail-round-00.guide`）直接续跑 `8×1024 V8` 剩余布线与天线收敛至 DRC=0/天线=0，跑实际 OpenRCX STA；
+>    - ② 跑 [verify_and_seal_used8_v8_20261212.py](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/verify_and_seal_used8_v8_20261212.py)（原生 DRC → 严格 LVS+负对照 → Magic rev306 天线 → VCD 功耗 → 名义封存）；
+>    - ③ 跑 [run_gpu_v5r14_v7_whole_chain_20261212.py](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/run_gpu_v5r14_v7_whole_chain_20261212.py)（改指向 V8，自动完成 4 宏门级共享时钟边界验证 → 164 宏整片 floorplan → 4 块 P&R 与 RCX/native → 顶层 GPU 装配）；
+>    - ④ 视需要补跑 CPU `synth11` (`dut_gate11.v`)、门级回放核对与 `≤1 GiB` 最终可复现交付包。下文保留历史更新记录。
+
+> **2026-12-12 最新接管与突破更新（12/12 NanoChat 已封存，8×1024 V7 已启动续跑）**：
+> 1. **GPU R1a 全 1000/1000 正式封存（零 RTL 改动）**：[验收结论.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/验收结论.json)（`FULL_1000_GPU_R1A_RTLSIM_INDEPENDENTLY_SEALED`）实测逐记录等权加速 **`1.095697×`（`+9.570%`）**、两级等权 **`+9.607%`**，三大算子均独立过 5% 线（P1 `+5.078%`, P2 `+5.912%`, P3 **`+18.320%`**），30 条 DMA 故障与 1000 日志 SHA 校验全过，**`>5%` 回退 0 例**（最大 `+2.302%`）。
+> 2. **GPU NanoChat 冻结 12 题全 12/12（24/24 运行）独立封存**：补跑 `08 opt` 与 `09`–`11` 全部通过并独立核验 48 份日志/结果 SHA256 与 12/12 逐位一致（[验收结论-12对-20261212.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-frozen12-timed-pair-20261120/验收结论-12对-20261212.json)、[12题完整指标表-20261212.md](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-frozen12-timed-pair-20261120/12题完整指标表-20261212.md)）：12 题几何平均 **TTFT `-38.702%`（`1.6314×`）、TPOT `-27.168%`（`1.3730×`）、E2E `-32.624%`（`1.4842×`）**，100 MHz 汇总吞吐 `24.991 → 37.033 tok/s`。
+> 3. **`32×256 v5r14` 单宏正式封存完成**：补跑 `v5r14/routed.v` 全同版 `iverilog+vvp`（1.08 GB VCD）与 OpenROAD 活动功耗，实现 **`111,980` 引脚全注释 / `0` 未注释 / `93.3 mW`**，并完成 DRC=0、Magic 8.3 rev306 原生天线 0（105,300 gates）、严格 LVS（`34,501=34,501`）与 RCX STA（`+0.925351 / +0.005320 ns`）完整封存（[nominal-acceptance-v5r14-20261212.json](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json)）。
+> 4. **课程专项 4 项理论对照与新版报告完成**：产出 [四项理论模型与实测对照报告.md](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/课程理论与实测对照-20261211/四项理论模型与实测对照报告.md)、[个人答辩理解与问答手册-20261211.md](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/个人答辩理解与问答手册-20261211.md)，并重建 [report.html](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/report.html)（含 12/12 GPU NanoChat 全指标）。
+> 5. **当前后台在跑任务**：[continue_used8_v7_after_v5r14_20261212.py](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/continue_used8_v7_after_v5r14_20261212.py) 已绑定 `v5r14` 封存与 `8×1024 V7` 检查点 `11b89326…` 在 WSL 内续跑 `8×1024 V7` 天线/布线收敛。下文保留历史更新记录。
+
+> **2026-12-11 跨工具接管与最新进展**：已完整对接 NewMax 归档（`10-NewMax归档-20261211/`）与最新考核要求《[网页 大作业注意事项最新.html](file:///c:/Users/Camellia/Desktop/%E9%9B%86%E6%88%90%E7%94%B5%E8%B7%AF%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%88%86%E6%9E%90/%E7%BD%91%E9%A1%B5%20%E5%A4%A7%E4%BD%9C%E4%B8%9A%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9%E6%9C%80%E6%96%B0.html)》（算子 ≥5% 满分、NanoChat ≥2% 满分、PROMOTE ≥0.1%、>5% 回退改为完整披露不直接否决；课程专项 8 分需 4 项理论-仿真对照）。本周重大实质突破：
+> 1. **32×256 大宏 `v5r14` 物理关键复验三项全过**：Magic 8.3 rev306 原生全 GDS 天线 **0**（105,300 gates，933.75 s）、全展开参考严格晶体管 LVS 唯一匹配（`34,501=34,501` 器件，`34,023=34,023` 网）、实际 RCX STA **`+0.925351 / +0.005320 ns`**（`routed.spef` 导出，见 [v5r14 CHECK-REPORT](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-v5r14-antdiode-20261211/docs/CHECK-REPORT.md)）。仍缺 activity/nominal 封存、`8×1024 V7` 与整片顶层签核（整片 GPU 仍 `HOLD`）。
+> 2. **GPU R1 算子优化突破（零 RTL 改动）**：候选 `r1a-scalar-hoist` 在锁定 Vortex RTLSIM 9 探针（+7.434%）与 **全 100 题 `seed1`（100/100 位精确零失配）** 上实测等权几何平均加速比 **`1.087584×`（`+8.758%` 提升 / `-8.053%` 周期）**，P1 `+5.016%`、P2 `+5.973%`、P3 `+15.685%`（峰值 `P3-MINI-13` +43.30%），`>5%` 回退 0 例（最大 +2.302%）；对照组 `r1b-simt4-warp` 因 PoCL `__shared__` 局部地址空间 GEP 缺陷及工作组运行时 `rc=3` 失败并留档作消融。当前正在后台扩展运行完整 **1000 条 RTLSIM 跑板**（`8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/`）。
+> 3. **FMA 观测轨迹 `E` 标记修复诊断**：实跑 `repair_fma_final_marker_release_20261202.py`（14m31s 退出码 0，15.66 MB `port-trace.txt`），仍缺 `E` 标记——根因定位为 `host.cpp` 仅调用 `vx_device_release(d)` 而未释放子对象句柄 `b[0..5]` / `q` / `m` / `k`，导致设备引用计数未归零、`~Impl()->final()` 未触发；保留现场并延后至高分值项之后再补。
+> 4. **最新评分对照与差距**：见 [最新评分对照表-20261211.md](file:///d:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/7-审计与验收/最新评分对照表-20261211.md)（保守证据分 ≈73.5/100，待补：R1a 1000 条、Nano 4/12 配对、`v5r14→V7→顶层` 物理链、4 项 IC 理论-仿真对照报告及最终交付包）。下文保留完整历史记录。
+
+> **2026-12-02跨对话交接最高更新**：先完整读[完整工程交接](新对话接续提示词与完整工程交接-20261202.md)与交接现场状态快照-20261202.json。本次WSL刚启动且未发现旧工程进程；旧RUNNING不可信。32 V5已导出，实际RCX+.924799/+.003350ns、完整DRC0及严格LVS已过，仍缺活动/原生ANT/最终nominal；不从头布线。新78f2问答因缺轨迹E结束标记FAILED，30负载/新12题被门槛拒绝。旧锁定GPU现8/12有效对；报告已增强并通过桌面/手机交互核验。两宏及整片仍未签核。本文档优先于下方历史记录。
+
+> 2026-12-02报告交互增强：report.html已增加全文/证据筛选、批量展开、完整SHA复制、JSON/CSV导出、TTFT/会话指标及题目/排序切换、演示翻页、活动目录/阅读进度、主题字号记忆、任务搜索及本地个人备注。个人备注不影响验收。桌面1440及手机模拟390各12项浏览器检查通过，证据features-browser-verification.json与截图在报告与教师要求对照-20261202。源码report-features.js/css纳入原生成器，不改工程验收结果。
+
+> 2026-12-02报告更新：新增根目录report.html，按老师17栏目组织，32份本项目原收据导航及SHA，不复制老师示例成绩。重新核验旧锁定GPU配对日志/result SHA，目前8/12对；最终FMA队列独立。教师新要求及G01–G09缺项登记于7-审计与验收/报告与教师要求对照-20261202/教师要求与工程缺项.json；已从已验证GPU记录真实派生ITL均值/中位/最大与EOS输出计数。报告不证明进程活性，整片仍未签核；先核验实际进程再续工程。
+
+> 2026-11-29最新真实进展：32 V5定点ECO已成功，56只二极管/28网，273736旧引脚连接及旧实例位置全部保持；GRT溢出0、PG通过，已进入resume-antenna-rounds-20261130-022156详细布线（UTC目录）。当前恢复父retry_v5_escaped_net_and_chain_20261129.py，先查GPU-v5-escaped-net-recovery-20261129/status与V5/status实际进程。原转义网名失败已保留，真实问答重跑仍在。两宏/整片未通过。
+
+> 2026-11-29最高更新：原生29栅违规已全映射28网，113919实例几何匹配；当前切定点32 V5仅请求56只二极管，保留V4全部结果。WSL刚重启，真恢复入口recover_targeted_v5_after_reboot_20261129.py，先读其status及接续末尾，不信旧PID/RUNNING。全部下游重绑定V5，8恢复器v5；真实LLM/30负载/新同硬件12题/PPA链已安排。两宏及整片未通过。
+
+> 2026-11-29最新推进：32 V4真router419仍DRT；新V4绑定两宏封存至四块/顶层20261129链已真实等待，父484；不得重启旧V3链。完整标准单元展开宏内部功耗方法V5实际PASS（490周期0失配、反例拒绝、13006信号全注释），仅单宏合成负载。真实FMA LLM端口轨迹平台正隔离续编（714）及等待复验（726）；两宏/整片未过。先读接续末尾并用inspect_routeb_physical_live_20261129.py核验。
+
+> 2026-11-29最高更新：V3活动通过，但原生GDS天线1127标记未过，nominal封存真实拒绝。新32 V4（GPU-used-port-memory-32x256-physical-v4-20261129）保守90%二极管修复已真实插入14547只、合法化/PG通过并续路由。新V4 checker及绑定V4的8 V7串行恢复/检查器均已启动；旧V3 binder/whole不可晋升新候选。两宏及整片未过。先读接续末尾及V4/status，查真实进程避免重复。
+
+> 2026-11-29最新：32 V3完整GDS DRC0/严格MOS LVS及反例已过，实际精确TT+.921260/+.000701ns（很小正hold）；活动测试台endreg语法生成错误已修复并保留失败，正在补activity/原生ANT。WSL重启后恢复入口resume_signoff_chain_20261129.py已运行，所有下游真实等待；先查GPU-signoff-recovery-20261129/status.json及/proc，勿重复启动。两大宏最终和整片未签核，详见接续末尾。
+
+> 2026-11-28最新持续签核：32 V3第1详细优化迭代，首轮50459，adea8501…3fa249e完整快照已独立复制；真router687须重查。两宏封存、四块实现/原生检查、顶层组装/真实全层次STA及完整native接续控制器均已真实等待，非物理通过。层次DRC正反例/完整参考MOS LVS/独立STA及无SPEF反例已实际验证。完整集成小宏native检查仍在跑；最终真实LLM活动功耗/PPA及整片未完成。先读接续末尾，勿按旧RUNNING重启。
+
+> 2026-11-28最新：32x256 V3 GRT估算+2.05/+0.49ns、GRT天线0、PG及合法化通过；b467f143…e4608完整ODB，已进入resume-antenna-rounds-20261128-125654详细布线。先核验活性，不要重跑builder。多库GDS无重复合并及实际导出对照通过。最终实际RCX/大宏原生验收和整片未完成，见接续末尾。
+
+> 2026-11-28最新补充：V3首次0.70保持修复造成布局失败已完整归档；现在同V3目录从V2重新构建0.50ns目标，修复后零额外padding，最终原生DRC必验。新32检查器/gate/whole/block已恢复；先查实际进程。新GDS合并方法正验证，整片未签核。详见接续文档末尾。
+
+> 最新2026-11-28：先读GPU整片签核接续-20261125.md末尾。WSL重启后已查全失活并恢复；32 V2路由/天线0，但实际RCX+.92/−.02ns不能晋升。现真正修复V3（repair_used32_rcx_hold_v3_20261128.py），8 V7从11b89326…检查点等V3实际验收。下游使用日期20261128新检查器/gate/whole/postblock。冻结第7题再次保留中断后接续，仍6/12对。整片未签核。
+
+> 2026-11-27 UTC16:00后最新：FMA候选GPU RTL整题“等于二。”已独立封存（5 token/80 hidden/1280 logits一致；首token9329499/整题16856277内核周期）。原锁定RTL剩余冻结题已复用6对有效缓存、保留第7题中断后真实接续。32 V2五轮后天线仍5网，旧下游均真实失败，现从1eb66498…72b765完整ODB在resume-antenna-rounds-20261127-155858逐轮恢复；恢复watcher2955，活跃3046/3051须重查。8 V7唯一等待器continue_used8_v7_checkpointed_rounds_20261127.py，等32实际验收后串行续跑。先读GPU整片签核接续-20261125.md末尾；不要重启旧任务。两大宏及整片签核仍未完成。
+
+> 2026-11-27 最新串行接续：先读GPU整片签核接续-20261125.md末尾。32 V2原router仍跑；8 V7因WSL余内存120MiB安全停止，仅停止精确子进程，最新稳定ODB11b89326…f5d7a已封存并PG重读通过。恢复入口resume_used8_v7_serialized_v2_20261127.py，等32最终检查后串行续跑；后续只看带serialized-v2的新8检查器/gate/whole控制器。旧等待器真实REPAIR_REQUIRED，不重启旧候选。81类映射/签核库逻辑兼容与164宏共时钟账本已加放行门槛。整片未签核。
+
+> 2026-11-27 最新：正式待验候选已改32x256 V2、8x1024 V7，两者真实DRT推进中，分别由check_used32_v2_after_physical_20261127.py和check_used8_v7_after_physical_20261127.py独立复验。V1最终路由DRC/天线0但实际RCX−2.38/−.12ns；V6中间RCX+.11/−.22ns，均不能晋升。先读GPU整片签核接续-20261125.md末尾，用inspect_routeb_physical_live_20261127.py查实际活性；不要重启旧版本。整片未签核，同版绑定门控V2/V7。
+
+> 2026-11-27 后续更新：先读 GPU整片签核接续-20261125.md 末尾。最新现场两大宏 OpenROAD 431/531 都存活；32x256天线49→19→6→2，继续修复，8x1024 V6详细路由第3轮。用7-审计与验收/inspect_routeb_physical_live_20261127.py核验实际进程及resume子目录，不凭PID或RUNNING重复启动。两小宏V13/V4通过同版哈希复核；两大宏最终报告仍待完成。新增bind_qualified_used_family_floorplan_20261127.py（WSL运行，默认预检，--execute严格门控164宏整片floorplan）。整片未签核，时序Liberty缺内部功耗模型必须补齐。
+
+> 2026-11-27：先读GPU整片签核接续-20261125.md末尾。WSL重启后32x256已在resume-20261127恢复，8x1024 V4修复新增缓冲器供电失败；最新检查器check_used_macros_after_physical_20261127.py。原RUNNING不可作活性证据。整片未签核。
+
+> 2026-11-26 最新：先读GPU整片签核接续-20261125.md最后章节。环境中旧OpenROAD均已消失，32x256已从最新原生快照在resume-20261126恢复，勿重复启动；8x1024预译码仍违时序，V3修复接续中。两个小宏已完成完整原生天线/DRC/LVS与10ns TT验收。整片未签核。
+
+> 最新核验：GPU专用两大宏V6顺序归纳及源码SHA已通过。当前真正DRT为used-port 32x256 V1，迭代1独立ODB c6564600…a2101；8x1024分阶段先GRT，再等第一宏结束后串行DRT。旧完整双读口父宏移交失败且已停。8x128 V13已完整GDS原生天线0+DRC0+严格LVS+真实10ns TT（+.38/+.23ns）；20x64 V4复验中。valid1单FF增强GRT试验−.21→+2.12ns，尚非实际RCX。先读GPU整片签核接续-20261125.md末尾最新章节及两个接续控制器状态，整片未签核。
+
+> 2026-11-25 最新：Q3已触发7GiB保护停止，迭代1闭合ODB已独立封存（43ffb8cc…66cc）；旧四块控制器/等待Q2已封存停止，勿按RUNNING重启。大宏完整双读口32x256 V3仍实跑路由；发现大宏dout0全未使用，裁剪候选综合面积省约15–16%。小宏新增天线检查13/27网未过，8x128 V12已修到天线0/路由0/实际RCX仍过，正在重验完整GDS和LVS。整片仍未签核。先读GPU整片签核接续-20261125.md最后章节及两个sequence状态。
+
+> 2026-11-25 接续更新：20x64 V2单宏完整DRC0、严格LVS及10ns实际RCX已通过，15855引脚全活动注释，指定场景14.5mW。两种公开大宏完整DRC约115万项未通过；新一热双读口替代宏正硬化，独立双时钟功能比较已通过。Q3真实继续、迭代0检查点已独立封存。先读GPU整片签核接续-20261125.md末尾最新章节，整片仍未签核。
+
+> 2026-11-25 新验收：标准单元8x128 V9已通过完整GDS DRC0、严格晶体管LVS、实际RCX 100MHz TT setup+0.46ns/hold+0.23ns；场景活动功耗约11.5mW，12961引脚全注释。仅单宏，不是整片GPU签核。20x64 V2修复接续中；Q2本次内存保护停止，控制器转Q3。先读GPU整片签核接续-20261125.md及V9 nominal-acceptance-20261125.json。
+
+> 2026-11-25 最新：先读 GPU整片签核接续-20261125.md。标准单元存储宏V7完整GDS DRC0+严格晶体管LVS通过（含反例）；CDL缺失库定义已修正。实际RCX V7 setup−1.22ns，V8−0.74ns，V9修复中，整片PPA仍未通过。Q2已从fa27a155…检查点在qualified-four-block-implementation-resume-20261125恢复；必须核验实际进程。
+
+> 2026-11-21 整片签核接续：新宏尺寸/阻挡层不同，旧版详细布线本次续跑已停止并保留检查点。新宏164实例物理输入重建成功，标准单元布局接续中；完整 GDS DRC 仍非零，原始 SRAM 位单元也触发177项。整片 LVS/PPA 未签核。先读 GPU整片签核推进-20261121.md，并核验最新实际进程。
+
+> 2026-11-21 最新：两项 SRAM 宏严格 LVS 已通过，见 SRAM-LVS完成验收-20261121.md 与 7-审计与验收/SRAM-LVS最终验收-20261121.json。原生完整 DRC、GPU 顶层 LVS/PPA 仍未通过；WSL 重启后的路由/仿真旧进程已结束，恢复前先查实际进程。
+
+> 2026-11-20 重启恢复：核验 WSL uptime 约 0 分钟且旧进程全部消失后恢复，未凭旧 RUNNING 判断活性。新布线目录为 `8-本轮实验/GPU-physical-acceptance-20261114/checkpointed-detailed-routing-resume-reboot-20261120`，父 ODB SHA `7727dca25ca0921381707db289081de19d5c8784e71206181294c5bafe686a3a`，启动现场 OpenROAD PID 415（之后必须重新核验）。冻结配对仍保留 12 次有效运行、6/12 题配对，恢复器已保留第 7 题中断日志后接续 7200 秒版本。FMA 旧完整问答标记 `INTERRUPTED_BY_WSL_RESTART`，新尝试为 `8-本轮实验/GPU-FMA整机LLM闭环-reboot-20261120`，尚无本次 EOS/完整问答通过结论。
+>
+> M1/M2 新宏 `8-本轮实验/SRAM-m1m2-write-route-1795177972985200979` 已生成并独立提取：p_en_bar0/w_en0 不共网，二者也均无原数据位共网；宏集成抽象视图 DRC0，但 LVS 顶层引脚匹配仍失败，完整原生 GDS DRC 未通过。此结果只关闭两类已定位控制短接，不代表宏或最终 PPA 签核。所有重启前日志和失败记录均保留。
+
+<!-- GPU_RTL_STAGE_20261120_BEGIN -->
+> 最新独立验收（2026-11-20T20:40:49+08:00）：GPU 锁定 RTL 问答已完成 6/12 题基线/优化配对、12/24 次运行。锁定 GPU RTL 已独立核验 12/24 次运行、6/12 题基线/优化配对，逐 token/hidden/logits 一致。已配对题的首 token 内核周期减少 36.75–38.56%，会话内核周期减少 31.43–33.19%。这是 GPU 内核入口至返回的 mcycle 累计，排除排队和传输；主机仿真墙钟另列。尚无布线后频率和完整输入至显示时延签核，不能据此认定全部 12 题或 PPA 通过。 FMA 完整流水线 20,000 拍/18,129 输出采样差分通过；SRAM 新 8×128 旧口径 DRC0 不等于完整 GDS 签核，控制互短且 LVS 失败；20×64 旧口径 DRC4、提取超时；M1/M2 新候选因合计内存提前停止，待串行接续；四块最终 PPA 未通过。见 [本轮接续验收](GPU-RTL问答与电路接续验收-20261120.md)。
+<!-- GPU_RTL_STAGE_20261120_END -->
+
+> 2026-11-20 最新：锁定 Vortex GPU RTL 已完成冻结问题“一加一等于几？”全模型自回归，实际回答“等于二。”，token [92,16,15,8,4]，exit 0；38阶段、80 hidden和1280 logits全部逐位一致。验收收据：8-本轮实验/GPU-LLM-staged-optimized-checkpoints-1795150872290260428/independent-full-model-acceptance.json。复跑入口：7-审计与验收/reproduce_locked_gpu_llm_20261120.py（默认仅SHA检查，--execute新RTL实跑）。实现为GPU分阶段计算、私有线性栈、稀疏状态初始化、Top4/RNE候选；主机只调度和传输。实际加载的三份RTL库SHA匹配旧锁定收据。仅一题，不能称12题RTL通过、TTFT提速或物理PPA签核。旧长内核失败和栈故障收据保留。此前RUNNING状态必须重新核验实际进程。
+> 2026-11-19 接续请先读 [新对话接续提示词与工程交接](新对话接续提示词与工程交接-20261119.md)。含用户要求、最新详细布线检查点、已失活任务、已完成证据和未完成验收。以下旧记录按历史阅读。
+
 # 2026-11-11 最新接续检查点
 
 工程清单为78.125%，教师评分待评，正式晋升及PPA保持HOLD。WSL停止后，GPU候选板从668条检查点重新校验并续跑，记录时已采集748/1000条。用 `8-本轮实验/GPU验收接续-20261109/resume-20261111-pids.json` 和独占锁确认活性。接续流程采满后独立封存并重建两份HTML。CPU组合的3+3交错独立重启及冻结12题已独立封存，证据入口见成果页。
@@ -236,3 +327,43 @@ wsl -d Ubuntu-24.04 -- python3 "/mnt/c/Users/Camellia/Desktop/集成电路设计
 
 CPU 平台的 P1 优化链已完整跑通（排序 + rne15 移位，P1 -29.7% / P2 -52.1%，正确性保持），交付文件夹已整理成 6 子目录 + 一键脚本；
 **下一步最高优先级**是把 Nano attention 优化整合成一键程序，并补全 GPU 平台优化与端到端收益，最后把优化数据写进技术报告。
+
+
+
+
+
+---
+
+## 2026-12-13 暂停交接快照（可断点直接恢复）
+
+### 一、已独立封存的关键工程成果（本轮新增 + 既有闭环）
+1. **CPU 工程与签核证据闭环**：
+   - 总收据：`8-本轮实验/CPU-门级四格封存-20261212/CPU-工程签核总收据-20261213.json`
+   - 四格 4,000/4,000 零失配（`+5.7105%`，`>5%` 回退为 `0`）；12/12 冻结 NanoChat（TTFT `-4.61%` / TPOT `-7.24%` / E2E `-5.83%`）；
+   - **全部 84/84 候选 ROM Bank 签核闭环**（`DRC=0, Antenna=0`, OpenRCX TT 10 ns 最差 Setup `+0.0254 ns`, Hold `+2.7069 ns`）；
+   - **CPU 顶层 `synth15-v2`（270k stdcells + 84 Signed ROM Banks）100 MHz Post-GRT 时序闭环**：Setup `+0.1592 ns`、Hold `+0.3503 ns`、面积 `5.754 mm²`（51% util）、名义功耗 `522.09 mW`（顶层详细布线与 GDS 另记）。
+2. **GPU 算子、NanoChat 与 449k 映射门级验证闭环**：
+   - 总收据：`8-本轮实验/GPU-opt-r1-simt-p3-20261211/GPU-有效晋升与证据总收据-20261213.json`
+   - `r1a-scalar-hoist`（零 RTL 修改）1000/1000 RTLSIM 封存：`+9.570%`（P1 `+5.078%` / P2 `+5.912%` / P3 `+18.320%`，`>5%` 回退为 `0`）；
+   - GPU NanoChat 12/12 冻结题（TTFT `-38.7024%` / TPOT `-27.1680%` / E2E `-32.6237%`），与 VexRiscv CPU RTL **12/12 token 逐位一致**；
+   - **双端开放问题 NanoChat 真实验证 3/3 全部通过**：`8-本轮实验/Nano开放问题双端真实验证-20261213/status.json`（`OPEN_QUESTIONS_CPU_RTL_AND_GPU_RTLSIM_BIT_EXACT_VERIFIED`），覆盖 `"根号5等于几？"`（OOV `['根','号','5']` → `<UNK>` 诚实拒答 `"我无法获知实时天气。"`）、`"明天会下雨吗？"`、`"二加一等于几？"`，Host / CPU RTL / GPU RTLSIM 三端 token / 16 维 hidden / 256 维 logits 全部逐位一致；
+   - **449k 单元 GPU 映射门级回放（含 3-gate `STATUS_ADDR=12'hFFF` 可逆 ECO）**：30/30 P1/P2/P3（`4,027,551` cycles）+ `frozen09` LLM（`16,950,997` cycles）合计 **`20,978,548` cycles 零失配、零竞争**。
+3. **GPU 存储宏签核（3/4 已封存，第 4 个 `8×1024 V8` 已过 DRC=0 / LVS / 时序闭环，仅差 Magic 8.3 rev306 原生天线最后收口）**：
+   - 已封存：`8×128 v13`、`20×64 v4`、`32×256 v5r14`。
+   - **`8×1024 V8` 本轮重大进展**：
+     - 混合时序 ECO（8 个 `fanout=1` 局部 `clkdlybuf4s50_1` + 118 处原地单元升尺寸）将 OpenRCX TT 10 ns 实测 Setup 从 `-1.9869 ns` 提升至 **`+0.167158 ns`（PASS）**，Hold **`+0.092604 ns`（PASS）**；
+     - 已实测通过：**OpenROAD `DRC=0, Antenna=0`**、**Magic 全 GDS 平铺 `DRC=0`**、**Netgen 严格晶体管 LVS + 两项负对照 PASS**；
+     - Magic 8.3 rev306 原生天线经第 1 轮 35 局部二极管（既有单元零移动）已从 `35 处 (1,269 反馈)` 降至 `16 条网 / 17 处 (569 反馈)`（原 35 条中 34 条彻底清零）；
+     - **暂停点**：第 2 轮收口脚本 `7-审计与验收/repair_v8_16_magic_antennas_m20_and_seal_20261213.py`（16 局部二极管 + `-ratio_margin 20` 47 个临界保护二极管，`ROUTEB_ZERO_EXISTING_CELLS_MOVED_PASS`）已于 `magic-ant16-m20-round-01` 第 2 轮优化迭代安全暂停（已保留 `magic-ant16-m20-round-01-checkpoints/drt_iter2.odb` 及 `magic-ant16-m20-round-01-inc.guide`，且前版时序全正检查点完整归档在 `pre-magic-ant-16-m20-archive-20261213/routed.odb`）。
+
+### 二、恢复后立即执行的步骤（无需重新摸索）
+1. **继续完成 `8×1024 V8` 最后收口与封存**：
+   - 可直接从 `magic-ant16-m20-round-01-checkpoints/drt_iter2.odb` + `magic-ant16-m20-round-01-inc.guide` 续跑（或重跑 `7-审计与验收/repair_v8_16_magic_antennas_m20_and_seal_20261213.py`），收敛至 `DRC=0, Antenna=0` → OpenRCX TT 10 ns STA → 自动跑完 `verify_and_seal_used8_v8_20261212.py`（拿到 `USED8_V8_ALL_REPORTS_READY_AND_SEALED`）。
+2. **立即启动 GPU 164 宏整芯物理实现链**：
+   - 运行已预检修复的 `7-审计与验收/run_gpu_v5r14_v8_whole_chain_20261213.py`（已绑定 `statusfff` 修复网表、`32×256 v5r14` + `8×1024 V8` + `8×128 v13` + `20×64 v4`，并已修复 Stage 4b `>400000` 阈值）。
+3. **运行整芯展开布线后门级回放与活动功耗**：
+   - 已就绪无冲突接续脚本：`7-审计与验收/continue_whole_llm_expanded_power_20261213.py`（指向 `frozen09-final-marker-repair-v2-20261213` 完整 trace）与 `7-审计与验收/continue_thirty_workload_final_gate_power_20261213.py`。
+4. **刷新课程理论-实测数据集并打最终 ≤1 GiB 可复现交付包**。
+
+### 三、暂停时后台状态
+- WSL 内 `openroad / magic / netgen / vvp` 进程已全部清零（`NO_OPENROAD`），所有定时唤醒器已停止。

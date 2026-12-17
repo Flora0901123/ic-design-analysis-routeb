@@ -1,0 +1,2085 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Route B · 课程专项研究与验收报告</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f1eb;color:#243329;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}aside{position:fixed;inset:0 auto 0 0;width:250px;background:#203a32;color:#f8f5ed;padding:26px 22px;overflow:auto}aside h2{font-size:22px;margin:0}aside small{color:#c6d2c8}nav a{display:block;color:#d7dfd8;text-decoration:none;font-size:13px;padding:7px 0;border-bottom:1px solid #ffffff12}nav a:hover{color:#fff}main{margin-left:250px;padding:48px 6vw;max-width:1500px}header{border-bottom:1px solid #bcc7bb;padding-bottom:32px}h1{font-size:clamp(34px,4vw,56px);line-height:1.2;font-weight:650;margin:16px 0}h2{font-size:26px;line-height:1.4}h2 span{color:#8c9e8b;font:16px monospace;margin-right:14px}.eyebrow{font:12px monospace;letter-spacing:2px;color:#56705f}.chips{display:flex;gap:12px;flex-wrap:wrap}.chips span{background:#e3e9df;padding:6px 14px;border-radius:30px;font-size:13px}section{padding:35px 0;border-bottom:1px solid #cbd1c6;scroll-margin-top:20px}p{max-width:940px}a{color:#256b55}code{font-size:12px;overflow-wrap:anywhere;color:#6b775d}.callout{padding:18px 22px;border-left:4px solid #b88440;background:#efe5d3;border-radius:0 8px 8px 0}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #d3d9ce;vertical-align:top;min-width:90px}th{background:#e8ebe2}details{padding:14px 0;border-bottom:1px solid #d0d7ca}summary{cursor:pointer;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;background:#e8ece4;padding:18px;font:12px/1.6 monospace}.path{font:12px monospace;overflow-wrap:anywhere}input{width:100%;padding:14px;border:1px solid #a2b09f;border-radius:6px;background:white;font:inherit}button{background:#dce6da;border:0;padding:8px 13px;border-radius:6px;cursor:pointer;margin:8px 8px 0 0}svg{max-width:100%;height:auto;margin:14px 0}body.dark{background:#15241e;color:#e4e9df}.dark th,.dark pre{background:#22392e}.dark .callout{background:#443c27}.dark a{color:#9fd8bc}.dark .chips span{background:#294635}@media(max-width:850px){aside{position:static;width:auto}nav{display:flex;overflow:auto;gap:15px}nav a{white-space:nowrap}main{margin:0;padding:25px 20px}}
+body{font-size:var(--reading-size,16px)}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}.tools input{flex:1;min-width:190px}.tools button{margin:0}.tools select{max-width:100%;padding:9px;border:1px solid #a5b4a1;border-radius:6px;background:#f7faf4;color:#263b2d;font:inherit;font-size:14px}.tools label{font-size:14px}nav a.active{background:#ffffff16;color:white;padding-left:8px;border-left:3px solid #c3d6ad}#reading-progress{position:fixed;top:0;left:0;height:3px;width:0;background:#c1a365;z-index:100}.badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:12px;font:11px/1.6 system-ui;white-space:nowrap}.badge.recorded{background:#d5e8d8;color:#245934}.badge.repair{background:#f3d8d1;color:#8d3623}.badge.pending{background:#f1e5bd;color:#71531a}.badge.review{background:#e1e4e6;color:#4d5960}.metric-stats{font-size:13px;padding:14px;background:#e5eadf;border-radius:8px}.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;background:#203a32;color:white;padding:10px 20px;border-radius:9px;z-index:200;transition:opacity .2s}.toast.show{opacity:1}.back-top{position:fixed;right:18px;bottom:18px;box-shadow:0 3px 12px #0002}.slide-tools{display:none}body.presenting header,body.presenting main>section:not(.slide-current),body.presenting footer{display:none}body.presenting main>section.slide-current{display:block;border:0}body.presenting .slide-tools{display:flex;position:fixed;bottom:0;left:250px;right:0;gap:12px;align-items:center;justify-content:center;background:#e0e7d9;padding:10px;z-index:90}body.presenting main{padding-bottom:100px}textarea{display:block;flex-basis:100%;width:100%;padding:14px;font:inherit;background:#fff;color:#253c30;border:1px solid #9eae98;border-radius:8px}body.dark .tools select,body.dark textarea{background:#243c30;color:#e7eddf}body.dark .metric-stats,body.dark.presenting .slide-tools{background:#294033}body.dark input{background:#20372b;color:#e7eddf}body.dark button{background:#36503e;color:#ecf2e6}.tools input:focus,.tools select:focus,button:focus-visible,summary:focus-visible,textarea:focus{outline:3px solid #b59759;outline-offset:2px}[hidden]{display:none!important}@media(max-width:850px){body.presenting .slide-tools{left:0;font-size:12px;gap:4px}.back-top{font-size:12px}main{overflow-wrap:anywhere}.tools{gap:10px}.tools input{min-width:130px}nav a{border-left:0}#slide-label{max-width:30vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}@media print{.tools,.back-top,.slide-tools,#reading-progress,.toast{display:none!important}main>section{display:block!important}body.dark{background:white;color:black}.metric-stats{background:none}a{color:black}.badge{border:1px solid #aaa}}
+</style><aside><h2>Route B</h2><small>VexRiscv · Vortex / 实测报告</small><nav><a href="#s01">01　工程全景与最新考核对齐</a><a href="#s02">02　GPU R1 算子优化与消融对照（librtlsim.so）</a><a href="#s03">03　《数字集成电路设计与分析》四项理论模型与实测对照</a><a href="#s04">04　NanoChat 冻结模型真实执行与交互收益</a><a href="#s05">05　物理设计、宏观器件与签核诚实边界</a><a href="#s06">06　个人真实贡献表与交付导航（需如实填写签字）</a></nav></aside><main><header><div class="eyebrow">ROUTE B EVIDENCE / 2026.12.12</div><h1>《集成电路设计与分析》<br>Route B 实验、理论对照与验收报告</h1><div class="chips"><span>GPU R1a 实测 +9.570%</span><span>32×256 v5r14 天线0/LVS过</span><span>4项课程理论对照</span><span>整片签核HOLD</span></div><button id="theme">切换明暗</button><button id="print">打印 / 导出 PDF</button><p class="path">教师最新标准 SHA256: <code>4616d8431396668a96380fde398a96eb00e518b21370517c5b020c21e9644f91</code></p></header><section id="s01"><h2><span>01</span>工程全景与最新考核对齐</h2><p>本项目采用 <strong>Route B（VexRiscv RV32 CPU + Vortex RV32 SIMT GPU）</strong>，以 <code>C:\Users\Camellia\Desktop\集成电路设计与分析\网页 大作业注意事项最新.html</code> 最新考核规范为最高准则（算子 ≥5% 满分、NanoChat ≥2% 满分、PROMOTE ≥0.1%、>5% 回退改为完整披露不直接否决；课程专项报告 20 分含 4 项理论-仿真对比研究）。</p><div class="callout"><strong>诚实边界声明</strong>：所有数据均来自交付目录内实测文件与 SHA256 校验链，不复用教师示例成绩；整片 GPU 物理签核目前仍为 <code>HOLD</code>（单宏 8×128 / 20×64 / 32×256 已或正完成独立封存，待 8×1024 V7 与整片四块装配后方可宣称整片签核）。</div><div class="table"><table><thead><tr><th>平台</th><th>算子 1000 题进度</th><th>算子等权收益</th><th>NanoChat 真实问答</th><th>物理与门级现状</th></tr></thead><tbody><tr><td>CPU (VexRiscv)</td><td>1000/1000 RTL PASS</td><td><strong>+5.718%</strong>（P1 +7.398%, P2 +6.215%, P3 +3.540%）</td><td>12/12 冻结题 + √5 PASS（TTFT <strong>-4.607%</strong>, TPOT -7.242%, E2E -5.826%）</td><td>84 bank DRC0，尚存 dut_gate10/SPEF-SDF 1.01ns/bank 输出 X 审计项</td></tr><tr><td>GPU (Vortex RTLSIM)</td><td>R1a 1000/1000 PASS（零失配）</td><td><strong>+9.570%</strong>（见下方柱状图与 0 例 >5% 回退）</td><td>冻结 12 题已封存 <strong>12/12</strong> 配对 + √5 PASS（几何平均 TTFT <strong>-38.70%</strong>, TPOT -27.17%, E2E -32.62%）</td><td>8×128 v13、20×64 v4、32×256 v5r14 原生天线 0/严格 LVS/RCX STA/VCD功耗 PASS；8×1024 V7 正在断点续跑</td></tr></tbody></table></div></section><section id="s02"><h2><span>02</span>GPU R1 算子优化与消融对照（librtlsim.so）</h2><p>在零硬件改动、严格保持金标准逐位一致下，针对基线在 P3 <code>for(j=0..15)</code> 内重复解包浮点尾数/指数以及 <code>gpu_round_even_u64</code> 对 2 的幂分母执行 O(b) 位扫描循环的瓶颈，构造并对比了两版候选：<a href="8-本轮实验/GPU-opt-r1-simt-p3-20261211/probe-ablation-summary.json">GPU-R1消融9探针</a> <code title="65d98df5c9e092170aeb147b6b18418718b8311166e04ad6ad5150de8308da0b">65d98df5c9e0</code> 与 <a href="8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/验收结论.json">GPU-R1a全1000封存</a> <code title="6038fb95e188fcb553ff308245efb95a213d3d63b065cd6b9e7c0ed138778ee9">6038fb95e188</code>。</p><svg viewBox="0 0 820 232" role="img" aria-label="GPU R1a 算子 RTLSIM 几何平均提速"><text x="0" y="20" fill="currentColor" font-size="13">GPU R1a (librtlsim.so 实测) vs 最新考核 5% 满分线（虚线）</text><line x1="282.9" y1="32" x2="282.9" y2="218" stroke="#b85c38" stroke-width="2" stroke-dasharray="5,4"/><text x="287.9" y="42" fill="#b85c38" font-size="11">5.0% 满分线</text><text x="0" y="70" fill="currentColor" font-size="13">P1 稀疏注意力</text><rect x="150" y="56" width="135.0" height="22" rx="4" fill="#4b8970"/><text x="293.0" y="72" fill="currentColor" font-size="13">+5.078%</text><text x="0" y="114" fill="currentColor" font-size="13">P2 分段注意力</text><rect x="150" y="100" width="157.1" height="22" rx="4" fill="#4b8970"/><text x="315.1" y="116" fill="currentColor" font-size="13">+5.912%</text><text x="0" y="158" fill="currentColor" font-size="13">P3 量化MoE</text><rect x="150" y="144" width="487.0" height="22" rx="4" fill="#4b8970"/><text x="645.0" y="160" fill="currentColor" font-size="13">+18.320%</text><text x="0" y="202" fill="currentColor" font-size="13">全量等权均值</text><rect x="150" y="188" width="254.4" height="22" rx="4" fill="#2f6f55"/><text x="412.4" y="204" fill="currentColor" font-size="13">+9.570%</text></svg><div class="table"><table><thead><tr><th>候选版</th><th>核心改动</th><th>探针/全量结果</th><th>总提升</th><th>失败/代价说明</th></tr></thead><tbody><tr><td>Baseline</td><td>原始单线程核</td><td>1000/1000 RTLSIM PASS</td><td>0.000%</td><td>基准（<a href="8-本轮实验/GPU同硬件全1000-20261108/验收结论.json">GPU基线RTLSIM全1000</a> <code title="c5ea2ec03a819a1b99239bac201cac617cec30dfdfcebccde2a1d3ae1dadb4db">c5ea2ec03a81</code>）</td></tr><tr><td>旧 combined</td><td>P1 Top-K + 局部内联</td><td>1000/1000 RTLSIM PASS</td><td>+0.356%</td><td>P3 未优化（-0.32%），P2-MINI-02 流量 +19.31%</td></tr><tr><td><strong>R1a (scalar-hoist)</strong></td><td>尺度预解包外提 + O(1) 移位 RNE + rne15 + 展开 dot8/12/16 + 32b 字清零</td><td><strong>1000/1000 RTLSIM PASS</strong></td><td><strong>+9.570%</strong></td><td><code>&gt;5%</code> 回退 <strong>0 例</strong>（最大回退 2.302%，I-Cache 冷取指微增）</td></tr><tr><td>R1b (simt4-warp, 淘汰)</td><td><code>&lt;&lt;&lt;count,4&gt;&gt;&gt;</code> + shared/scratch + <code>__syncthreads()</code></td><td>0/9 PASS (淘汰留档)</td><td>—</td><td>首试触发 PoCL <code>addrspace(3)</code> GEP 缺陷；改用全局缓冲后在 1,572 指令早退 <code>rc=3</code></td></tr></tbody></table></div></section><section id="s03"><h2><span>03</span>《数字集成电路设计与分析》四项理论模型与实测对照</h2><p>以下全部手算与模型提取均直接来自本项目 <code>32×256 v5r14</code> 自身产物（<code>sky130.lib</code>、<code>routed.v</code>、150 万行 <code>routed.spef</code>、<code>rcx-v5r14.log</code>、<code>area.tsv</code> 与 VCD 功耗日志），完整脚本与数据见 <a href="7-审计与验收/课程理论与实测对照-20261211/results.json">IC四项理论与实测对照</a> <code title="1808f17a363c44457d93531a977503cc31acb50b20e0ed2beaa8c911068ca6a1">1808f17a363c</code> 与 <a href="7-审计与验收/课程理论与实测对照-20261211/四项理论模型与实测对照报告.md">四项理论模型与实测对照报告.md</a>。</p><h3>1) 关键路径逻辑努力手算 vs STA 实测</h3><div class="table"><table><thead><tr><th>逻辑努力模型口径 (τ=0.050 ns)</th><th>估算组合延时</th><th>STA 实测组合延时</th><th>相对偏差</th><th>主要物理偏差解释</th></tr></thead><tbody><tr><td>纯门理想尺寸（忽略线容分叉）</td><td>1.722 ns</td><td>3.480 ns</td><td>-50.51%</td><td>忽略 `readsel1[40]`(32扇出)与 `_18327_` 合计 0.302 pF 线容</td></tr><tr><td>含线网分叉最优尺寸下界</td><td>4.899 ns</td><td>3.480 ns</td><td>+40.78%</td><td>全路径按真实离散尺寸锁定而非理想连续缩放</td></tr><tr><td>含实际离散尺寸逐级求和</td><td>9.177 ns</td><td>3.480 ns</td><td>+163.72%</td><td>第 5 级 `nand4_1`(实测 1.07ns, f=95.8) 大载下 NLDM 压摆非线性饱和；建议扩至 nand4_4 可省 ~0.6ns</td></tr></tbody></table></div><h3>2) 长互连 Elmore 延时 vs RCX 分布树提取（全宏 33,197 网，总电容 271.4869 pF）</h3><div class="table"><table><thead><tr><th>网名</th><th>总电容 / 总电阻</th><th>扇出</th><th>集总 0.69RC</th><th>1D 分布 0.35RC</th><th>精确 RC 树 Elmore</th><th>集总高估倍</th></tr></thead><tbody><tr><td><code>data_r[2]</code></td><td>0.4643 pF / 3157.2 Ω</td><td>28</td><td>1.0115 ns</td><td>0.5131 ns</td><td><strong>0.0676 ns</strong></td><td>14.96×</td></tr><tr><td><code>data_r[0]</code></td><td>0.4266 pF / 3104.5 Ω</td><td>25</td><td>0.9139 ns</td><td>0.4636 ns</td><td><strong>0.1675 ns</strong></td><td>5.46×</td></tr><tr><td><code>_21609_</code></td><td>0.4583 pF / 2904.6 Ω</td><td>19</td><td>0.9186 ns</td><td>0.4660 ns</td><td><strong>0.1496 ns</strong></td><td>6.14×</td></tr><tr><td><code>readsel1[40]</code></td><td>0.1327 pF / 1500.1 Ω</td><td>32</td><td>0.1374 ns</td><td>0.0697 ns</td><td><strong>0.0131 ns</strong></td><td>10.49×</td></tr><tr><td><code>_18327_</code></td><td>0.0947 pF / 672.7 Ω</td><td>2</td><td>0.0440 ns</td><td>0.0223 ns</td><td><strong>0.0225 ns</strong></td><td>1.95×</td></tr><tr><td><code>routeb_leaf_net_18_112315</code></td><td>0.1666 pF / 877.3 Ω</td><td>19</td><td>0.1009 ns</td><td>0.0512 ns</td><td><strong>0.0113 ns</strong></td><td>8.92×</td></tr></tbody></table></div><h3>3) αCV²f 动态功耗估算 vs OpenROAD VCD 实测</h3><svg viewBox="0 0 820 170" role="img" aria-label="32x256 alpha*CV2f 理论 vs OpenROAD VCD 功耗对照"><text x="0" y="20" fill="currentColor" font-size="13">32×256 宏 (TT 1.8V 100MHz): 解析 αCV²f 开关模型 vs OpenROAD VCD 实测</text><text x="0" y="58" fill="currentColor" font-size="12">理论 αCV²f 开关模型</text><rect x="180" y="42" width="183.1" height="22" rx="4" fill="#5e8c7a"/><text x="371.1" y="58" fill="currentColor" font-size="12">35.21 mW (仅外载开关)</text><text x="0" y="98" fill="currentColor" font-size="12">工具实测 Switching</text><rect x="180" y="82" width="187.7" height="22" rx="4" fill="#3a6b56"/><text x="375.7" y="98" fill="currentColor" font-size="12">36.10 mW (与理论仅差 -2.47%)</text><text x="0" y="138" fill="currentColor" font-size="12">工具实测 Total Power</text><rect x="180" y="122" width="187.7" height="22" fill="#3a6b56"/><rect x="367.7" y="122" width="296.9" height="22" fill="#c28b48"/><text x="672.6" y="138" fill="currentColor" font-size="12">93.20 mW (含 Internal 57.10 mW / 61.3%)</text></svg><h3>4) 时序方程核对裕量与时钟偏差</h3><div class="table"><table><thead><tr><th>路径组 / 类型</th><th>实测时钟 skew</th><th>方程计算 Arrival / Required</th><th>方程手算裕量</th><th>RCX STA 实测裕量</th><th>风险与取舍结论</th></tr></thead><tbody><tr><td>clk1 max (T/2=5.00ns)</td><td>-0.13 ns</td><td>4.87 / 5.79 ns</td><td>+0.92 ns</td><td><strong>+0.925351 ns</strong></td><td>反相器捕获造成 -130 ps 不利偏斜</td></tr><tr><td>clk1 min (hold)</td><td>捕获 1.14 ns</td><td>1.10 / 1.09 ns</td><td>+0.01 ns</td><td><strong>+0.00532 ns</strong></td><td>仅 +5.32 ps 裕量，进入 FF 角前须加 hold 保护；v5r13→v5r14 仅微扰 +0.451 ps</td></tr></tbody></table></div></section><section id="s04"><h2><span>04</span>NanoChat 冻结模型真实执行与交互收益</h2><p>CPU 已完成全部 12 题 81 步与开放题对照（<a href="8-本轮实验/CPU-Nano组合最终确认-20261110/验收结论.json">CPU-Nano独立封存</a> <code title="2f60af2adb9a539b6df16da05c3c3577f9a46d96ff14a6dedc3650205c2447a0">2f60af2adb9a</code>）；GPU 冻结 12 题已完成全部 <strong>12/12 对（24/24 次独立验证）</strong>（<a href="8-本轮实验/GPU-frozen12-timed-pair-20261120/验收结论-12对-20261212.json">GPU-Nano12题封存</a> <code title="4dc98b0fc67a7f345b43946584a511d641fa0a0f5110af500201366c7a2bdb9f">4dc98b0fc67a</code>，外加 <code>√5</code> 开放题 <a href="10-NewMax归档-20261211/03-算子实验数据/根号5问答-优化版对比.json">根号5三后端对比</a> <code title="f9a742b8242ab828924139f49b7e1cb99382ee1f1cd43bba118a5b66484d7f04">f9a742b8242a</code> 与独立 <a href="8-本轮实验/GPU-FMA整机LLM闭环-20261127/independent-full-model-acceptance.json">FMA完整问答独立验收</a> <code title="67497ad12e72cf1adaaf6e4d526446772b1de7bdf78a409a19a6b9d6547c25bf">67497ad12e72</code>）：12 题几何平均 <strong>TTFT -38.702%</strong>（1.6314×）、<strong>TPOT -27.168%</strong>、<strong>E2E -32.624%</strong>，三项均大幅超过 2% 满分门槛。完整 100 MHz ITL 与吞吐详表见 <a href="8-本轮实验/GPU-frozen12-timed-pair-20261120/12题完整指标表-20261212.md">12题完整指标表-20261212.md</a>。</p><div id="bars"></div><div class="table"><table><thead><tr><th>GPU 题号</th><th>问题</th><th>输入/输出(含/不含EOS)</th><th>TTFT 降低 (优化ms)</th><th>TPOT 降低 (优化ms)</th><th>E2E 降低 (优化ms)</th><th>优化吞吐@100MHz</th></tr></thead><tbody><tr><td>00</td><td>你好呀</td><td>6 / 4 (3)</td><td><strong>-38.07%</strong> (58.13 ms)</td><td><strong>-26.82%</strong> (17.73 ms)</td><td><strong>-33.16%</strong> (111.33 ms)</td><td>35.93 tok/s</td></tr><tr><td>01</td><td>早上好</td><td>6 / 4 (3)</td><td><strong>-38.13%</strong> (58.04 ms)</td><td><strong>-26.81%</strong> (17.72 ms)</td><td><strong>-33.19%</strong> (111.21 ms)</td><td>35.97 tok/s</td></tr><tr><td>02</td><td>嗨</td><td>4 / 4 (3)</td><td><strong>-36.75%</strong> (40.70 ms)</td><td><strong>-26.55%</strong> (17.19 ms)</td><td><strong>-31.43%</strong> (92.28 ms)</td><td>43.35 tok/s</td></tr><tr><td>03</td><td>你叫什么</td><td>7 / 7 (6)</td><td><strong>-38.53%</strong> (66.84 ms)</td><td><strong>-27.11%</strong> (18.30 ms)</td><td><strong>-31.90%</strong> (176.65 ms)</td><td>39.63 tok/s</td></tr><tr><td>04</td><td>你是谁呀</td><td>7 / 7 (6)</td><td><strong>-38.55%</strong> (66.74 ms)</td><td><strong>-27.08%</strong> (18.31 ms)</td><td><strong>-31.89%</strong> (176.58 ms)</td><td>39.64 tok/s</td></tr><tr><td>05</td><td>介绍自己</td><td>7 / 7 (6)</td><td><strong>-38.56%</strong> (66.73 ms)</td><td><strong>-27.09%</strong> (18.31 ms)</td><td><strong>-31.89%</strong> (176.61 ms)</td><td>39.64 tok/s</td></tr><tr><td>06</td><td>今天天气怎么样？</td><td>11 / 11 (10)</td><td><strong>-39.69%</strong> (102.15 ms)</td><td><strong>-27.71%</strong> (19.82 ms)</td><td><strong>-32.29%</strong> (300.33 ms)</td><td>36.63 tok/s</td></tr><tr><td>07</td><td>今天会下雨吗？</td><td>10 / 11 (10)</td><td><strong>-39.47%</strong> (93.12 ms)</td><td><strong>-27.63%</strong> (19.55 ms)</td><td><strong>-31.92%</strong> (288.59 ms)</td><td>38.12 tok/s</td></tr><tr><td>08</td><td>现在冷不冷？</td><td>9 / 11 (10)</td><td><strong>-39.22%</strong> (84.37 ms)</td><td><strong>-27.53%</strong> (19.30 ms)</td><td><strong>-31.54%</strong> (277.38 ms)</td><td>39.66 tok/s</td></tr><tr><td>09</td><td>一加一等于几？</td><td>10 / 5 (4)</td><td><strong>-39.45%</strong> (93.30 ms)</td><td><strong>-27.34%</strong> (18.82 ms)</td><td><strong>-34.58%</strong> (168.56 ms)</td><td>29.66 tok/s</td></tr><tr><td>10</td><td>1+1是多少？</td><td>10 / 5 (4)</td><td><strong>-39.44%</strong> (93.44 ms)</td><td><strong>-27.32%</strong> (18.83 ms)</td><td><strong>-34.57%</strong> (168.77 ms)</td><td>29.63 tok/s</td></tr><tr><td>11</td><td>一加一？</td><td>7 / 5 (4)</td><td><strong>-38.53%</strong> (66.78 ms)</td><td><strong>-27.01%</strong> (18.04 ms)</td><td><strong>-33.04%</strong> (138.93 ms)</td><td>35.99 tok/s</td></tr></tbody></table></div><h3>CPU 固定 ROM 独立封存对照（12 题全过）</h3><div class="table"><table><thead><tr><th>指标</th><th>基线</th><th>stride+RNE</th><th>周期降低</th></tr></thead><tbody><tr><td>首 token (TTFT)</td><td>3859315</td><td>3681514</td><td><strong>-4.607%</strong></td></tr><tr><td>每 token 解码 (TPOT)</td><td>831250.5</td><td>771051.75</td><td><strong>-7.242%</strong></td></tr><tr><td>完整会话 (E2E)</td><td>7184546</td><td>6765949</td><td><strong>-5.826%</strong></td></tr></tbody></table></div></section><section id="s05"><h2><span>05</span>物理设计、宏观器件与签核诚实边界</h2><p>已完成三座标准单元存储宏之独立物理检验（DRC=0、Magic 8.3 rev306 原生天线=0、全展开参考严格 LVS 与实际 RCX STA + VCD 活动功耗）：</p><div class="table"><table><thead><tr><th>存储宏</th><th>RCX Setup / Hold (ns)</th><th>DRC / 严格 LVS / 原生天线</th><th>VCD 活动功耗</th><th>对应收据</th></tr></thead><tbody><tr><td>8×128 v13</td><td>+0.38 / +0.23</td><td>DRC=0 / LVS PASS / ANT=0</td><td>11.5 mW (13,007 pins)</td><td><a href="8-本轮实验/GPU-standard-cell-memory-8x128-physical-v13-20261125/nominal-acceptance-20261125.json">8x128-v13封存</a> <code title="3e4b7f0fdd3cbf2db5ec91a845312ec9383a8a6e09a7557284b63cc6e6a9475d">3e4b7f0fdd3c</code></td></tr><tr><td>20×64 v4</td><td>+0.33 / +0.19</td><td>DRC=0 / LVS PASS / ANT=0</td><td>14.5 mW (15,944 pins)</td><td><a href="8-本轮实验/GPU-standard-cell-memory-20x64-physical-v4-20261125/nominal-acceptance-20261125.json">20x64-v4封存</a> <code title="d01a18d489dd36d2bdcc0145cd033151b4ae7a96436ded988019fcbf922e1393">d01a18d489dd</code></td></tr><tr><td>32×256 v5r14</td><td>+0.925351 / +0.00532</td><td>DRC=[0] / 34,501=34,501 LVS / ANT=0 (105,300 gates)</td><td>93.3 mW</td><td><a href="8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json">32x256-v5r14封存</a> <code title="7782097c9828e3a7e395efca9ce444ef5fd44d921f17c930ea053e928ab6bee8">7782097c9828</code></td></tr><tr><td>8×1024 V7 & 顶层</td><td>待接续 (checkpt 11b89326…)</td><td>尚未封存</td><td>待测</td><td>GPU 整片签核目前仍 HOLD</td></tr></tbody></table></div></section><section id="s06"><h2><span>06</span>个人真实贡献表与交付导航（需如实填写签字）</h2><p>严格禁止 AI 编造贡献比例与互评系数 $k_i$。请各小组成员根据实际工程提交记录与实验日志填写以下表格：</p><div class="table"><table><thead><tr><th>成员姓名 / 学号</th><th>实际承担模块（算法/仿真/物理/报告/答辩）</th><th>对应可核查提交/日志路径</th><th>真实工作量自述</th><th>互评系数 $k_i$ / 签名</th></tr></thead><tbody><tr><td>（待成员本人真实填写）</td><td>CPU / GPU R1a 优化与消融、物理验证、理论对照</td><td><code>8-本轮实验/GPU-opt-r1-simt-p3-20261211/</code> 等</td><td>（据实填写）</td><td>（待小组互评签字）</td></tr></tbody></table></div><p>最新逐项自评与差距台账见 <a href="7-审计与验收/最新评分对照表-20261211.md">最新评分对照表-20261211.md</a>，答辩高频问答见 <a href="7-审计与验收/个人答辩理解与问答手册-20261211.md">个人答辩理解与问答手册-20261211.md</a>。</p><h3>完整证据与 SHA256 索引</h3><input id="search" placeholder="搜索证据名称、状态或路径" aria-label="搜索证据"><div id="evidence"><details data-search="CPU-Nano独立封存 8-本轮实验/CPU-Nano组合最终确认-20261110/验收结论.json CPU_COMBO_RESET3X2_FROZEN12_INDEPENDENTLY_SEALED"><summary><a href="8-本轮实验/CPU-Nano组合最终确认-20261110/验收结论.json">CPU-Nano独立封存</a> <code title="2f60af2adb9a539b6df16da05c3c3577f9a46d96ff14a6dedc3650205c2447a0">2f60af2adb9a</code> · CPU_COMBO_RESET3X2_FROZEN12_INDEPENDENTLY_SEALED</summary><p class="path">8-本轮实验/CPU-Nano组合最终确认-20261110/验收结论.json</p><pre>{
+  &quot;status&quot;: &quot;CPU_COMBO_RESET3X2_FROZEN12_INDEPENDENTLY_SEALED&quot;,
+  &quot;date&quot;: &quot;2026-11-10&quot;,
+  &quot;fresh_interleaved_resets_per_variant&quot;: 3,
+  &quot;frozen_questions_passed&quot;: 12,
+  &quot;token_steps_compared&quot;: 81,
+  &quot;hidden_bf16_values_compared&quot;: 1296,
+  &quot;logit_bf16_values_compared&quot;: 20736,
+  &quot;all_inputs_match_frozen_images&quot;: true,
+  &quot;target_input_contains_expected_answers&quot;: false,
+  &quot;same_compiled_simulator&quot;: &quot;aab301bb8baa56545942c0e9188d1d26712fae494fbe7c81055d3fae39f224cf&quot;,
+  &quot;rom_capacity_bytes&quot;: 131072,
+  &quot;metrics&quot;: {
+    &quot;baseline&quot;: {
+      &quot;ttft_cycles&quot;: 3859315,
+      &quot;per_token_decode_cycles&quot;: 831250.5,
+      &quot;session_cycles&quot;: 7184546
+    },
+    &quot;stride_rne15&quot;: {
+      &quot;ttft_cycles&quot;: 3681514,
+      &quot;per_token_decode_cycles&quot;: 771051.75,
+      &quot;session_cycles&quot;: 6765949
+    }
+  },
+  &quot;cycle_reduction_percent&quot;: {
+    &quot;ttft_cycles&quot;: 4.607061097630016,
+    &quot;per_token_decode_cycles&quot;: 7.2419505311575705,
+    &quot;session_cycles&quot;: 5.82635284122337
+  },
+  &quot;primary_metric&quot;: &quot;ttft_cycles&quot;,
+  &quot;primary_threshold_reached&quot;: true,
+  &quot;repeat_counters_identical&quot;: true,
+  &quot;formal_promote&quot;: false,
+  &quot;physical_ppa&quot;: &quot;HOLD&quot;,
+  &quot;performance_scope&quot;: &quot;one preregistered question, matched new ROM/model; frozen12 validates correctness, not historical timing speedup&quot;,
+  &quot;evidence_files&quot;: 286
+}</pre></details><details data-search="GPU基线RTLSIM全1000 8-本轮实验/GPU同硬件全1000-20261108/验收结论.json SAME_HARDWARE_1000_REPLAY_INDEPENDENTLY_SEALED"><summary><a href="8-本轮实验/GPU同硬件全1000-20261108/验收结论.json">GPU基线RTLSIM全1000</a> <code title="c5ea2ec03a819a1b99239bac201cac617cec30dfdfcebccde2a1d3ae1dadb4db">c5ea2ec03a81</code> · SAME_HARDWARE_1000_REPLAY_INDEPENDENTLY_SEALED</summary><p class="path">8-本轮实验/GPU同硬件全1000-20261108/验收结论.json</p><pre>{
+  &quot;status&quot;: &quot;SAME_HARDWARE_1000_REPLAY_INDEPENDENTLY_SEALED&quot;,
+  &quot;records&quot;: 1000,
+  &quot;cases&quot;: 100,
+  &quot;seeds_per_case&quot;: 10,
+  &quot;per_operator_records&quot;: {
+    &quot;p1&quot;: 330,
+    &quot;p2&quot;: 340,
+    &quot;p3&quot;: 330
+  },
+  &quot;expected_status_counts&quot;: {
+    &quot;OK&quot;: 770,
+    &quot;BAD_LENGTH&quot;: 20,
+    &quot;NUMERIC_ERROR&quot;: 150,
+    &quot;BUS_ERROR&quot;: 30,
+    &quot;BAD_DESCRIPTOR&quot;: 30
+  },
+  &quot;real_DMA_fault_records&quot;: 30,
+  &quot;exact_numeric_status_selected_primitive_pass&quot;: 1000,
+  &quot;all_positive_target_counter_records&quot;: 1000,
+  &quot;target_bindings&quot;: {
+    &quot;/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/student_mini&quot;: &quot;3c335b58e1d6a6f7265c0625d82b7cd86405cee635d406af89787ce354c1459a&quot;,
+    &quot;/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/student_mini.cu&quot;: &quot;07fc640f95fd2edb1bd5601dc4451c78d5fa22c204ea20aa8955a17e5b9d6236&quot;,
+    &quot;/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/source/sim/rtlsim/processor.cpp&quot;: &quot;52b85baac7b18410fa341bce414f8649a74707042d03f7bec78010db69071ca1&quot;,
+    &quot;/root/.cache/routeb-dma-rebuild/platform-build/f9eb27a104966ea3ba5a4e8ac71f9cdaf57f4dc65875e5b9f04286dfe75329d3/vortex-build/sw/runtime/librtlsim.so&quot;: &quot;1a868cd647315fdb9c451db89be4a5b785a8dff13494fc39178893c403ea0fd1&quot;
+  },
+  &quot;status_sha256&quot;: &quot;9400f9b593467d197b1c1ae2d354959fd0601882b8a29b95af23b07676628ba5&quot;,
+  &quot;golden_sha256&quot;: &quot;b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974&quot;,
+  &quot;hardware_identity&quot;: &quot;fresh macro-bound Vortex + actual fault adapters + reconstructed functional SRAM&quot;,
+  &quot;formal_baseline&quot;: false,
+  &quot;teacher_physical_identity&quot;: false,
+  &quot;all_software_variants_qualified&quot;: false,
+  &quot;formal_promotion&quot;: &quot;HOLD&quot;,
+  &quot;resource_scope&quot;: &quot;new resumed records guarded; historical unguarded records not retrospectively qualified&quot;,
+  &quot;resources&quot;: {
+    &quot;path&quot;: &quot;/sys/fs/cgroup/routeb-course-qualification&quot;,
+    &quot;observed_epoch&quot;: 1794303189.4592652,
+    &quot;limits&quot;: {
+      &quot;cpu.max&quot;: &quot;200000 100000&quot;,
+      &quot;cpu.stat&quot;: &quot;usage_usec 14002256408\nuser_usec 13792379677\nsystem_usec 209876731\nnice_usec 0\nnr_periods 78695\nnr_throttled 834\nthrottled_usec 5919534\nnr_bursts 0\nburst_usec 0&quot;,
+      &quot;memory.max&quot;: &quot;8589934592&quot;,
+      &quot;memory.current&quot;: &quot;683819008&quot;,
+      &quot;memory.peak&quot;: &quot;1269800960&quot;,
+      &quot;memory.events&quot;: &quot;low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0&quot;,
+      &quot;memory.swap.max&quot;: &quot;0&quot;,
+      &quot;memory.swap.current&quot;: &quot;0&quot;,
+      &quot;cgroup.procs&quot;: &quot;4100\n29153&quot;
+    }
+  }
+}</pre></details><details data-search="GPU-R1消融9探针 8-本轮实验/GPU-opt-r1-simt-p3-20261211/probe-ablation-summary.json R1_PROBES_COMPLETE"><summary><a href="8-本轮实验/GPU-opt-r1-simt-p3-20261211/probe-ablation-summary.json">GPU-R1消融9探针</a> <code title="65d98df5c9e092170aeb147b6b18418718b8311166e04ad6ad5150de8308da0b">65d98df5c9e0</code> · R1_PROBES_COMPLETE</summary><p class="path">8-本轮实验/GPU-opt-r1-simt-p3-20261211/probe-ablation-summary.json</p><pre>{
+  &quot;status&quot;: &quot;R1_PROBES_COMPLETE&quot;,
+  &quot;librtlsim_sha256&quot;: &quot;1a868cd647315fdb9c451db89be4a5b785a8dff13494fc39178893c403ea0fd1&quot;,
+  &quot;base_exe_sha256&quot;: &quot;3c335b58e1d6a6f7265c0625d82b7cd86405cee635d406af89787ce354c1459a&quot;,
+  &quot;probes_list&quot;: [
+    0,
+    100,
+    290,
+    330,
+    400,
+    440,
+    660,
+    670,
+    900
+  ],
+  &quot;variants&quot;: {
+    &quot;r1a-scalar-hoist&quot;: {
+      &quot;build_status&quot;: &quot;OK&quot;,
+      &quot;build_s&quot;: 57.54,
+      &quot;student_mini_cu_sha256&quot;: &quot;00cc632eed1ed72e07293cbe4c73be3751b9b2120d53848d7a8ec6fb564d6976&quot;,
+      &quot;student_mini_sha256&quot;: &quot;a249bf4311d388b9326ba2f7f78ab10eceb712260b251da2ef96eb53add2eef9&quot;,
+      &quot;passed_probes&quot;: 9,
+      &quot;total_probes&quot;: 9,
+      &quot;mismatches&quot;: [],
+      &quot;overall_geomean_speedup&quot;: 1.074337,
+      &quot;overall_geomean_gain_pct&quot;: 7.434,
+      &quot;overall_geomean_cycle_reduction_pct&quot;: 6.919,
+      &quot;by_operator&quot;: {
+        &quot;p1&quot;: {
+          &quot;count&quot;: 3,
+          &quot;geomean_speedup&quot;: 1.048052,
+          &quot;geomean_gain_pct&quot;: 4.805,
+          &quot;geomean_cycle_reduction_pct&quot;: 4.585
+        },
+        &quot;p2&quot;: {
+          &quot;count&quot;: 3,
+          &quot;geomean_speedup&quot;: 1.040421,
+          &quot;geomean_gain_pct&quot;: 4.042,
+          &quot;geomean_cycle_reduction_pct&quot;: 3.885
+        },
+        &quot;p3&quot;: {
+          &quot;count&quot;: 3,
+          &quot;geomean_speedup&quot;: 1.13718,
+          &quot;geomean_gain_pct&quot;: 13.718,
+          &quot;geomean_cycle_reduction_pct&quot;: 12.063
+        }
+      },
+      &quot;records&quot;: [
+        {
+          &quot;ordinal&quot;: 0,
+          &quot;case_id&quot;: &quot;P1-MINI-01&quot;,
+          &quot;op&quot;: &quot;p1&quot;,
+          &quot;status&quot;: &quot;OK&quot;,
+          &quot;base_cycles&quot;: 95244,
+          &quot;cycles&quot;: 90797,
+          &quot;speedup&quot;: 1.048977,
+          &quot;cycle_reduction_pct&quot;: 4.669,
+          &quot;base_instructions&quot;: 8893,
+          &quot;instructions&quot;: 8435,
+          &quot;base_reads&quot;: 378,
+          &quot;reads&quot;: 391,
+          &quot;base_writes&quot;: 68,
+          &quot;writes&quot;: 71,
+          &quot;beat_delta_pct&quot;: 3.59,
+          &quot;wall_s&quot;: 10.4,
+          &quot;log_sha256&quot;: &quot;170bd39a76eeb3a639ef8f518ad86259be2abb589ed3f41e1e4dec86be12b45c&quot;
+        },
+        {
+          &quot;ordinal&quot;: 100,
+          &quot;case_id&quot;: &quot;P1-MINI-11&quot;,
+          &quot;op&quot;: &quot;p1&quot;,
+          &quot;status&quot;: &quot;OK&quot;,
+          &quot;base_cycles&quot;: 239990,
+          &quot;cycles&quot;: 216066,
+          &quot;speedup&quot;: 1.110725,
+          &quot;cycle_reduction_pct&quot;: 9.969,
+          &quot;base_instructions&quot;: 23733,
+          &quot;instructions&quot;: 21471,
+          &quot;base_reads&quot;: 425,
+          &quot;reads&quot;: 438,
+          &quot;base_writes&quot;: 74,
+          &quot;writes&quot;: 76,
+          &quot;beat_delta_pct&quot;: 3.01,
+          &quot;wall_s&quot;: 15.91,
+          &quot;log_sha256&quot;: &quot;d3868bbc35e07f78a9c2b0ce27d200860547689e62cfd900a6f6b251865aa412&quot;
+        },
+        {
+          &quot;ordinal&quot;: 290,
+          &quot;case_id&quot;: &quot;P1-MINI-30&quot;,
+          &quot;op&quot;: &quot;p1&quot;,
+          &quot;status&quot;: &quot;BUS_ERROR&quot;,
+          &quot;base_cycles&quot;: 25370,
+          &quot;cycles&quot;: 25677,
+          &quot;speedup&quot;: 0.988044,
+          &quot;cycle_reduction_pct&quot;: -1.21,
+          &quot;base_instructions&quot;: 1774,
+          &quot;instructions&quot;: 1776,
+          &quot;base_reads&quot;: 291,
+          &quot;reads&quot;: 305,
+          &quot;base_writes&quot;: 43,
+          &quot;writes&quot;: 44,
+          &quot;beat_delta_pct&quot;: 4.49,
+          &quot;wall_s&quot;: 7.43,
+          &quot;log_sha256&quot;: &quot;0105d4356f882c388010ad3d1ae9f3352ba20c9211c9462e532bc7e099d08620&quot;
+        },
+        {
+          &quot;ordinal&quot;: 330,
+          &quot;case_id&quot;: &quot;P2-MINI-01&quot;,
+          &quot;op&quot;: &quot;p2&quot;,
+          &quot;status&quot;: &quot;OK&quot;,
+          &quot;base_cycles&quot;: 102457,
+          &quot;cycles&quot;: 98086,
+          &quot;speedup&quot;: 1.044563,
+          &quot;cycle_reduction_pct&quot;: 4.266,
+          &quot;base_instructions&quot;: 9659,
+          &quot;instructions&quot;: 9199,
+          &quot;base_reads&quot;: 376,
+          &quot;reads&quot;: 393,
+          &quot;base_writes&quot;: 68,
+          &quot;writes&quot;: 71,
+          &quot;beat_delta_pct&quot;: 4.5,
+          &quot;wall_s&quot;: 11.32,
+          &quot;log_sha256&quot;: &quot;dd54b9e57c3f4e0b853175200ff37d3fb095acfe46ad63fdb5b9968b927eadfc&quot;
+        },
+        {
+          &quot;ordinal&quot;: 400,
+          &quot;case_id&quot;: &quot;P2-MINI-08&quot;,
+          &quot;op&quot;: &quot;p2&quot;,
+          &quot;status&quot;: &quot;OK&quot;,
+          &quot;base_cycles&quot;: 175897,
+          &quot;cycles&quot;: 160983,
+          &quot;speedup&quot;: 1.092643,
+          &quot;cycle_reduction_pct&quot;: 8.479,
+          &quot;base_instructions&quot;: 17173,
+          &quot;instructions&quot;: 15669,
+          &quot;base_reads&quot;: 437,
+          &quot;reads&quot;: 511,
+          &quot;base_writes&quot;: 74,
+          &quot;writes&quot;: 78,
+          &quot;beat_delta_pct&quot;: 15.26,
+          &quot;wall_s&quot;: 14.79,
+          &quot;log_sha256&quot;: &quot;93f6f3684bcac2a695b66cf3af79c21ff2eca34878b75409a30ad378f72f45a5&quot;
+        },
+        {
+          &quot;ordinal&quot;: 440,
+          &quot;case_id&quot;: &quot;P2-MINI-12&quot;,
+          &quot;op&quot;: &quot;p2&quot;,
+          &quot;status&quot;: &quot;BAD_DESCRIPTOR&quot;,
+          &quot;base_cycles&quot;: 24754,
+          &quot;cycles&quot;: 25086,
+          &quot;speedup&quot;: 0.986766,
+          &quot;cycle_reduction_pct&quot;: -1.341,
+          &quot;base_instructions&quot;: 1730,
+          &quot;instructions&quot;: 1732,
+          &quot;base_reads&quot;: 282,
+          &quot;reads&quot;: 297,
+          &quot;base_writes&quot;: 42,
+          &quot;writes&quot;: 43,
+          &quot;beat_delta_pct&quot;: 4.94,
+          &quot;wall_s&quot;: 8.14,
+          &quot;log_sha256&quot;: &quot;3274235749cc45885ae125e9596cb4403b018263c4a87f25342e02cbe8de6cda&quot;
+        },
+        {
+          &quot;ordinal&quot;: 660,
+          &quot;case_id&quot;: &quot;P3-MINI-01&quot;,
+          &quot;op&quot;: &quot;p3&quot;,
+          &quot;status&quot;: &quot;OK&quot;,
+          &quot;base_cycles&quot;: 193616,
+          &quot;cycles&quot;: 161810,
+          &quot;speedup&quot;: 1.196564,
+          &quot;cycle_reduction_pct&quot;: 16.427,
+          &quot;base_instructions&quot;: 18818,
+          &quot;instructions&quot;: 15471,
+          &quot;base_reads&quot;: 396,
+          &quot;reads&quot;: 438,
+          &quot;base_writes&quot;: 61,
+          &quot;writes&quot;: 69,
+          &quot;beat_delta_pct&quot;: 10.94,
+          &quot;wall_s&quot;: 14.03,
+          &quot;log_sha256&quot;: &quot;e80af85ccbd241076a1dc87df6fa7fe018bfa5e61fd98eaf3a7054eed682623a&quot;
+        },
+        {
+          &quot;ordinal&quot;: 670,
+          &quot;case_id&quot;: &quot;P3-MINI-02&quot;,
+          &quot;op&quot;: &quot;p3&quot;,
+          &quot;status&quot;: &quot;OK&quot;,
+          &quot;base_cycles&quot;: 359510,
+          &quot;cycles&quot;: 288945,
+          &quot;speedup&quot;: 1.244216,
+          &quot;cycle_reduction_pct&quot;: 19.628,
+          &quot;base_instructions&quot;: 35768,
+          &quot;instructions&quot;: 28425,
+          &quot;base_reads&quot;: 411,
+          &quot;reads&quot;: 453,
+          &quot;base_writes&quot;: 61,
+          &quot;writes&quot;: 69,
+          &quot;beat_delta_pct&quot;: 10.59,
+          &quot;wall_s&quot;: 19.64,
+          &quot;log_sha256&quot;: &quot;6f8fcba091ed7fa2533d48b59c9dcfaa36fc1ed27eb01fc4d6e7282ac498afc8&quot;
+        },
+        {
+          &quot;ordinal&quot;: 900,
+          &quot;case_id&quot;: &quot;P3-MINI-25&quot;,
+          &quot;op&quot;: &quot;p3&quot;,
+          &quot;status&quot;: &quot;NUMERIC_ERROR&quot;,
+          &quot;base_cycles&quot;: 25119,
+          &quot;cycles&quot;: 25430,
+          &quot;speedup&quot;: 0.98777,
+          &quot;cycle_reduction_pct&quot;: -1.238,
+          &quot;base_instructions&quot;: 1759,
+          &quot;instructions&quot;: 1761,
+          &quot;base_reads&quot;: 286,
+          &quot;reads&quot;: 300,
+          &quot;base_writes&quot;: 42,
+          &quot;writes&quot;: 43,
+          &quot;beat_delta_pct&quot;: 4.57,
+          &quot;wall_s&quot;: 6.84,
+          &quot;log_sha256&quot;: &quot;1806de62739f9830fe9460a7517a279b4d622d3859c9729b0267860e0423ae82&quot;
+        }
+      ]
+    },
+    &quot;r1b-simt4-warp&quot;: {
+      &quot;build_status&quot;: &quot;OK&quot;,
+      &quot;build_s&quot;: 56.43,
+      &quot;student_mini_cu_sha256&quot;: &quot;a8dc430167c6a8b4f3e15ce56bf27fcf365084019b89ba9f654cfe2d1229c710&quot;,
+      &quot;student_mini_sha256&quot;: &quot;9abf2418cdb8aee4b157912c6bd0dceadcbe5de028f7ed7d373af65852b3fbc2&quot;,
+      &quot;passed_probes&quot;: 0,
+      &quot;total_probes&quot;: 9,
+      &quot;mismatches&quot;: [
+        {
+          &quot;ordinal&quot;: 0,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        },
+        {
+          &quot;ordinal&quot;: 100,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        },
+        {
+          &quot;ordinal&quot;: 290,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        },
+        {
+          &quot;ordinal&quot;: 330,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        },
+        {
+          &quot;ordinal&quot;: 400,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        },
+        {
+          &quot;ordinal&quot;: 440,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        },
+        {
+          &quot;ordinal&quot;: 660,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        },
+        {
+          &quot;ordinal&quot;: 670,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        },
+        {
+          &quot;ordinal&quot;: 900,
+          &quot;error&quot;: &quot;returncode=3&quot;
+        }
+      ],
+      &quot;overall_geomean_speedup&quot;: null,
+      &quot;overall_geomean_gain_pct&quot;: null,
+      &quot;overall_geomean_cycle_reduction_pct&quot;: null,
+      &quot;by_operator&quot;: {
+        &quot;p1&quot;: {
+          &quot;count&quot;: 0,
+          &quot;geomean_speedup&quot;: null,
+          &quot;geomean_gain_pct&quot;: null,
+          &quot;geomean_cycle_reduction_pct&quot;: null
+        },
+        &quot;p2&quot;: {
+          &quot;count&quot;: 0,
+          &quot;geomean_speedup&quot;: null,
+          &quot;geomean_gain_pct&quot;: null,
+          &quot;geomean_cycle_reduction_pct&quot;: null
+        },
+        &quot;p3&quot;: {
+          &quot;count&quot;: 0,
+          &quot;geomean_speedup&quot;: null,
+          &quot;geomean_gain_pct&quot;: null,
+          &quot;geomean_cycle_reduction_pct&quot;: null
+        }
+      },
+      &quot;records&quot;: []
+    }
+  }
+}</pre></details><details data-search="GPU-R1a全1000封存 8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/验收结论.json FULL_1000_GPU_R1A_RTLSIM_INDEPENDENTLY_SEALED"><summary><a href="8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/验收结论.json">GPU-R1a全1000封存</a> <code title="6038fb95e188fcb553ff308245efb95a213d3d63b065cd6b9e7c0ed138778ee9">6038fb95e188</code> · FULL_1000_GPU_R1A_RTLSIM_INDEPENDENTLY_SEALED</summary><p class="path">8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/验收结论.json</p><pre>{
+  &quot;status&quot;: &quot;FULL_1000_GPU_R1A_RTLSIM_INDEPENDENTLY_SEALED&quot;,
+  &quot;variant&quot;: &quot;r1a-scalar-hoist&quot;,
+  &quot;records&quot;: 1000,
+  &quot;cases&quot;: 100,
+  &quot;seeds_per_case&quot;: 10,
+  &quot;zero_rtl_change&quot;: true,
+  &quot;exact_numeric_status_selected_primitive_pass&quot;: 1000,
+  &quot;real_DMA_fault_records&quot;: 30,
+  &quot;expected_status_counts&quot;: {
+    &quot;OK&quot;: 770,
+    &quot;BAD_LENGTH&quot;: 20,
+    &quot;NUMERIC_ERROR&quot;: 150,
+    &quot;BUS_ERROR&quot;: 30,
+    &quot;BAD_DESCRIPTOR&quot;: 30
+  },
+  &quot;equal_weight_record_geomean_speedup&quot;: 1.095697,
+  &quot;equal_weight_record_gain_pct&quot;: 9.57,
+  &quot;equal_weight_record_cycle_reduction_pct&quot;: 8.734,
+  &quot;two_level_operator_geomean_speedup&quot;: 1.096073,
+  &quot;two_level_operator_gain_pct&quot;: 9.607,
+  &quot;ok_only_records&quot;: 770,
+  &quot;ok_only_geomean_gain_pct&quot;: 13.048,
+  &quot;ok_only_instruction_ratio&quot;: 0.8507,
+  &quot;ok_only_dma_beats_change_pct&quot;: 9.47,
+  &quot;by_operator&quot;: {
+    &quot;p1&quot;: {
+      &quot;records&quot;: 330,
+      &quot;geomean_speedup&quot;: 1.05078,
+      &quot;geomean_gain_pct&quot;: 5.078,
+      &quot;geomean_cycle_reduction_pct&quot;: 4.833
+    },
+    &quot;p2&quot;: {
+      &quot;records&quot;: 340,
+      &quot;geomean_speedup&quot;: 1.059124,
+      &quot;geomean_gain_pct&quot;: 5.912,
+      &quot;geomean_cycle_reduction_pct&quot;: 5.582
+    },
+    &quot;p3&quot;: {
+      &quot;records&quot;: 330,
+      &quot;geomean_speedup&quot;: 1.183205,
+      &quot;geomean_gain_pct&quot;: 18.32,
+      &quot;geomean_cycle_reduction_pct&quot;: 15.484
+    }
+  },
+  &quot;two_level_by_operator&quot;: {
+    &quot;p1&quot;: {
+      &quot;cases&quot;: 33,
+      &quot;geomean_speedup&quot;: 1.05078,
+      &quot;geomean_gain_pct&quot;: 5.078
+    },
+    &quot;p2&quot;: {
+      &quot;cases&quot;: 34,
+      &quot;geomean_speedup&quot;: 1.059124,
+      &quot;geomean_gain_pct&quot;: 5.912
+    },
+    &quot;p3&quot;: {
+      &quot;cases&quot;: 33,
+      &quot;geomean_speedup&quot;: 1.183205,
+      &quot;geomean_gain_pct&quot;: 18.32
+    }
+  },
+  &quot;regressions_gt_0_count&quot;: 270,
+  &quot;regressions_gt_5_count&quot;: 0,
+  &quot;regressions_gt_5_cases&quot;: [],
+  &quot;max_cycle_regression_pct&quot;: 2.302,
+  &quot;worst_case&quot;: {
+    &quot;ordinal&quot;: 750,
+    &quot;case_id&quot;: &quot;P3-MINI-10&quot;,
+    &quot;seed&quot;: 1,
+    &quot;status&quot;: &quot;OK&quot;,
+    &quot;speedup&quot;: 0.9775
+  },
+  &quot;best_case&quot;: {
+    &quot;ordinal&quot;: 780,
+    &quot;case_id&quot;: &quot;P3-MINI-13&quot;,
+    &quot;seed&quot;: 1,
+    &quot;status&quot;: &quot;OK&quot;,
+    &quot;speedup&quot;: 1.7636
+  },
+  &quot;source_status_sha256&quot;: &quot;a92a8df3474eaeca540d53dc442d3401df63e9f10ceba916e5b4343c174f5f7e&quot;,
+  &quot;bindings&quot;: {
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-opt-r1-simt-p3-20261211/scripts/run_r1_board.py&quot;: &quot;ad7d541af80b9f448d32c5595787463f0c2db47ff8e5aaec4caee8c96defd432&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-opt-r1-simt-p3-20261211/r1a-scalar-hoist/student_mini.cu&quot;: &quot;00cc632eed1ed72e07293cbe4c73be3751b9b2120d53848d7a8ec6fb564d6976&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-opt-r1-simt-p3-20261211/r1a-scalar-hoist/student_mini&quot;: &quot;a249bf4311d388b9326ba2f7f78ab10eceb712260b251da2ef96eb53add2eef9&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU同硬件全1000-20261108/status.json&quot;: &quot;9400f9b593467d197b1c1ae2d354959fd0601882b8a29b95af23b07676628ba5&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU同硬件全1000-20261108/验收结论.json&quot;: &quot;c5ea2ec03a819a1b99239bac201cac617cec30dfdfcebccde2a1d3ae1dadb4db&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/data/golden/vectors.jsonl&quot;: &quot;b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/全100案例双后端-20261104T134332Z/gpu-simx/input-images/bcf2f79f54e3aac5bda5a7b56898600757cbb88cb136f4cd4535852ceaac7e6f/inputs.bin&quot;: &quot;baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU单轮多类计数运行库-20261108/runtime/libvortex.so&quot;: &quot;5ecc049752034fd2f6e3a28953c5965a403941f39f612da30a6c21bfd5c16907&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU单轮多类计数运行库-20261108/runtime/librtlsim.so&quot;: &quot;1a868cd647315fdb9c451db89be4a5b785a8dff13494fc39178893c403ea0fd1&quot;,
+    &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU单轮多类计数运行库-20261108/runtime/libvortex-rtlsim.so&quot;: &quot;9a55437cacc1e60a231dac5da1b9d07a455ba00797f1dd375f372e38642c5b35&quot;
+  },
+  &quot;scope&quot;: &quot;Official locked Vortex librtlsim.so 1000/1000 comparison against sealed baseline GPU同硬件全1000-20261108; zero RTL change. Whole-chip physical signoff and official teacher frozen weights tracked separately.&quot;
+}</pre></details><details data-search="GPU-Nano12题配对 8-本轮实验/GPU-frozen12-timed-pair-20261120/status.json FROZEN12_BASELINE_OPTIMIZED_RTL_AND_TIMING_VERIFIED"><summary><a href="8-本轮实验/GPU-frozen12-timed-pair-20261120/status.json">GPU-Nano12题配对</a> <code title="0b1a0db13bf2342f0ae87bce46b19cc6ded62a821e61eed430cd0a06751f4a2e">0b1a0db13bf2</code> · FROZEN12_BASELINE_OPTIMIZED_RTL_AND_TIMING_VERIFIED</summary><p class="path">8-本轮实验/GPU-frozen12-timed-pair-20261120/status.json</p><pre>{
+  &quot;status&quot;: &quot;FROZEN12_BASELINE_OPTIMIZED_RTL_AND_TIMING_VERIFIED&quot;,
+  &quot;primary_metric&quot;: &quot;sum_of_device_phase_mcycle_to_first_token&quot;,
+  &quot;timing_boundary&quot;: &quot;GPU kernel entry to return summed per token; excludes queue/transfer; host wall from input read to each token separately, simulation wall is not silicon latency&quot;,
+  &quot;clock_reference_hz&quot;: 100000000,
+  &quot;physical_signoff&quot;: false,
+  &quot;formal_promotion&quot;: false,
+  &quot;records&quot;: [
+    {
+      &quot;status&quot;: &quot;RTL_OUTPUT_AND_TIMING_VERIFIED&quot;,
+      &quot;index&quot;: 0,
+      &quot;variant&quot;: &quot;baseline&quot;,
+      &quot;question&quot;: &quot;你好呀&quot;,
+      &quot;identity&quot;: {
+        &quot;image_sha256&quot;: &quot;8f27d85e2e1c9abd62415c42e7e65bdac3d34589de6c91a33a3e7240dd8606c0&quot;,
+        &quot;build_sha256&quot;: &quot;c58cc3ba36378014015cc3ff26522cc66466500885feca25c846e44259ab0d79&quot;,
+        &quot;reference_log_sha256&quot;: &quot;5fd5c168e4b9c02c42d2a2904040052022bdbc0661035904c0fb684f7db44780&quot;,
+        &quot;prompt_count&quot;: 6
+      },
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;ttft_kernel_cycles&quot;: 9386213,
+      &quot;decode_mean_kernel_cycles&quot;: 2422832.6666666665,
+      &quot;session_kernel_cycles&quot;: 16654711,
+      &quot;per_token_cumulative_kernel_cycles&quot;: [
+        9386213,
+        11772449,
+        14195519,
+        16654711
+      ],
+      &quot;host_simulation_cumulative_wall_seconds&quot;: [
+        1178.700440737,
+        1484.239931054,
+        1762.717069094,
+        2030.449305177
+      ],
+      &quot;log_sha256&quot;: &quot;698a7bb7fb755948919a16db982f98e85e093b6ef9e92a46979d1d2d69d22aa3&quot;,
+      &quot;result_sha256&quot;: &quot;b38c0b600e9a5ffbd9a23c0c2331b4d806d429bca0166a1108b4f71b301fa622&quot;,
+      &quot;resources&quot;: {
+        &quot;path&quot;: &quot;/sys/fs/cgroup/routeb-course-qualification&quot;,
+        &quot;observed_epoch&quot;: 1795155288.6645067,
+        &quot;limits&quot;: {
+          &quot;cpu.max&quot;: &quot;200000 100000&quot;,
+          &quot;cpu.stat&quot;: &quot;usage_usec 4309644325\nuser_usec 4284367748\nsystem_usec 25276576\nnice_usec 0\nnr_periods 23129\nnr_throttled 5052\nthrottled_usec 15197042\nnr_bursts 0\nburst_usec 0&quot;,
+          &quot;memory.max&quot;: &quot;8589934592&quot;,
+          &quot;memory.current&quot;: &quot;6351908864&quot;,
+          &quot;memory.peak&quot;: &quot;6476021760&quot;,
+          &quot;memory.events&quot;: &quot;low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0&quot;,
+          &quot;memory.swap.max&quot;: &quot;0&quot;,
+          &quot;memory.swap.current&quot;: &quot;0&quot;,
+          &quot;cgroup.procs&quot;: &quot;408\n411\n493&quot;
+        }
+      }
+    },
+    {
+      &quot;status&quot;: &quot;RTL_OUTPUT_AND_TIMING_VERIFIED&quot;,
+      &quot;index&quot;: 0,
+      &quot;variant&quot;: &quot;optimized&quot;,
+      &quot;question&quot;: &quot;你好呀&quot;,
+      &quot;identity&quot;: {
+        &quot;image_sha256&quot;: &quot;8f27d85e2e1c9abd62415c42e7e65bdac3d34589de6c91a33a3e7240dd8606c0&quot;,
+        &quot;build_sha256&quot;: &quot;f4ed126b7525569aca06e80d9feb02375ffe7905eb4026bb9e7a576231a78854&quot;,
+        &quot;reference_log_sha256&quot;: &quot;5fd5c168e4b9c02c42d2a2904040052022bdbc0661035904c0fb684f7db44780&quot;,
+        &quot;prompt_count&quot;: 6
+      },
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;ttft_kernel_cycles&quot;: 5813338,
+      &quot;decode_mean_kernel_cycles&quot;: 1773141.0,
+      &quot;session_kernel_cycles&quot;: 11132761,
+      &quot;per_token_cumulative_kernel_cycles&quot;: [
+        5813338,
+        7561622,
+        9335867,
+        11132761
+      ],
+      &quot;host_simulation_cumulative_wall_seconds&quot;: [
+        626.39669712,
+        811.187837468,
+        999.062204493,
+        1189.768851598
+      ],
+      &quot;log_sha256&quot;: &quot;5fef1ca4340c8a305c66838c82f79c289b18e8de488c28e4ca4a04a49a757983&quot;,
+      &quot;result_sha256&quot;: &quot;b38c0b600e9a5ffbd9a23c0c2331b4d806d429bca0166a1108b4f71b301fa622&quot;,
+      &quot;resources&quot;: {
+        &quot;path&quot;: &quot;/sys/fs/cgroup/routeb-course-qualification&quot;,
+        &quot;observed_epoch&quot;: 1795156479.0651662,
+        &quot;limits&quot;: {
+          &quot;cpu.max&quot;: &quot;200000 100000&quot;,
+          &quot;cpu.stat&quot;: &quot;usage_usec 6683343384\nuser_usec 6655988591\nsystem_usec 27354793\nnice_usec 0\nnr_periods 35033\nnr_throttled 6576\nthrottled_usec 18008730\nnr_bursts 0\nburst_usec 0&quot;,
+          &quot;memory.max&quot;: &quot;8589934592&quot;,
+          &quot;memory.current&quot;: &quot;6356242432&quot;,
+          &quot;memory.peak&quot;: &quot;6519087104&quot;,
+          &quot;memory.events&quot;: &quot;low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0&quot;,
+          &quot;memory.swap.max&quot;: &quot;0&quot;,
+          &quot;memory.swap.current&quot;: &quot;0&quot;,
+          &quot;cgroup.procs&quot;: &quot;408\n411\n493&quot;
+        }
+      }
+    },
+    {
+      &quot;status&quot;: &quot;RTL_OUTPUT_AND_TIMING_VERIFIED&quot;,
+      &quot;index&quot;: 1,
+      &quot;variant&quot;: &quot;optimized&quot;,
+      &quot;question&quot;: &quot;早上好&quot;,
+      &quot;identity&quot;: {
+        &quot;image_sha256&quot;: &quot;7a231e329ed220b90d6ad8640d825e1a98e7c43de970d160a3ff266eb8861157&quot;,
+        &quot;build_sha256&quot;: &quot;f4ed126b7525569aca06e80d9feb02375ffe7905eb4026bb9e7a576231a78854&quot;,
+        &quot;reference_log_sha256&quot;: &quot;7711ab3a3b55db434e927c84e8afb450e67fdca171f96b27a06592e37017d2ac&quot;,
+        &quot;prompt_count&quot;: 6
+      },
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;ttft_kernel_cycles&quot;: 5804175,
+      &quot;decode_mean_kernel_cycles&quot;: 1772257.3333333333,
+      &quot;session_kernel_cycles&quot;: 11120947,
+      &quot;per_token_cumulative_kernel_cycles&quot;: [
+        5804175,
+        7551550,
+        9325400,
+        11120947
+      ],
+      &quot;host_simulation_cumulative_wall_seconds&quot;: [
+        620.036393874,
+        806.711435779,
+        995.291016322,
+        1188.743094593
+      ],
+      &quot;log_sha256&quot;: &quot;ddfeea81b74a37ed12f545c45cfe8d674f3d3dab1a19b6be88927cf97bed1e59&quot;,
+      &quot;result_sha256&quot;: &quot;4e68c1ca9f0f682c3f4438d6bee5f2b8c2fb294edd916ec0084ea51080a6bd31&quot;,
+      &quot;resources&quot;: {
+        &quot;path&quot;: &quot;/sys/fs/cgroup/routeb-course-qualification&quot;,
+        &quot;observed_epoch&quot;: 1795157668.4484408,
+        &quot;limits&quot;: {
+          &quot;cpu.max&quot;: &quot;200000 100000&quot;,
+          &quot;cpu.stat&quot;: &quot;usage_usec 9055455144\nuser_usec 9026225019\nsystem_usec 29230124\nnice_usec 0\nnr_periods 46927\nnr_throttled 7859\nthrottled_usec 20407865\nnr_bursts 0\nburst_usec 0&quot;,
+          &quot;memory.max&quot;: &quot;8589934592&quot;,
+          &quot;memory.current&quot;: &quot;6356455424&quot;,
+          &quot;memory.peak&quot;: &quot;6519087104&quot;,
+          &quot;memory.events&quot;: &quot;low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0&quot;,
+          &quot;memory.swap.max&quot;: &quot;0&quot;,
+          &quot;memory.swap.current&quot;: &quot;0&quot;,
+          &quot;cgroup.procs&quot;: &quot;408\n411\n493&quot;
+        }
+      }
+    },
+    {
+      &quot;status&quot;: &quot;RTL_OUTPUT_AND_TIMING_VERIFIED&quot;,
+      &quot;index&quot;: 1,
+      &quot;variant&quot;: &quot;baseline&quot;,
+      &quot;question&quot;: &quot;早上好&quot;,
+      &quot;identity&quot;: {
+        &quot;image_sha256&quot;: &quot;7a231e329ed220b90d6ad8640d825e1a98e7c43de970d160a3ff266eb8861157&quot;,
+        &quot;build_sha256&quot;: &quot;c58cc3ba36378014015cc3ff26522cc66466500885feca25c846e44259ab0d79&quot;,
+        &quot;reference_log_sha256&quot;: &quot;7711ab3a3b55db434e927c84e8afb450e67fdca171f96b27a06592e37017d2ac&quot;,
+        &quot;prompt_count&quot;: 6
+      },
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;ttft_kernel_cycles&quot;: 9381884,
+      &quot;decode_mean_kernel_cycles&quot;: 2421531.6666666665,
+      &quot;session_kernel_cycles&quot;: 16646479,
+      &quot;per_token_cumulative_kernel_cycles&quot;: [
+        9381884,
+        11765068,
+        14187646,
+        16646479
+      ],
+      &quot;host_simulation_cumulative_wall_seconds&quot;: [
+        944.867360841,
+        1183.528872738,
+        1426.779041732,
+        1681.890369973
+      ],
+      &quot;log_sha256&quot;: &quot;b692eceb7ff530c6ef5fc8664a56e53974eae33f1a6396ba09e95545af564233&quot;,
+      &quot;result_sha256&quot;: &quot;4e68c1ca9f0f682c3f4438d6bee5f2b8c2fb294edd916ec0084ea51080a6bd31&quot;,
+      &quot;resources&quot;: {
+        &quot;path&quot;: &quot;/sys/fs/cgroup/routeb-course-qualification&quot;,
+        &quot;observed_epoch&quot;: 1795159350.9246213,
+        &quot;limits&quot;: {
+          &quot;cpu.max&quot;: &quot;200000 100000&quot;,
+          &quot;cpu.stat&quot;: &quot;usage_usec 12412705738\nuser_usec 12381533545\nsystem_usec 31172192\nnice_usec 0\nnr_periods 63752\nnr_throttled 9543\nthrottled_usec 23468986\nnr_bursts 0\nburst_usec 0&quot;,
+          &quot;memory.max&quot;: &quot;8589934592&quot;,
+          &quot;memory.current&quot;: &quot;6355976192&quot;,
+          &quot;memory.peak&quot;: &quot;6519087104&quot;,
+          &quot;memory.events&quot;: &quot;low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0&quot;,
+          &quot;memory.swap.max&quot;: &quot;0&quot;,
+          &quot;memory.swap.current&quot;: &quot;0&quot;,
+          &quot;cgroup.procs&quot;: &quot;408\n411\n493&quot;
+        }
+      }
+    },
+    {
+      &quot;status&quot;: &quot;RTL_OUTPUT_AND_TIMING_VERIFIED&quot;,
+      &quot;index&quot;: 2,
+      &quot;variant&quot;: &quot;baseline&quot;,
+      &quot;question&quot;: &quot;嗨&quot;,
+      &quot;identity&quot;: {
+        &quot;image_sha256&quot;: &quot;916941cb2e26280e30be46a82e9769bdd68fa7a44d641171ee16af2da3b34fda&quot;,
+        &quot;build_sha256&quot;: &quot;c58cc3ba36378014015cc3ff26522cc66466500885feca25c846e44259ab0d79&quot;,
+        &quot;reference_log_sha256&quot;: &quot;ff992051ca42e657df99a72b6ab7d31ee63b5d44ffc4b8f7beb9152edd463313&quot;,
+        &quot;prompt_count&quot;: 4
+      },
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;ttft_kernel_cycles&quot;: 6434615,
+      &quot;decode_mean_kernel_cycles&quot;: 2340751.0,
+      &quot;session_kernel_cycles&quot;: 13456868,
+      &quot;per_token_cumulative_kernel_cycles&quot;: [
+        6434615,
+        8741762,
+        11085747,
+        13456868
+      ],
+      &quot;host_simulation_cumulative_wall_seconds&quot;: [
+        667.64896193,
+        905.811278214,
+        1147.019734054,
+        1393.022845834
+      ],
+      &quot;log_sha256&quot;: &quot;8b70856de64a5f168496ac14c2173862f76b42732b4d71839ae3edb60877f13a&quot;,
+      &quot;result_sha256&quot;: &quot;6c9df4475d4f374cc1735ebe2700565aeb3231a6d22a9827281c27fda333804e&quot;,
+      &quot;resources&quot;: {
+        &quot;path&quot;: &quot;/sys/fs/cgroup/routeb-course-qualification&quot;,
+        &quot;observed_epoch&quot;: 1795160744.4111385,
+        &quot;limits&quot;: {
+          &quot;cpu.max&quot;: &quot;200000 100000&quot;,
+          &quot;cpu.stat&quot;: &quot;usage_usec 15192742584\nuser_usec 15158265622\nsystem_usec 34476961\nnice_usec 0\nnr_periods 77687\nnr_throttled 11007\nthrottled_usec 26711883\nnr_bursts 0\nburst_usec 0&quot;,
+          &quot;memory.max&quot;: &quot;8589934592&quot;,
+          &quot;memory.current&quot;: &quot;6356234240&quot;,
+          &quot;memory.peak&quot;: &quot;6522994688&quot;,
+          &quot;memory.events&quot;: &quot;low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0&quot;,
+          &quot;memory.swap.max&quot;: &quot;0&quot;,
+          &quot;memory.swap.current&quot;: &quot;0&quot;,
+          &quot;cgroup.procs&quot;: &quot;408\n411\n493&quot;
+        }
+      }
+    },
+    {
+      &quot;status&quot;: &quot;RTL_OUTPUT_AND_TIMING_VERIFIED&quot;,
+      &quot;index&quot;: 2,
+      &quot;variant&quot;: &quot;optimized&quot;,
+      &quot;question&quot;: &quot;嗨&quot;,
+      &quot;identity&quot;: {
+        &quot;image_sha256&quot;: &quot;916941cb2e26280e30be46a82e9769bdd68fa7a44d641171ee16af2da3b34fda&quot;,
+        &quot;build_sha256&quot;: &quot;f4ed126b7525569aca06e80d9feb02375ffe7905eb4026bb9e7a576231a78854&quot;,
+        &quot;reference_log_sha256&quot;: &quot;ff992051ca42e657df99a72b6ab7d31ee63b5d44ffc4b8f7beb9152edd463313&quot;,
+        &quot;prompt_count&quot;: 4
+      },
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;ttft_kernel_cycles&quot;: 4069999,
+      &quot;decode_mean_kernel_cycles&quot;: 1719313.6666666667,
+      &quot;session_kernel_cycles&quot;: 9227940,
+      &quot;per_token_cumulative_kernel_cycles&quot;: [
+        4069999,
+        5766390,
+        7487892,
+        9227940
+      ],
+      &quot;host_simulation_cumulative_wall_seconds&quot;: [
+        456.521718869,
+        636.716811658,
+        819.574659005,
+        1003.046782675
+      ],
+      &quot;log_sha256&quot;: &quot;837bb1f80d5a08ceea67df06294e86268cfd2c71577da5d4985e51a2d13b4221&quot;,
+      &quot;result_sha256&quot;: &quot;6c9df4475d4f374cc1735ebe2700565aeb3231a6d22a9827281c27fda333804e&quot;,
+      &quot;resources&quot;: {
+        &quot;path&quot;: &quot;/sys/fs/cgroup/routeb-course-qualification&quot;,
+        &quot;observed_epoch&quot;: 1795161747.865042,
+        &quot;limits&quot;: {
+          &quot;cpu.max&quot;: &quot;200000 100000&quot;,
+          &quot;cpu.stat&quot;: &quot;usage_usec 17194386227\nuser_usec 17158332849\nsystem_usec 36053378\nnice_usec 0\nnr_periods 87721\nnr_throttled 12085\nthrottled_usec 28686891\nnr_bursts 0\nburst_usec 0&quot;,
+          &quot;memory.max&quot;: &quot;8589934592&quot;,
+          &quot;memory.current&quot;: &quot;6355066880&quot;,
+          &quot;memory.peak&quot;: &quot;6522994688&quot;,
+          &quot;memory.events&quot;: &quot;low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0&quot;,
+          &quot;memory.swap.max&quot;: &quot;0&quot;,
+          &quot;memory.swap.current&quot;: &quot;0&quot;,
+          &quot;cgroup.procs&quot;: &quot;408\n411\n493&quot;
+        }
+      }
+    },
+    {
+      &quot;status&quot;: &quot;RTL_OUTPUT_AND_TIMING_VERIFIED&quot;,
+      &quot;index&quot;: 3,
+      &quot;variant&quot;: &quot;optimized&quot;,
+      &quot;question&quot;: &quot;你叫什么&quot;,
+      &quot;identity&quot;: {
+        &quot;image_sha256&quot;: &quot;4db433925cc2ba45974dbe54b5332d55754b96b2740051b0e9b642685c72dd78&quot;,
+        &quot;build_sha256&quot;: &quot;f4ed126b7525569aca06e80d9feb02375ffe7905eb4026bb9e7a576231a78854&quot;,
+        &quot;reference_log_sha256&quot;: &quot;3c335ebe15810dfb90282678d47c11fb5c8270a526467f856d60739529f18d36&quot;,
+        &quot;prompt_coun</pre></details><details data-search="GPU-Nano12题封存 8-本轮实验/GPU-frozen12-timed-pair-20261120/验收结论-12对-20261212.json GPU_FROZEN12_ALL_12_PAIRS_RTLSIM_INDEPENDENTLY_SEALED"><summary><a href="8-本轮实验/GPU-frozen12-timed-pair-20261120/验收结论-12对-20261212.json">GPU-Nano12题封存</a> <code title="4dc98b0fc67a7f345b43946584a511d641fa0a0f5110af500201366c7a2bdb9f">4dc98b0fc67a</code> · GPU_FROZEN12_ALL_12_PAIRS_RTLSIM_INDEPENDENTLY_SEALED</summary><p class="path">8-本轮实验/GPU-frozen12-timed-pair-20261120/验收结论-12对-20261212.json</p><pre>{
+  &quot;status&quot;: &quot;GPU_FROZEN12_ALL_12_PAIRS_RTLSIM_INDEPENDENTLY_SEALED&quot;,
+  &quot;source_status_json_sha256&quot;: &quot;0b1a0db13bf2342f0ae87bce46b19cc6ded62a821e61eed430cd0a06751f4a2e&quot;,
+  &quot;verified_runs&quot;: 24,
+  &quot;verified_pairs&quot;: 12,
+  &quot;verified_artifact_files&quot;: 48,
+  &quot;bit_exact_pairs&quot;: 12,
+  &quot;clock_reference_hz&quot;: 100000000,
+  &quot;primary_metric&quot;: &quot;sum_of_device_phase_mcycle_to_first_token&quot;,
+  &quot;timing_boundary&quot;: &quot;GPU kernel entry to return summed per token; excludes queue/transfer; host wall from input read to each token separately, simulation wall is not silicon latency&quot;,
+  &quot;baseline_build_sha256&quot;: &quot;c58cc3ba36378014015cc3ff26522cc66466500885feca25c846e44259ab0d79&quot;,
+  &quot;optimized_build_sha256&quot;: &quot;f4ed126b7525569aca06e80d9feb02375ffe7905eb4026bb9e7a576231a78854&quot;,
+  &quot;total_output_tokens_incl_eos&quot;: 81,
+  &quot;total_output_tokens_excl_eos&quot;: 69,
+  &quot;total_decode_steps&quot;: 69,
+  &quot;geomean_summary&quot;: {
+    &quot;ttft_cycle_reduction_pct&quot;: 38.7024,
+    &quot;ttft_speedup&quot;: 1.631385,
+    &quot;ttft_gain_pct&quot;: 63.1385,
+    &quot;tpot_cycle_reduction_pct&quot;: 27.168,
+    &quot;tpot_speedup&quot;: 1.373022,
+    &quot;tpot_gain_pct&quot;: 37.3022,
+    &quot;e2e_cycle_reduction_pct&quot;: 32.6237,
+    &quot;e2e_speedup&quot;: 1.484202,
+    &quot;e2e_gain_pct&quot;: 48.4202
+  },
+  &quot;range_summary&quot;: {
+    &quot;ttft_reduction_pct_min&quot;: 36.7484,
+    &quot;ttft_reduction_pct_max&quot;: 39.6853,
+    &quot;tpot_reduction_pct_min&quot;: 26.5486,
+    &quot;tpot_reduction_pct_max&quot;: 27.7139,
+    &quot;e2e_reduction_pct_min&quot;: 31.4258,
+    &quot;e2e_reduction_pct_max&quot;: 34.582
+  },
+  &quot;aggregate_throughput_100mhz&quot;: {
+    &quot;total_baseline_e2e_cycles&quot;: 324120926,
+    &quot;total_optimized_e2e_cycles&quot;: 218723070,
+    &quot;total_e2e_cycle_reduction_pct&quot;: 32.5181,
+    &quot;baseline_tok_per_s_incl_eos&quot;: 24.9907,
+    &quot;optimized_tok_per_s_incl_eos&quot;: 37.0331
+  },
+  &quot;rubric_threshold_check&quot;: {
+    &quot;nanochat_full_mark_threshold_pct&quot;: 2.0,
+    &quot;ttft_clears_full_mark&quot;: true,
+    &quot;tpot_clears_full_mark&quot;: true,
+    &quot;e2e_clears_full_mark&quot;: true,
+    &quot;whole_chip_physical_signoff&quot;: false,
+    &quot;formal_promotion&quot;: false
+  },
+  &quot;pairs&quot;: [
+    {
+      &quot;index&quot;: 0,
+      &quot;question&quot;: &quot;你好呀&quot;,
+      &quot;input_tokens&quot;: 6,
+      &quot;output_tokens_incl_eos&quot;: 4,
+      &quot;output_tokens_excl_eos&quot;: 3,
+      &quot;ends_with_eos&quot;: true,
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;bit_exact_match&quot;: true,
+      &quot;result_sha256&quot;: &quot;b38c0b600e9a5ffbd9a23c0c2331b4d806d429bca0166a1108b4f71b301fa622&quot;,
+      &quot;baseline_log_sha256&quot;: &quot;698a7bb7fb755948919a16db982f98e85e093b6ef9e92a46979d1d2d69d22aa3&quot;,
+      &quot;optimized_log_sha256&quot;: &quot;5fef1ca4340c8a305c66838c82f79c289b18e8de488c28e4ca4a04a49a757983&quot;,
+      &quot;baseline&quot;: {
+        &quot;ttft_cycles&quot;: 9386213,
+        &quot;ttft_ms_100mhz&quot;: 93.8621,
+        &quot;tpot_cycles&quot;: 2422832.667,
+        &quot;tpot_ms_100mhz&quot;: 24.2283,
+        &quot;e2e_cycles&quot;: 16654711,
+        &quot;e2e_ms_100mhz&quot;: 166.5471,
+        &quot;itl_mean_cycles&quot;: 2422832.667,
+        &quot;itl_median_cycles&quot;: 2423070,
+        &quot;itl_max_cycles&quot;: 2459192,
+        &quot;throughput_tok_per_s_100mhz&quot;: 24.0172,
+        &quot;decode_tok_per_s_100mhz&quot;: 41.274,
+        &quot;host_sim_wall_s&quot;: 2030.449
+      },
+      &quot;optimized&quot;: {
+        &quot;ttft_cycles&quot;: 5813338,
+        &quot;ttft_ms_100mhz&quot;: 58.1334,
+        &quot;tpot_cycles&quot;: 1773141.0,
+        &quot;tpot_ms_100mhz&quot;: 17.7314,
+        &quot;e2e_cycles&quot;: 11132761,
+        &quot;e2e_ms_100mhz&quot;: 111.3276,
+        &quot;itl_mean_cycles&quot;: 1773141,
+        &quot;itl_median_cycles&quot;: 1774245,
+        &quot;itl_max_cycles&quot;: 1796894,
+        &quot;throughput_tok_per_s_100mhz&quot;: 35.93,
+        &quot;decode_tok_per_s_100mhz&quot;: 56.3971,
+        &quot;host_sim_wall_s&quot;: 1189.769
+      },
+      &quot;reduction_pct&quot;: {
+        &quot;ttft&quot;: 38.0651,
+        &quot;tpot&quot;: 26.8154,
+        &quot;e2e&quot;: 33.1555
+      },
+      &quot;speedup&quot;: {
+        &quot;ttft&quot;: 1.6146,
+        &quot;tpot&quot;: 1.366407,
+        &quot;e2e&quot;: 1.496009
+      }
+    },
+    {
+      &quot;index&quot;: 1,
+      &quot;question&quot;: &quot;早上好&quot;,
+      &quot;input_tokens&quot;: 6,
+      &quot;output_tokens_incl_eos&quot;: 4,
+      &quot;output_tokens_excl_eos&quot;: 3,
+      &quot;ends_with_eos&quot;: true,
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;bit_exact_match&quot;: true,
+      &quot;result_sha256&quot;: &quot;4e68c1ca9f0f682c3f4438d6bee5f2b8c2fb294edd916ec0084ea51080a6bd31&quot;,
+      &quot;baseline_log_sha256&quot;: &quot;b692eceb7ff530c6ef5fc8664a56e53974eae33f1a6396ba09e95545af564233&quot;,
+      &quot;optimized_log_sha256&quot;: &quot;ddfeea81b74a37ed12f545c45cfe8d674f3d3dab1a19b6be88927cf97bed1e59&quot;,
+      &quot;baseline&quot;: {
+        &quot;ttft_cycles&quot;: 9381884,
+        &quot;ttft_ms_100mhz&quot;: 93.8188,
+        &quot;tpot_cycles&quot;: 2421531.667,
+        &quot;tpot_ms_100mhz&quot;: 24.2153,
+        &quot;e2e_cycles&quot;: 16646479,
+        &quot;e2e_ms_100mhz&quot;: 166.4648,
+        &quot;itl_mean_cycles&quot;: 2421531.667,
+        &quot;itl_median_cycles&quot;: 2422578,
+        &quot;itl_max_cycles&quot;: 2458833,
+        &quot;throughput_tok_per_s_100mhz&quot;: 24.0291,
+        &quot;decode_tok_per_s_100mhz&quot;: 41.2962,
+        &quot;host_sim_wall_s&quot;: 1681.89
+      },
+      &quot;optimized&quot;: {
+        &quot;ttft_cycles&quot;: 5804175,
+        &quot;ttft_ms_100mhz&quot;: 58.0418,
+        &quot;tpot_cycles&quot;: 1772257.333,
+        &quot;tpot_ms_100mhz&quot;: 17.7226,
+        &quot;e2e_cycles&quot;: 11120947,
+        &quot;e2e_ms_100mhz&quot;: 111.2095,
+        &quot;itl_mean_cycles&quot;: 1772257.333,
+        &quot;itl_median_cycles&quot;: 1773850,
+        &quot;itl_max_cycles&quot;: 1795547,
+        &quot;throughput_tok_per_s_100mhz&quot;: 35.9682,
+        &quot;decode_tok_per_s_100mhz&quot;: 56.4252,
+        &quot;host_sim_wall_s&quot;: 1188.743
+      },
+      &quot;reduction_pct&quot;: {
+        &quot;ttft&quot;: 38.1342,
+        &quot;tpot&quot;: 26.8125,
+        &quot;e2e&quot;: 33.1934
+      },
+      &quot;speedup&quot;: {
+        &quot;ttft&quot;: 1.616403,
+        &quot;tpot&quot;: 1.366354,
+        &quot;e2e&quot;: 1.496858
+      }
+    },
+    {
+      &quot;index&quot;: 2,
+      &quot;question&quot;: &quot;嗨&quot;,
+      &quot;input_tokens&quot;: 4,
+      &quot;output_tokens_incl_eos&quot;: 4,
+      &quot;output_tokens_excl_eos&quot;: 3,
+      &quot;ends_with_eos&quot;: true,
+      &quot;tokens&quot;: [
+        23,
+        52,
+        109,
+        4
+      ],
+      &quot;bit_exact_match&quot;: true,
+      &quot;result_sha256&quot;: &quot;6c9df4475d4f374cc1735ebe2700565aeb3231a6d22a9827281c27fda333804e&quot;,
+      &quot;baseline_log_sha256&quot;: &quot;8b70856de64a5f168496ac14c2173862f76b42732b4d71839ae3edb60877f13a&quot;,
+      &quot;optimized_log_sha256&quot;: &quot;837bb1f80d5a08ceea67df06294e86268cfd2c71577da5d4985e51a2d13b4221&quot;,
+      &quot;baseline&quot;: {
+        &quot;ttft_cycles&quot;: 6434615,
+        &quot;ttft_ms_100mhz&quot;: 64.3462,
+        &quot;tpot_cycles&quot;: 2340751.0,
+        &quot;tpot_ms_100mhz&quot;: 23.4075,
+        &quot;e2e_cycles&quot;: 13456868,
+        &quot;e2e_ms_100mhz&quot;: 134.5687,
+        &quot;itl_mean_cycles&quot;: 2340751,
+        &quot;itl_median_cycles&quot;: 2343985,
+        &quot;itl_max_cycles&quot;: 2371121,
+        &quot;throughput_tok_per_s_100mhz&quot;: 29.7246,
+        &quot;decode_tok_per_s_100mhz&quot;: 42.7213,
+        &quot;host_sim_wall_s&quot;: 1393.023
+      },
+      &quot;optimized&quot;: {
+        &quot;ttft_cycles&quot;: 4069999,
+        &quot;ttft_ms_100mhz&quot;: 40.7,
+        &quot;tpot_cycles&quot;: 1719313.667,
+        &quot;tpot_ms_100mhz&quot;: 17.1931,
+        &quot;e2e_cycles&quot;: 9227940,
+        &quot;e2e_ms_100mhz&quot;: 92.2794,
+        &quot;itl_mean_cycles&quot;: 1719313.667,
+        &quot;itl_median_cycles&quot;: 1721502,
+        &quot;itl_max_cycles&quot;: 1740048,
+        &quot;throughput_tok_per_s_100mhz&quot;: 43.3466,
+        &quot;decode_tok_per_s_100mhz&quot;: 58.1627,
+        &quot;host_sim_wall_s&quot;: 1003.047
+      },
+      &quot;reduction_pct&quot;: {
+        &quot;ttft&quot;: 36.7484,
+        &quot;tpot&quot;: 26.5486,
+        &quot;e2e&quot;: 31.4258
+      },
+      &quot;speedup&quot;: {
+        &quot;ttft&quot;: 1.580987,
+        &quot;tpot&quot;: 1.361445,
+        &quot;e2e&quot;: 1.458274
+      }
+    },
+    {
+      &quot;index&quot;: 3,
+      &quot;question&quot;: &quot;你叫什么&quot;,
+      &quot;input_tokens&quot;: 7,
+      &quot;output_tokens_incl_eos&quot;: 7,
+      &quot;output_tokens_excl_eos&quot;: 6,
+      &quot;ends_with_eos&quot;: true,
+      &quot;tokens&quot;: [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      &quot;bit_exact_match&quot;: true,
+      &quot;result_sha256&quot;: &quot;5e8859c531e6c755ab9986fb2ffe4a8e86f08e69b089f881bc5613a5ea371741&quot;,
+      &quot;baseline_log_sha256&quot;: &quot;d2da18f492d5e501cc9fc68c56ede4cbb3d1e17f67a45267650a0da5fe4b370a&quot;,
+      &quot;optimized_log_sha256&quot;: &quot;67187edcc32fe02eb1481e675d8b994690f4eb5272c702e2690709de1deef585&quot;,
+      &quot;baseline&quot;: {
+        &quot;ttft_cycles&quot;: 10872116,
+        &quot;ttft_ms_100mhz&quot;: 108.7212,
+        &quot;tpot_cycles&quot;: 2511123.333,
+        &quot;tpot_ms_100mhz&quot;: 25.1112,
+        &quot;e2e_cycles&quot;: 25938856,
+        &quot;e2e_ms_100mhz&quot;: 259.3886,
+        &quot;itl_mean_cycles&quot;: 2511123.333,
+        &quot;itl_median_cycles&quot;: 2508542.5,
+        &quot;itl_max_cycles&quot;: 2605167,
+        &quot;throughput_tok_per_s_100mhz&quot;: 26.9865,
+        &quot;decode_tok_per_s_100mhz&quot;: 39.8228,
+        &quot;host_sim_wall_s&quot;: 2572.885
+      },
+      &quot;optimized&quot;: {
+        &quot;ttft_cycles&quot;: 6683614,
+        &quot;ttft_ms_100mhz&quot;: 66.8361,
+        &quot;tpot_cycles&quot;: 1830249.833,
+        &quot;tpot_ms_100mhz&quot;: 18.3025,
+        &quot;e2e_cycles&quot;: 17665113,
+        &quot;e2e_ms_100mhz&quot;: 176.6511,
+        &quot;itl_mean_cycles&quot;: 1830249.833,
+        &quot;itl_median_cycles&quot;: 1828583.0,
+        &quot;itl_max_cycles&quot;: 1892150,
+        &quot;throughput_tok_per_s_100mhz&quot;: 39.6261,
+        &quot;decode_tok_per_s_100mhz&quot;: 54.6373,
+        &quot;host_sim_wall_s&quot;: 1837.74
+      },
+      &quot;reduction_pct&quot;: {
+        &quot;ttft&quot;: 38.5252,
+        &quot;tpot&quot;: 27.1143,
+        &quot;e2e&quot;: 31.8971
+      },
+      &quot;speedup&quot;: {
+        &quot;ttft&quot;: 1.626682,
+        &quot;tpot&quot;: 1.372011,
+        &quot;e2e&quot;: 1.468366
+      }
+    },
+    {
+      &quot;index&quot;: 4,
+      &quot;question&quot;: &quot;你是谁呀&quot;,
+      &quot;input_tokens&quot;: 7,
+      &quot;output_tokens_incl_eos&quot;: 7,
+      &quot;output_tokens_excl_eos&quot;: 6,
+      &quot;ends_with_eos&quot;: true,
+      &quot;tokens&quot;: [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      &quot;bit_exact_match&quot;: true,
+      &quot;result_sha256&quot;: &quot;7fd7e710fa1ab8fc5f691191b3bcefa9b22166cdb30cece7eb789ab02aac8dcb&quot;,
+      &quot;baseline_log_sha256&quot;: &quot;4b5fcfeec98c2a4e84e224bd51aa726f24f307b5b804af8d75f29314b58eaf72&quot;,
+      &quot;optimized_log_sha256&quot;: &quot;26f08af2a9b4ba58066aa27407563fce12c92a8621446504b08fb1f174ff1cd8&quot;,
+      &quot;baseline&quot;: {
+        &quot;ttft_cycles&quot;: 10860861,
+        &quot;ttft_ms_100mhz&quot;: 108.6086,
+        &quot;tpot_cycles&quot;: 2510553.5,
+        &quot;tpot_ms_100mhz&quot;: 25.1055,
+        &quot;e2e_cycles&quot;: 25924182,
+        &quot;e2e_ms_100mhz&quot;: 259.2418,
+        &quot;itl_mean_cycles&quot;: 2510553.5,
+        &quot;itl_median_cycles&quot;: 2508831.5,
+        &quot;itl_max_cycles&quot;: 2603989,
+        &quot;throughput_tok_per_s_100mhz&quot;: 27.0018,
+        &quot;decode_tok_per_s_100mhz&quot;: 39.8319,
+        &quot;host_sim_wall_s&quot;: 2619.736
+      },
+      &quot;optimized&quot;: {
+        &quot;ttft_cycles&quot;: 6673993,
+        &quot;ttft_ms_100mhz&quot;: 66.7399,
+        &quot;tpot_cycles&quot;: 1830644.667,
+        &quot;tpot_ms_100mhz&quot;: 18.3064,
+        &quot;e2e_cycles&quot;: 17657861,
+        &quot;e2e_ms_100mhz&quot;: 176.5786,
+        &quot;itl_mean_cycles&quot;: 1830644.667,
+        &quot;itl_median_cycles&quot;: 1830195.0,
+        &quot;itl_max_cycles&quot;: 1892808,
+        &quot;throughput_tok_per_s_100mhz&quot;: 39.6424,
+        &quot;decode_tok_per_s_100mhz&quot;: 54.6256,
+        &quot;host_sim_wall_s&quot;: 2465.443
+      },
+      &quot;reduction_pct&quot;: {
+        &quot;ttft&quot;: 38.5501,
+        &quot;tpot&quot;: 27.082,
+        &quot;e2e&quot;: 31.8865
+      },
+      &quot;speedup&quot;: {
+        &quot;ttft&quot;: 1.627341,
+        &quot;tpot&quot;: 1.371404,
+        &quot;e2e&quot;: 1.468138
+      }
+    },
+    {
+      &quot;index&quot;: 5,
+      &quot;question&quot;: &quot;介绍自己&quot;,
+      &quot;input_tokens&quot;: 7,
+      &quot;output_tokens_incl_eos&quot;: 7,
+      &quot;output_tokens_excl_eos&quot;: 6,
+      &quot;ends_with_eos&quot;: true,
+      &quot;tokens&quot;: [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      &quot;bit_exact_match&quot;: true,
+      &quot;result_sha256&quot;: &quot;b6cc800824d84210845fb11b8d23619cc8ff5fe994dcba8dbd21fb505a769250&quot;,
+      &quot;baseline_log_sha256&quot;: &quot;e42aec9843faf21254ae804deb4c9225a569b65758fb9fd26dcf4b1508ac6e8d&quot;,
+      &quot;optimized_log_sha256&quot;: &quot;f15bf7eea4986f78e86a9a487053b81eb4cb0adcc442eb3fdbdd7a5c4788a908&quot;,
+      &quot;baseline&quot;: {
+        &quot;ttft_cycles&quot;: 10860582,
+        &quot;ttft_ms_100mhz&quot;: 108.6058,
+        &quot;tpot_cycles&quot;: 2511875.333,
+        &quot;tpot_ms_100mhz&quot;: 25.1188,
+        &quot;e2e_cycles&quot;: 25931834,
+        &quot;e2e_ms_100mhz&quot;: 259.3183,
+        &quot;itl_mean_cycles&quot;: 2511875.333,
+        &quot;itl_median_cycles&quot;: 2510136.5,
+        &quot;itl_max_cycles&quot;: 2604754,
+        &quot;throughput_tok_per_s_100mhz&quot;: 26.9938,
+        &quot;decode_tok_per_s_100mhz&quot;: 39.8109,
+        &quot;host_sim_wall_s&quot;: 2697.408
+      },
+      &quot;optimized&quot;: {
+        &quot;ttft_cycles&quot;: 6673222,
+        &quot;ttft_ms_100mhz&quot;: 66.7322,
+        &quot;tpot_cycles&quot;: 1831315.0,
+        &quot;tpot_ms_100mhz&quot;: 18.3132,
+        &quot;e2e_cycles&quot;: 17661112,
+        &quot;e2e_ms_100mhz&quot;: 176.6111,
+        &quot;itl_mean_</pre></details><details data-search="根号5三后端对比 10-NewMax归档-20261211/03-算子实验数据/根号5问答-优化版对比.json "><summary><a href="10-NewMax归档-20261211/03-算子实验数据/根号5问答-优化版对比.json">根号5三后端对比</a> <code title="f9a742b8242ab828924139f49b7e1cb99382ee1f1cd43bba118a5b66484d7f04">f9a742b8242a</code> · 详见原记录</summary><p class="path">10-NewMax归档-20261211/03-算子实验数据/根号5问答-优化版对比.json</p><pre>{
+  &quot;question&quot;: &quot;根号5等于几&quot;,
+  &quot;golden_tokens&quot;: [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  &quot;golden_text&quot;: &quot;我无法获知实时天气。&quot;,
+  &quot;cpu_baseline&quot;: {
+    &quot;variant&quot;: &quot;baseline&quot;,
+    &quot;requested_variant&quot;: &quot;baseline&quot;,
+    &quot;status&quot;: &quot;TRANSCRIPTS_COLLECTED&quot;,
+    &quot;question&quot;: &quot;根号5等于几&quot;,
+    &quot;tokens&quot;: [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    &quot;token_match&quot;: true,
+    &quot;ttft_cycles&quot;: 3860817,
+    &quot;per_token_decode_cycles&quot;: 906823.2,
+    &quot;session_cycles&quot;: 12929278,
+    &quot;decode_intervals_cycles&quot;: [
+      794856,
+      819632,
+      842406,
+      864392,
+      894146,
+      917669,
+      944796,
+      971998,
+      996779,
+      1021558
+    ],
+    &quot;operator_cycles&quot;: {
+      &quot;1&quot;: 294138,
+      &quot;2&quot;: 1051112,
+      &quot;3&quot;: 1849772
+    },
+    &quot;token_and_metrics_validation&quot;: &quot;PASS&quot;,
+    &quot;checkpoint_sha256&quot;: &quot;809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74&quot;,
+    &quot;baseline_sha256&quot;: &quot;3d45d0a4587ebcc0489f97835dd874781648d9c4561bbe0e044ad8e197cbd1e6&quot;,
+    &quot;candidate_sha256&quot;: &quot;3d45d0a4587ebcc0489f97835dd874781648d9c4561bbe0e044ad8e197cbd1e6&quot;,
+    &quot;formal_baseline&quot;: false,
+    &quot;out&quot;: &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/nano-baseline-1796907891926239022&quot;,
+    &quot;complete&quot;: true,
+    &quot;runs_count&quot;: 1
+  },
+  &quot;cpu_optimized&quot;: {
+    &quot;variant&quot;: &quot;combined&quot;,
+    &quot;requested_variant&quot;: &quot;combined&quot;,
+    &quot;status&quot;: &quot;TRANSCRIPTS_COLLECTED&quot;,
+    &quot;question&quot;: &quot;根号5等于几&quot;,
+    &quot;tokens&quot;: [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    &quot;token_match&quot;: true,
+    &quot;ttft_cycles&quot;: 3827601,
+    &quot;per_token_decode_cycles&quot;: 879002.1,
+    &quot;session_cycles&quot;: 12617851,
+    &quot;decode_intervals_cycles&quot;: [
+      780382,
+      801289,
+      821099,
+      839472,
+      867545,
+      887831,
+      912770,
+      937883,
+      959675,
+      982075
+    ],
+    &quot;operator_cycles&quot;: {
+      &quot;1&quot;: 206577,
+      &quot;2&quot;: 477248,
+      &quot;3&quot;: 1682196
+    },
+    &quot;token_and_metrics_validation&quot;: &quot;PASS&quot;,
+    &quot;checkpoint_sha256&quot;: &quot;809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74&quot;,
+    &quot;baseline_sha256&quot;: &quot;3d45d0a4587ebcc0489f97835dd874781648d9c4561bbe0e044ad8e197cbd1e6&quot;,
+    &quot;candidate_sha256&quot;: &quot;c6839a596d090db206fa4520e2877079d83dd23c69ceb33602c1d561316f7f4e&quot;,
+    &quot;formal_baseline&quot;: false,
+    &quot;out&quot;: &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/nano-combined-1796909635703143584&quot;,
+    &quot;complete&quot;: true,
+    &quot;runs_count&quot;: 1
+  },
+  &quot;gpu_baseline&quot;: {
+    &quot;tokens&quot;: [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    &quot;token_count&quot;: 11,
+    &quot;token_match_prefix&quot;: true,
+    &quot;token_match_full&quot;: true,
+    &quot;prefill_cycles&quot;: 13886308,
+    &quot;per_token_decode_cycles&quot;: 2667016.9,
+    &quot;decode_deltas&quot;: [
+      2493776,
+      2535419,
+      2569253,
+      2608696,
+      2643555,
+      2684230,
+      2721337,
+      2764538,
+      2809092,
+      2840273
+    ],
+    &quot;session_cycles&quot;: 40556477,
+    &quot;steps_completed&quot;: 11,
+    &quot;timings&quot;: {
+      &quot;0&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 13886308,
+        &quot;wall_seconds&quot;: 960.09378886
+      },
+      &quot;1&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 16380084,
+        &quot;wall_seconds&quot;: 1121.78466552
+      },
+      &quot;2&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 18915503,
+        &quot;wall_seconds&quot;: 1292.510898818
+      },
+      &quot;3&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 21484756,
+        &quot;wall_seconds&quot;: 1460.314907436
+      },
+      &quot;4&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 24093452,
+        &quot;wall_seconds&quot;: 1646.64212918
+      },
+      &quot;5&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 26737007,
+        &quot;wall_seconds&quot;: 1827.140668025
+      },
+      &quot;6&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 29421237,
+        &quot;wall_seconds&quot;: 2040.181680649
+      },
+      &quot;7&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 32142574,
+        &quot;wall_seconds&quot;: 2241.51792269
+      },
+      &quot;8&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 34907112,
+        &quot;wall_seconds&quot;: 2461.092965723
+      },
+      &quot;9&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 37716204,
+        &quot;wall_seconds&quot;: 2684.87780088
+      },
+      &quot;10&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 40556477,
+        &quot;wall_seconds&quot;: 2913.336910854
+      }
+    },
+    &quot;fault_lines&quot;: 0,
+    &quot;wall_seconds_last&quot;: 2913.336910854
+  },
+  &quot;gpu_optimized&quot;: {
+    &quot;tokens&quot;: [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    &quot;token_count&quot;: 11,
+    &quot;token_match_prefix&quot;: true,
+    &quot;token_match_full&quot;: true,
+    &quot;prefill_cycles&quot;: 8443260,
+    &quot;per_token_decode_cycles&quot;: 1932540.5,
+    &quot;decode_deltas&quot;: [
+      1819866,
+      1845291,
+      1868293,
+      1894558,
+      1917249,
+      1943312,
+      1968098,
+      1998337,
+      2023524,
+      2046877
+    ],
+    &quot;session_cycles&quot;: 27768665,
+    &quot;steps_completed&quot;: 11,
+    &quot;timings&quot;: {
+      &quot;0&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 8443260,
+        &quot;wall_seconds&quot;: 644.156592141
+      },
+      &quot;1&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 10263126,
+        &quot;wall_seconds&quot;: 782.694959318
+      },
+      &quot;2&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 12108417,
+        &quot;wall_seconds&quot;: 939.11735498
+      },
+      &quot;3&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 13976710,
+        &quot;wall_seconds&quot;: 1091.831492303
+      },
+      &quot;4&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 15871268,
+        &quot;wall_seconds&quot;: 1247.367592213
+      },
+      &quot;5&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 17788517,
+        &quot;wall_seconds&quot;: 1396.697261663
+      },
+      &quot;6&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 19731829,
+        &quot;wall_seconds&quot;: 1535.55885101
+      },
+      &quot;7&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 21699927,
+        &quot;wall_seconds&quot;: 1676.966835854
+      },
+      &quot;8&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 23698264,
+        &quot;wall_seconds&quot;: 1821.212150206
+      },
+      &quot;9&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 25721788,
+        &quot;wall_seconds&quot;: 1967.902400589
+      },
+      &quot;10&quot;: {
+        &quot;cumulative_kernel_cycles&quot;: 27768665,
+        &quot;wall_seconds&quot;: 2114.448695396
+      }
+    },
+    &quot;fault_lines&quot;: 0,
+    &quot;wall_seconds_last&quot;: 2114.448695396
+  }
+}</pre></details><details data-search="IC四项理论与实测对照 7-审计与验收/课程理论与实测对照-20261211/results.json "><summary><a href="7-审计与验收/课程理论与实测对照-20261211/results.json">IC四项理论与实测对照</a> <code title="1808f17a363c44457d93531a977503cc31acb50b20e0ed2beaa8c911068ca6a1">1808f17a363c</code> · 详见原记录</summary><p class="path">7-审计与验收/课程理论与实测对照-20261211/results.json</p><pre>{
+  &quot;generated_at&quot;: &quot;2026-12-11 22:54:51&quot;,
+  &quot;source_sha256&quot;: {
+    &quot;sky130_tt_lib&quot;: &quot;8725d472becbb2d016ee59cdc0207e1102f24a5c6f5fb4ed194cecc278372575&quot;,
+    &quot;routed_v&quot;: &quot;a93232abcff5ddc68ca72529255dd084e20b2b17eb9913d750ae9b4a615f9c57&quot;,
+    &quot;routed_spef&quot;: &quot;d7f3b09ca0d0c1a52e40b951c249eb271a802d8c3d851f792b20d2bb622bbad1&quot;,
+    &quot;rcx_v5r14_log&quot;: &quot;35e6ec5c1889ef8add27af2321fac8665200f47dff1968cc08d7e2729d1cb0a3&quot;,
+    &quot;area_tsv&quot;: &quot;cb6d76253ff5ab1d790a2ccf9f66808c3de3ad85014e78d9a9e9896bca96c649&quot;,
+    &quot;activity_power_log&quot;: &quot;3c69faf4ada29a7df6d15ff4fb3926932abec4ed2e6c1fa447663761e4e98dd6&quot;
+  },
+  &quot;study1_logical_effort&quot;: {
+    &quot;path_name&quot;: &quot;32x256 v5r14 clk1 critical setup path (_52032_ -&gt; _43788_)&quot;,
+    &quot;tau_sky130_tt_ns&quot;: 0.05,
+    &quot;buf16_cin_pf&quot;: 0.013639,
+    &quot;dfxtp_d_cin_pf&quot;: 0.001678,
+    &quot;H_path&quot;: 0.12303,
+    &quot;G_prod&quot;: 134.0345,
+    &quot;B_wire_branch_prod&quot;: 893127.785,
+    &quot;P_sum&quot;: 24.0,
+    &quot;D_hat_gate_only_tau&quot;: 34.447,
+    &quot;D_hat_with_wire_opt_tau&quot;: 97.981,
+    &quot;D_hat_actual_discrete_sizing_tau&quot;: 183.545,
+    &quot;pred_gate_only_ns&quot;: 1.7223,
+    &quot;pred_wire_opt_ns&quot;: 4.899,
+    &quot;pred_actual_discrete_sizing_ns&quot;: 9.1773,
+    &quot;actual_sta_comb_delay_ns&quot;: 3.48,
+    &quot;err_gate_only_pct&quot;: -50.51,
+    &quot;err_wire_opt_pct&quot;: 40.78,
+    &quot;err_actual_sizing_pct&quot;: 163.72,
+    &quot;stages&quot;: [
+      {
+        &quot;driver_inst&quot;: &quot;routeb_root_222735&quot;,
+        &quot;driver_cell&quot;: &quot;sky130_fd_sc_hd__buf_16&quot;,
+        &quot;driver_mean_cin_pf&quot;: 0.013639,
+        &quot;net&quot;: &quot;readsel1[40]&quot;,
+        &quot;net_wire_cap_pf&quot;: 0.132699,
+        &quot;net_res_ohm&quot;: 1500.0832,
+        &quot;sink_count&quot;: 32,
+        &quot;receiver_cell&quot;: &quot;sky130_fd_sc_hd__a222oi_1&quot;,
+        &quot;receiver_pin&quot;: &quot;A2&quot;,
+        &quot;receiver_pin_cap_pf&quot;: 0.002247,
+        &quot;g_i&quot;: 1.0,
+        &quot;p_i&quot;: 2.0,
+        &quot;gate_only_h_i&quot;: 0.165,
+        &quot;wire_branch_b_i&quot;: 91.056,
+        &quot;stage_effort_f_i&quot;: 15.001,
+        &quot;actual_sta_stage_delay_ns&quot;: 0.2,
+        &quot;net_elmore_069_ns&quot;: 0.013095
+      },
+      {
+        &quot;driver_inst&quot;: &quot;_27235_&quot;,
+        &quot;driver_cell&quot;: &quot;sky130_fd_sc_hd__a222oi_1&quot;,
+        &quot;driver_mean_cin_pf&quot;: 0.002258,
+        &quot;net&quot;: &quot;_18315_&quot;,
+        &quot;net_wire_cap_pf&quot;: 0.003086,
+        &quot;net_res_ohm&quot;: 55.7012,
+        &quot;sink_count&quot;: 1,
+        &quot;receiver_cell&quot;: &quot;sky130_fd_sc_hd__nand3_1&quot;,
+        &quot;receiver_pin&quot;: &quot;A&quot;,
+        &quot;receiver_pin_cap_pf&quot;: 0.002301,
+        &quot;g_i&quot;: 2.67,
+        &quot;p_i&quot;: 4.0,
+        &quot;gate_only_h_i&quot;: 1.019,
+        &quot;wire_branch_b_i&quot;: 2.341,
+        &quot;stage_effort_f_i&quot;: 6.37,
+        &quot;actual_sta_stage_delay_ns&quot;: 0.44,
+        &quot;net_elmore_069_ns&quot;: 5.7e-05
+      },
+      {
+        &quot;driver_inst&quot;: &quot;_27238_&quot;,
+        &quot;driver_cell&quot;: &quot;sky130_fd_sc_hd__nand3_1&quot;,
+        &quot;driver_mean_cin_pf&quot;: 0.00235,
+        &quot;net&quot;: &quot;_18318_&quot;,
+        &quot;net_wire_cap_pf&quot;: 0.021058,
+        &quot;net_res_ohm&quot;: 173.803,
+        &quot;sink_count&quot;: 1,
+        &quot;receiver_cell&quot;: &quot;sky130_fd_sc_hd__nor4_4&quot;,
+        &quot;receiver_pin&quot;: &quot;B&quot;,
+        &quot;receiver_pin_cap_pf&quot;: 0.008566,
+        &quot;g_i&quot;: 1.67,
+        &quot;p_i&quot;: 3.0,
+        &quot;gate_only_h_i&quot;: 3.645,
+        &quot;wire_branch_b_i&quot;: 3.458,
+        &quot;stage_effort_f_i&quot;: 21.049,
+        &quot;actual_sta_stage_delay_ns&quot;: 0.33,
+        &quot;net_elmore_069_ns&quot;: 0.001161
+      },
+      {
+        &quot;driver_inst&quot;: &quot;_27246_&quot;,
+        &quot;driver_cell&quot;: &quot;sky130_fd_sc_hd__nor4_4&quot;,
+        &quot;driver_mean_cin_pf&quot;: 0.008526,
+        &quot;net&quot;: &quot;_18326_&quot;,
+        &quot;net_wire_cap_pf&quot;: 0.046214,
+        &quot;net_res_ohm&quot;: 387.1935,
+        &quot;sink_count&quot;: 1,
+        &quot;receiver_cell&quot;: &quot;sky130_fd_sc_hd__nand4_1&quot;,
+        &quot;receiver_pin&quot;: &quot;D&quot;,
+        &quot;receiver_pin_cap_pf&quot;: 0.002296,
+        &quot;g_i&quot;: 3.0,
+        &quot;p_i&quot;: 4.0,
+        &quot;gate_only_h_i&quot;: 0.269,
+        &quot;wire_branch_b_i&quot;: 21.128,
+        &quot;stage_effort_f_i&quot;: 17.07,
+        &quot;actual_sta_stage_delay_ns&quot;: 0.72,
+        &quot;net_elmore_069_ns&quot;: 0.006
+      },
+      {
+        &quot;driver_inst&quot;: &quot;_27247_&quot;,
+        &quot;driver_cell&quot;: &quot;sky130_fd_sc_hd__nand4_1&quot;,
+        &quot;driver_mean_cin_pf&quot;: 0.002337,
+        &quot;net&quot;: &quot;_18327_&quot;,
+        &quot;net_wire_cap_pf&quot;: 0.094734,
+        &quot;net_res_ohm&quot;: 672.7284,
+        &quot;sink_count&quot;: 2,
+        &quot;receiver_cell&quot;: &quot;sky130_fd_sc_hd__nor4_4&quot;,
+        &quot;receiver_pin&quot;: &quot;A&quot;,
+        &quot;receiver_pin_cap_pf&quot;: 0.008629,
+        &quot;g_i&quot;: 2.0,
+        &quot;p_i&quot;: 4.0,
+        &quot;gate_only_h_i&quot;: 3.692,
+        &quot;wire_branch_b_i&quot;: 12.979,
+        &quot;stage_effort_f_i&quot;: 95.843,
+        &quot;actual_sta_stage_delay_ns&quot;: 1.07,
+        &quot;net_elmore_069_ns&quot;: 0.022523
+      },
+      {
+        &quot;driver_inst&quot;: &quot;_27278_&quot;,
+        &quot;driver_cell&quot;: &quot;sky130_fd_sc_hd__nor4_4&quot;,
+        &quot;driver_mean_cin_pf&quot;: 0.008526,
+        &quot;net&quot;: &quot;_18358_&quot;,
+        &quot;net_wire_cap_pf&quot;: 0.002767,
+        &quot;net_res_ohm&quot;: 39.0239,
+        &quot;sink_count&quot;: 1,
+        &quot;receiver_cell&quot;: &quot;sky130_fd_sc_hd__a21oi_1&quot;,
+        &quot;receiver_pin&quot;: &quot;A2&quot;,
+        &quot;receiver_pin_cap_pf&quot;: 0.002321,
+        &quot;g_i&quot;: 3.0,
+        &quot;p_i&quot;: 4.0,
+        &quot;gate_only_h_i&quot;: 0.272,
+        &quot;wire_branch_b_i&quot;: 2.192,
+        &quot;stage_effort_f_i&quot;: 1.79,
+        &quot;actual_sta_stage_delay_ns&quot;: 0.61,
+        &quot;net_elmore_069_ns&quot;: 4.2e-05
+      },
+      {
+        &quot;driver_inst&quot;: &quot;_27279_&quot;,
+        &quot;driver_cell&quot;: &quot;sky130_fd_sc_hd__a21oi_1&quot;,
+        &quot;driver_mean_cin_pf&quot;: 0.002332,
+        &quot;net&quot;: &quot;_08247_&quot;,
+        &quot;net_wire_cap_pf&quot;: 0.001704,
+        &quot;net_res_ohm&quot;: 40.4578,
+        &quot;sink_count&quot;: 1,
+        &quot;receiver_cell&quot;: &quot;sky130_fd_sc_hd__dfxtp_1&quot;,
+        &quot;receiver_pin&quot;: &quot;D&quot;,
+        &quot;receiver_pin_cap_pf&quot;: 0.001678,
+        &quot;g_i&quot;: 1.67,
+        &quot;p_i&quot;: 3.0,
+        &quot;gate_only_h_i&quot;: 0.72,
+        &quot;wire_branch_b_i&quot;: 2.015,
+        &quot;stage_effort_f_i&quot;: 2.422,
+        &quot;actual_sta_stage_delay_ns&quot;: 0.11,
+        &quot;net_elmore_069_ns&quot;: 3e-05
+      }
+    ]
+  },
+  &quot;study2_elmore_rcx&quot;: {
+    &quot;parse_seconds&quot;: 1.48,
+    &quot;total_nets&quot;: 33197,
+    &quot;total_wire_cap_pf&quot;: 271.4869,
+    &quot;clock_wire_cap_pf&quot;: 20.7184,
+    &quot;non_clock_wire_cap_pf&quot;: 250.7685,
+    &quot;wire_cap_quantiles_pf&quot;: {
+      &quot;median&quot;: 0.001454,
+      &quot;p95&quot;: 0.030969,
+      &quot;p99&quot;: 0.153665,
+      &quot;max&quot;: 0.469983
+    },
+    &quot;net_res_quantiles_ohm&quot;: {
+      &quot;median&quot;: 39.0945,
+      &quot;p95&quot;: 245.8432,
+      &quot;p99&quot;: 1435.3569,
+      &quot;max&quot;: 3157.2212
+    },
+    &quot;top_rc_nets_raw&quot;: [
+      {
+        &quot;net&quot;: &quot;data_r[2]&quot;,
+        &quot;cap_pf&quot;: 0.464299,
+        &quot;res_ohm&quot;: 3157.221,
+        &quot;rsegs&quot;: 102,
+        &quot;cc&quot;: 1001
+      },
+      {
+        &quot;net&quot;: &quot;_21609_&quot;,
+        &quot;cap_pf&quot;: 0.458348,
+        &quot;res_ohm&quot;: 2904.612,
+        &quot;rsegs&quot;: 90,
+        &quot;cc&quot;: 855
+      },
+      {
+        &quot;net&quot;: &quot;data_r[0]&quot;,
+        &quot;cap_pf&quot;: 0.426624,
+        &quot;res_ohm&quot;: 3104.547,
+        &quot;rsegs&quot;: 96,
+        &quot;cc&quot;: 1003
+      },
+      {
+        &quot;net&quot;: &quot;data_r[18]&quot;,
+        &quot;cap_pf&quot;: 0.446641,
+        &quot;res_ohm&quot;: 2925.874,
+        &quot;rsegs&quot;: 97,
+        &quot;cc&quot;: 1038
+      },
+      {
+        &quot;net&quot;: &quot;data_r[4]&quot;,
+        &quot;cap_pf&quot;: 0.44641,
+        &quot;res_ohm&quot;: 2720.423,
+        &quot;rsegs&quot;: 93,
+        &quot;cc&quot;: 888
+      },
+      {
+        &quot;net&quot;: &quot;data_r[15]&quot;,
+        &quot;cap_pf&quot;: 0.457557,
+        &quot;res_ohm&quot;: 2574.406,
+        &quot;rsegs&quot;: 82,
+        &quot;cc&quot;: 823
+      },
+      {
+        &quot;net&quot;: &quot;data_r[12]&quot;,
+        &quot;cap_pf&quot;: 0.452324,
+        &quot;res_ohm&quot;: 2586.385,
+        &quot;rsegs&quot;: 89,
+        &quot;cc&quot;: 843
+      },
+      {
+        &quot;net&quot;: &quot;data_r[28]&quot;,
+        &quot;cap_pf&quot;: 0.416711,
+        &quot;res_ohm&quot;: 2760.816,
+        &quot;rsegs&quot;: 89,
+        &quot;cc&quot;: 863
+      }
+    ],
+    &quot;watched_elmore&quot;: {
+      &quot;_08247_&quot;: {
+        &quot;net&quot;: &quot;_08247_&quot;,
+        &quot;declared_cap_pf&quot;: 0.00170391,
+        &quot;sum_node_cap_pf&quot;: 0.001704,
+        &quot;total_r_ohm&quot;: 40.4578,
+        &quot;res_segments&quot;: 1,
+        &quot;gnd_caps&quot;: 2,
+        &quot;coupling_caps&quot;: 9,
+        &quot;driver&quot;: {
+          &quot;type&quot;: &quot;*I&quot;,
+          &quot;node&quot;: &quot;_27279_:Y&quot;,
+          &quot;dir&quot;: &quot;O&quot;,
+          &quot;cell&quot;: &quot;sky130_fd_sc_hd__a21oi_1&quot;
+        },
+        &quot;sink_count&quot;: 1,
+        &quot;max_elmore_tau_ps&quot;: 0.044,
+        &quot;delay_069_elmore_ns&quot;: 3e-05,
+        &quot;lumped_rc_delay_069_ns&quot;: 4.8e-05,
+        &quot;dist_line_delay_035_ns&quot;: 2.4e-05,
+        &quot;has_rc_loops&quot;: false,
+        &quot;sink_taus_ps&quot;: {
+          &quot;_43788_:D&quot;: 0.044
+        }
+      },
+      &quot;_18315_&quot;: {
+        &quot;net&quot;: &quot;_18315_&quot;,
+        &quot;declared_cap_pf&quot;: 0.00308592,
+        &quot;sum_node_cap_pf&quot;: 0.003086,
+        &quot;total_r_ohm&quot;: 55.7012,
+        &quot;res_segments&quot;: 2,
+        &quot;gnd_caps&quot;: 3,
+        &quot;coupling_caps&quot;: 18,
+        &quot;driver&quot;: {
+          &quot;type&quot;: &quot;*I&quot;,
+          &quot;node&quot;: &quot;_27235_:Y&quot;,
+          &quot;dir&quot;: &quot;O&quot;,
+          &quot;cell&quot;: &quot;sky130_fd_sc_hd__a222oi_1&quot;
+        },
+        &quot;sink_count&quot;: 1,
+        &quot;max_elmore_tau_ps&quot;: 0.082,
+        &quot;delay_069_elmore_ns&quot;: 5.7e-05,
+        &quot;lumped_rc_delay_069_ns&quot;: 0.000119,
+        &quot;dist_line_delay_035_ns&quot;: 6e-05,
+        &quot;has_rc_loops&quot;: false,
+        &quot;sink_taus_ps&quot;: {
+          &quot;_27238_:A&quot;: 0.082
+        }
+      },
+      &quot;_18318_&quot;: {
+        &quot;net&quot;: &quot;_18318_&quot;,
+        &quot;declared_cap_pf&quot;: 0.0210583,
+        &quot;sum_node_cap_pf&quot;: 0.021058,
+        &quot;total_r_ohm&quot;: 173.803,
+        &quot;res_segments&quot;: 4,
+        &quot;gnd_caps&quot;: 5,
+        &quot;coupling_caps&quot;: 34,
+        &quot;driver&quot;: {
+          &quot;type&quot;: &quot;*I&quot;,
+          &quot;node&quot;: &quot;_27238_:Y&quot;,
+          &quot;dir&quot;: &quot;O&quot;,
+          &quot;cell&quot;: &quot;sky130_fd_sc_hd__nand3_1&quot;
+        },
+        &quot;sink_count&quot;: 1,
+        &quot;max_elmore_tau_ps&quot;: 1.682,
+        &quot;delay_069_elmore_ns&quot;: 0.001161,
+        &quot;lumped_rc_delay_069_ns&quot;: 0.002525,
+        &quot;dist_line_delay_035_ns&quot;: 0.001281,
+        &quot;has_rc_loops&quot;: false,
+        &quot;sink_taus_ps&quot;: {
+          &quot;_27246_:B&quot;: 1.682
+        }
+      },
+      &quot;_18326_&quot;: {
+        &quot;net&quot;: &quot;_18326_&quot;,
+        &quot;declared_cap_pf&quot;: 0.0462138,
+        &quot;sum_node_cap_pf&quot;: 0.046214,
+        &quot;total_r_ohm&quot;: 387.1935,
+        &quot;res_segments&quot;: 9,
+        &quot;gnd_caps&quot;: 10,
+        &quot;coupling_caps&quot;: 108,
+        &quot;driver&quot;: {
+          &quot;type&quot;: &quot;*I&quot;,
+          &quot;node&quot;: &quot;_27246_:Y&quot;,
+          &quot;dir&quot;: &quot;O&quot;,
+          &quot;cell&quot;: &quot;sky130_fd_sc_hd__nor4_4&quot;
+        },
+        &quot;sink_count&quot;: 1,
+        &quot;max_elmore_tau_ps&quot;: 8.6963,
+        &quot;delay_069_elmore_ns&quot;: 0.006,
+        &quot;lumped_rc_delay_069_ns&quot;: 0.012347,
+        &quot;dist_line_delay_035_ns&quot;: 0.006263,
+        &quot;has_rc_loops&quot;: false,
+        &quot;sink_taus_ps&quot;: {
+          &quot;_27247_:D&quot;: 8.6963
+        }
+      },
+      &quot;_18327_&quot;: {
+        &quot;net&quot;: &quot;_18327_&quot;,
+        &quot;declared_cap_pf&quot;: 0.0947342,
+        &quot;sum_node_cap_pf&quot;: 0.094734,
+        &quot;total_r_ohm&quot;: 672.7284,
+        &quot;res_segments&quot;: 17,
+        &quot;gnd_caps&quot;: 18,
+        &quot;coupling_caps&quot;: 196,
+        &quot;driver&quot;: {
+          &quot;type&quot;: &quot;*I&quot;,
+          &quot;node&quot;: &quot;_27247_:Y&quot;,
+          &quot;dir&quot;: &quot;O&quot;,
+          &quot;cell&quot;: &quot;sky130_fd_sc_hd__nand4_1&quot;
+        },
+        &quot;sink_count&quot;: 2,
+        &quot;max_elmore_tau_ps&quot;: 32.642,
+        &quot;delay_069_elmore_ns&quot;: 0.022523,
+        &quot;lumped_rc_delay_069_ns&quot;: 0.043974,
+        &quot;dist_line_delay_035_ns&quot;: 0.022306,
+        &quot;has_rc_loops&quot;: false,
+        &quot;sink_taus_ps&quot;: {
+          &quot;_27278_:A&quot;: 32.642,
+          &quot;ANTENNA_379:DIODE&quot;: 32.6348
+        }
+      },
+      &quot;_18358_&quot;: {
+        &quot;net&quot;: &quot;_18358_&quot;,
+        &quot;declared_cap_pf&quot;: 0.00276681,
+        &quot;sum_node_cap_pf&quot;: 0.002767,
+        &quot;total_r_ohm&quot;: 39.0239,
+        &quot;res_segments&quot;: 1,
+        &quot;gnd_caps&quot;: 2,
+        &quot;coupling_caps&quot;: 7,
+        &quot;driver&quot;: {
+          &quot;type&quot;: &quot;*I&quot;,
+          &quot;node&quot;: &quot;_27278_:Y&quot;,
+          &quot;dir&quot;: &quot;O&quot;,
+          &quot;cell&quot;: &quot;sky130_fd_sc_hd__nor4_4&quot;
+        },
+        &quot;sink_count&quot;: 1,
+        &quot;max_elmore_tau_ps&quot;: 0.0604,
+        &quot;delay_069_elmore_ns&quot;: 4.2e-05,
+        &quot;lumped_rc_delay_069_ns&quot;: 7.5e-05,
+        &quot;dist_line_delay_035_ns&quot;: 3.8e-05,
+        &quot;has_rc_loops&quot;: false,
+        &quot;sink_taus_ps&quot;: {
+          &quot;_27279_:A2&quot;: 0.0604
+        }
+      },
+      &quot;readsel1[40]&quot;: {
+        &quot;net&quot;: &quot;readsel1[40]&quot;,
+        &quot;declared_cap_pf&quot;: 0.132699,
+        &quot;sum_node_cap_pf&quot;: 0.132699,
+        &quot;total_r_ohm&quot;: 1500.0832,
+        &quot;res_segments&quot;: 66,
+        &quot;gnd_caps&quot;: 67,
+        &quot;coupling_caps&quot;: 415,
+        &quot;driver&quot;: {
+          &quot;type&quot;: &quot;*I&quot;,
+          &quot;node&quot;: &quot;routeb_root_222735:X&quot;,
+          &quot;dir&quot;: &quot;O&quot;,
+          &quot;cell&quot;: &quot;sky130_fd_sc_hd__buf_16&quot;
+        },
+        &quot;sink_count&quot;: 32,
+        &quot;max_elmore_tau_ps&quot;: 18.9787,
+        &quot;delay_069_elmore_ns&quot;: 0.013095,
+        &quot;lumped_rc_delay_069_ns&quot;: 0.137352,
+        &quot;dist_line_delay_035_ns&quot;: 0.069671,
+        &quot;has_rc_loops&quot;: false,
+        &quot;sink_taus_ps&quot;: {
+          &quot;_25795_:A2&quot;: 0.202</pre></details><details data-search="32x256-v5r14封存 8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED"><summary><a href="8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json">32x256-v5r14封存</a> <code title="7782097c9828e3a7e395efca9ce444ef5fd44d921f17c930ea053e928ab6bee8">7782097c9828</code> · SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED</summary><p class="path">8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json</p><pre>{
+  &quot;status&quot;: &quot;SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED&quot;,
+  &quot;version&quot;: &quot;v5r14&quot;,
+  &quot;macro&quot;: &quot;routeb_sc_gpu_memory_32x256&quot;,
+  &quot;clock_period_ns&quot;: 10,
+  &quot;corner&quot;: &quot;TT 1.8V 25C&quot;,
+  &quot;full_gds_drc&quot;: 0,
+  &quot;router_drc&quot;: 0,
+  &quot;strict_lvs&quot;: true,
+  &quot;lvs_devices_matched&quot;: 34501,
+  &quot;lvs_nets_matched&quot;: 34023,
+  &quot;native_full_gds_antenna_feedback&quot;: 0,
+  &quot;native_antenna_gates_scanned&quot;: 105300,
+  &quot;final_physical_pg_and_placement_pass&quot;: true,
+  &quot;setup_slack_ns&quot;: 0.925351,
+  &quot;hold_slack_ns&quot;: 0.00532,
+  &quot;activity_annotated_pins&quot;: 111980,
+  &quot;activity_unannotated_pins&quot;: 0,
+  &quot;activity_total_power_W&quot;: 0.0933,
+  &quot;stimulus&quot;: &quot;256 initialization writes plus 3000 mixed transactions; same-address read-write collisions excluded&quot;,
+  &quot;gds_sha256&quot;: &quot;0eb2d80223392b5647d84e39edb9e3b527fddd256dc58325e5f6b233eec42adf&quot;,
+  &quot;routed_odb_sha256&quot;: &quot;8e8e0ec59431face30a0795ab2e75208bedbf1d48d580c6f12967b184c309533&quot;,
+  &quot;spef_sha256&quot;: &quot;d7f3b09ca0d0c1a52e40b951c249eb271a802d8c3d851f792b20d2bb622bbad1&quot;,
+  &quot;vcd_sha256&quot;: &quot;d9c5471a695f72dc0d14c8d20a4611b2cf615bf0eee1bb1074dbf9079b45bd43&quot;,
+  &quot;full_gpu_signoff&quot;: false,
+  &quot;scope&quot;: &quot;One 32x256 v5r14 standard-cell memory macro only at nominal TT 100MHz. Whole-chip integration (8x1024 V7 + 4-block + top), other corners, and LLM gate power remain separate.&quot;,
+  &quot;evidence_sha256&quot;: {
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/status.json&quot;: &quot;d099c341f0417dc318303bc09a985d7553654f4e1becc1b3cfe4a2687d8e030e&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/routed.odb&quot;: &quot;8e8e0ec59431face30a0795ab2e75208bedbf1d48d580c6f12967b184c309533&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/routed.def&quot;: &quot;653d641efb806f1bd720f58751a2ec3ae8b6aebd2e9a0961a478930ceb672672&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/routed.v&quot;: &quot;a93232abcff5ddc68ca72529255dd084e20b2b17eb9913d750ae9b4a615f9c57&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/physical.cdl&quot;: &quot;12eb789841fbfbc4040838b4829c59b84b0f7772bd592756a25937219e63d592&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/constraint.sdc&quot;: &quot;9466cf809510109ddd9259b2ef6a99996c9055ef3616dcbb8cc86906a3bb05c5&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/route-drc.rpt&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/rcx-tt-timing-v5r14-20261211/rcx-v5r14.log&quot;: &quot;35e6ec5c1889ef8add27af2321fac8665200f47dff1968cc08d7e2729d1cb0a3&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/rcx-tt-timing-v5r14-20261211/routed.spef&quot;: &quot;d7f3b09ca0d0c1a52e40b951c249eb271a802d8c3d851f792b20d2bb622bbad1&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/rcx-tt-timing-v5r14-20261211/macro_TT.lib&quot;: &quot;86e2ac5c061c80b9132cc1509ce1dd3eec4f7d0eaa1013c7b336395faf4a2131&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/native-full-gds-check-v2/status.json&quot;: &quot;e3f4d8dcde20a29275db5b0af4cdfa10d84ae511dd917323b8220281cc95ac75&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/native-full-gds-check-v2/routeb_sc_gpu_memory_32x256.gds&quot;: &quot;0eb2d80223392b5647d84e39edb9e3b527fddd256dc58325e5f6b233eec42adf&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/native-antenna-quick-v5r14-20261208/status.json&quot;: &quot;116f18d96ed8de386810c6e984845922cf78bdb4580050c38c4e6ec3a6276236&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/native-antenna-quick-v5r14-20261208/magic.log&quot;: &quot;96b483bd13112ffa2004defbef2773c5ff24d8ea88dd7bd8c9f5fbaf1f14f374&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/native-antenna-antdiode-v5r14-20261211/lvs-v5r14-complete-20261211/status.json&quot;: &quot;9b8d94e6039acc9166e1dc4e70800cd3bb05cf1b2412ee090baed0d3f7e41acf&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/native-antenna-antdiode-v5r14-20261211/lvs-v5r14-complete-20261211/lvs-v2.report&quot;: &quot;57a83ae61d36ac709cae0b8b82f8d85490be8d42cd5af20da11eba4c00801727&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/activity-power-v5r14-20261212/status.json&quot;: &quot;328134f3b7b3b3862e2df9aff60c21e9a89bed73db34efda0e3e1592680673ea&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/activity-power-v5r14-20261212/simulation.log&quot;: &quot;3fa1ad943f9b358828445df1dc792f977d9f46eed261500e5a8976dd5a4518be&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/activity-power-v5r14-20261212/power.log&quot;: &quot;23f17f457a10c97ac229b03bcc9c6ed3e983ec952d480277c9bc4b5c2bed6a3e&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/activity-power-v5r14-20261212/tb.v&quot;: &quot;0b0b0f8334284c10d732593f85c9e5c48ad425ebdb7a7c9a27e94e8f3a1b7a10&quot;,
+    &quot;8-本轮实验/GPU-used-port-memory-sequential-equivalence-v6-20261125/32x256/status.json&quot;: &quot;eca23d405422e8e271a11a5bf8c95f90778ad6591213f4e0afcf2d79c06c176b&quot;
+  }
+}</pre></details><details data-search="8x128-v13封存 8-本轮实验/GPU-standard-cell-memory-8x128-physical-v13-20261125/nominal-acceptance-20261125.json SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED"><summary><a href="8-本轮实验/GPU-standard-cell-memory-8x128-physical-v13-20261125/nominal-acceptance-20261125.json">8x128-v13封存</a> <code title="3e4b7f0fdd3cbf2db5ec91a845312ec9383a8a6e09a7557284b63cc6e6a9475d">3e4b7f0fdd3c</code> · SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED</summary><p class="path">8-本轮实验/GPU-standard-cell-memory-8x128-physical-v13-20261125/nominal-acceptance-20261125.json</p><pre>{
+  &quot;status&quot;: &quot;SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED&quot;,
+  &quot;macro&quot;: &quot;routeb_sc_memory_8x128&quot;,
+  &quot;full_gpu_signoff&quot;: false,
+  &quot;clock_period_ns&quot;: 10,
+  &quot;corner&quot;: &quot;TT 1.8V 25C&quot;,
+  &quot;full_gds_drc&quot;: 0,
+  &quot;strict_lvs&quot;: true,
+  &quot;openroad_antenna_violating_nets&quot;: 0,
+  &quot;native_full_gds_antenna_feedback&quot;: 0,
+  &quot;repair_ratio_margin_percent&quot;: 50,
+  &quot;setup_slack_ns&quot;: 0.38,
+  &quot;hold_slack_ns&quot;: 0.23,
+  &quot;activity_annotated_pins&quot;: 13007,
+  &quot;activity_unannotated_pins&quot;: 0,
+  &quot;activity_total_power_W&quot;: 0.0115,
+  &quot;stimulus&quot;: &quot;128 initialization writes plus 2000 mixed transactions; same-address collisions excluded&quot;,
+  &quot;gds_sha256&quot;: &quot;61e372d80b0c08e319cefc500f214beee3c6cbba64e38ff04b94d8a2f7650e13&quot;,
+  &quot;routed_odb_sha256&quot;: &quot;68102fa82b8bb438956c74e05d9c02fd3bb02e5e24e1f1f06e792370057f8325&quot;,
+  &quot;reference_model_scope&quot;: &quot;Unmodified official PDK CDL, full used-master definitions; official diode_2 CDL intentionally omits intrinsic tap diode model. Native complete geometry antenna checks are separate from transistor LVS.&quot;,
+  &quot;scope&quot;: &quot;One macro only, specified nominal PVT and activity; whole GPU integration, full-chip boundary checks, other corners and LLM activity remain separate&quot;,
+  &quot;evidence_sha256&quot;: {
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\status.json&quot;: &quot;5e8d11880df57ab644d7359b4792b6a016a3cd84aef11e0f1e1ba8942a367cdc&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\strict-native-acceptance-20261125\\acceptance.json&quot;: &quot;9e0d4e8ad271d9cb9e7ffb45cd5af0450ac2d8cfb72991a174e9d81347bf0d22&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\rcx-tt-timing\\status.json&quot;: &quot;41281775ee357fdf4794a12df50015225b6b0809dbaded7015e60ced981e575d&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\complete-reference-lvs-20261125\\status.json&quot;: &quot;ea449615044db8ddbdfc7d0cf14eeb5c44432f2435466c39cfd1a64edd873011&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\activity-power\\power.log&quot;: &quot;aca211dff360b2ace1f7892de93b2d5e9b89c0cdad25faa34894ce957ba53250&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\activity-power\\simulation.log&quot;: &quot;f4cab8ab485b4cb676189581a6658ef7358f9a611542123f8a546041e91667d8&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\native-gds-antenna-20261125\\status.json&quot;: &quot;2441c1a1d5e0ab3e32f3efd4a9d78867e90ba4aa9a5a0cb9b6b39b0568a67668&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\antenna.rpt&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\openroad.log&quot;: &quot;eed613adbfdedf7cf17bb9966cdf8287d8c8445965ac09a96e3cd80f542ea4c3&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\routed.odb&quot;: &quot;68102fa82b8bb438956c74e05d9c02fd3bb02e5e24e1f1f06e792370057f8325&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\routed.v&quot;: &quot;6896cf7bdaabb687802b9e7f8f280f97ec7d1448352bfce49183b53d312d2546&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\physical.cdl&quot;: &quot;577d5bcecbbec0021d6258ea022d6192d79d7bd8860c8379ce1054b61269fcc2&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\activity-power\\tb.v&quot;: &quot;e6572e9938d736dafbec8500077d35ff088c4dc43d2b2d095121e00d0b5b8603&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\native-gds-antenna-20261125\\magic.log&quot;: &quot;c2f2b94303cbb8df8124c161721d3d1825a037ce5e3dec2c0456982d15f49f5d&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-8x128-physical-v13-20261125\\native-gds-antenna-20261125\\antenna.feedback&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+  }
+}</pre></details><details data-search="20x64-v4封存 8-本轮实验/GPU-standard-cell-memory-20x64-physical-v4-20261125/nominal-acceptance-20261125.json SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED"><summary><a href="8-本轮实验/GPU-standard-cell-memory-20x64-physical-v4-20261125/nominal-acceptance-20261125.json">20x64-v4封存</a> <code title="d01a18d489dd36d2bdcc0145cd033151b4ae7a96436ded988019fcbf922e1393">d01a18d489dd</code> · SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED</summary><p class="path">8-本轮实验/GPU-standard-cell-memory-20x64-physical-v4-20261125/nominal-acceptance-20261125.json</p><pre>{
+  &quot;status&quot;: &quot;SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED&quot;,
+  &quot;macro&quot;: &quot;routeb_sc_memory_20x64&quot;,
+  &quot;full_gpu_signoff&quot;: false,
+  &quot;clock_period_ns&quot;: 10,
+  &quot;corner&quot;: &quot;TT 1.8V 25C&quot;,
+  &quot;full_gds_drc&quot;: 0,
+  &quot;strict_lvs&quot;: true,
+  &quot;openroad_antenna_violating_nets&quot;: 0,
+  &quot;native_full_gds_antenna_feedback&quot;: 0,
+  &quot;repair_ratio_margin_percent&quot;: 50,
+  &quot;setup_slack_ns&quot;: 0.33,
+  &quot;hold_slack_ns&quot;: 0.19,
+  &quot;activity_annotated_pins&quot;: 15944,
+  &quot;activity_unannotated_pins&quot;: 0,
+  &quot;activity_total_power_W&quot;: 0.0145,
+  &quot;stimulus&quot;: &quot;64 initialization writes plus 2000 mixed transactions; same-address collisions excluded&quot;,
+  &quot;gds_sha256&quot;: &quot;5776e87dd0c0255db4cc1c3a0abd37c6879266a3a3d05f34d60f5980465201a6&quot;,
+  &quot;routed_odb_sha256&quot;: &quot;5c94a27564f3318bb785fd419cb8404a3d5b077163d30ea8dd8ea78ca73d70b5&quot;,
+  &quot;reference_model_scope&quot;: &quot;Unmodified official PDK CDL, full used-master definitions; official diode_2 CDL intentionally omits intrinsic tap diode model. Native complete geometry antenna checks are separate from transistor LVS.&quot;,
+  &quot;scope&quot;: &quot;One macro only, specified nominal PVT and activity; whole GPU integration, full-chip boundary checks, other corners and LLM activity remain separate&quot;,
+  &quot;evidence_sha256&quot;: {
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\status.json&quot;: &quot;60b914e7e7c1032d4ce8da0776bf1372ba10cabf094a1599fc9f0ce422b5b033&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\strict-native-acceptance-20261125\\acceptance.json&quot;: &quot;7214a0baefea9243e35d7fcd993edee6933644dc08ce1ea759f0cb56038ee0e7&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\rcx-tt-timing\\status.json&quot;: &quot;3ea27b20c02d3c701b2264caa9aa106e20aefa915d6c28afc2eeb4c8ec707d0c&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\complete-reference-lvs-20261125\\status.json&quot;: &quot;5ffbb1600f36d177d57e9721628cf2846a697f7eaeec218505a741b3dadbd8bb&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\activity-power\\power.log&quot;: &quot;0d78e4a843dcd31ce8e442039e51c15e9d9aca6445e3eb8faff71b5a68e475d9&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\activity-power\\simulation.log&quot;: &quot;1b8453e8256156809b8c9e127dea677f185a391ea733b4563dc91ba8fb98940e&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\native-gds-antenna-20261125\\status.json&quot;: &quot;1686b0c164c877d91102512ece01905d6c03602d0488cba7df1b9d2eb3a6a9ae&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\antenna.rpt&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\openroad.log&quot;: &quot;a21936c907baa7ef4f3c3431b5a709eaa0c12dce9248fad8ed1aee7163cc8492&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\routed.odb&quot;: &quot;5c94a27564f3318bb785fd419cb8404a3d5b077163d30ea8dd8ea78ca73d70b5&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\routed.v&quot;: &quot;6f87322a7101d7136fe06e694e88c1154e7a9f087d7c116fee3cb691cea5c5da&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\physical.cdl&quot;: &quot;17ac86932b6c58b12a74bbf1524169a3b71a05e55336111aa023989b5f457a45&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\activity-power\\tb.v&quot;: &quot;8273402570fe939c02a86c451be45f63fc11b9042bf3d9374daaa32ca426f0c8&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\native-gds-antenna-20261125\\magic.log&quot;: &quot;56b566ef705d5d7ce5b9656378978a79902606627aa25e75e30807fb762ec204&quot;,
+    &quot;8-本轮实验\\GPU-standard-cell-memory-20x64-physical-v4-20261125\\native-gds-antenna-20261125\\antenna.feedback&quot;: &quot;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855&quot;
+  }
+}</pre></details><details data-search="FMA完整问答独立验收 8-本轮实验/GPU-FMA整机LLM闭环-20261127/independent-full-model-acceptance.json FMA_CIRCUIT_GPU_RTL_ONE_QUESTION_INDEPENDENTLY_VERIFIED"><summary><a href="8-本轮实验/GPU-FMA整机LLM闭环-20261127/independent-full-model-acceptance.json">FMA完整问答独立验收</a> <code title="67497ad12e72cf1adaaf6e4d526446772b1de7bdf78a409a19a6b9d6547c25bf">67497ad12e72</code> · FMA_CIRCUIT_GPU_RTL_ONE_QUESTION_INDEPENDENTLY_VERIFIED</summary><p class="path">8-本轮实验/GPU-FMA整机LLM闭环-20261127/independent-full-model-acceptance.json</p><pre>{
+  &quot;status&quot;: &quot;FMA_CIRCUIT_GPU_RTL_ONE_QUESTION_INDEPENDENTLY_VERIFIED&quot;,
+  &quot;auditor_sha256&quot;: &quot;55dc61a300682c322de4113517262cba6811b7d64ef1eb48204d1a52a8ce6014&quot;,
+  &quot;observed_epoch&quot;: 1795795184.0378873,
+  &quot;question&quot;: &quot;一加一等于几？&quot;,
+  &quot;answer&quot;: &quot;等于二。&quot;,
+  &quot;actual_tokens&quot;: [
+    92,
+    16,
+    15,
+    8,
+    4
+  ],
+  &quot;verified_hidden_bf16_values&quot;: 80,
+  &quot;verified_logits_bf16_values&quot;: 1280,
+  &quot;actual_loaded_libraries&quot;: {
+    &quot;libvortex.so&quot;: {
+      &quot;path&quot;: &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-FMA整机LLM闭环-20261127/runtime/libvortex.so&quot;,
+      &quot;sha256&quot;: &quot;997e66b8a88dddb21160929d99b388cfb7566dd50e6a3997ef4d0757d2232d12&quot;
+    },
+    &quot;libvortex-rtlsim.so&quot;: {
+      &quot;path&quot;: &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-FMA整机LLM闭环-20261127/runtime/libvortex-rtlsim.so&quot;,
+      &quot;sha256&quot;: &quot;9a55437cacc1e60a231dac5da1b9d07a455ba00797f1dd375f372e38642c5b35&quot;
+    },
+    &quot;librtlsim.so&quot;: {
+      &quot;path&quot;: &quot;/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/8-本轮实验/GPU-FMA整机LLM闭环-20261127/runtime/librtlsim.so&quot;,
+      &quot;sha256&quot;: &quot;893c9baed1cb3bc64969e9aec7000ba81f286bc1896a01bc8dd9bbd32008f6a9&quot;
+    }
+  },
+  &quot;physical_functional_fma_source_identity_sha256&quot;: &quot;4034b88b50b985a5b0ee6de7f9de7c944ec65299b3cf53ea7d921a21e5489fff&quot;,
+  &quot;ttft_kernel_cycles&quot;: 9329499,
+  &quot;session_kernel_cycles&quot;: 16856277,
+  &quot;per_token_cumulative_kernel_cycles&quot;: [
+    9329499,
+    11168971,
+    13041399,
+    14933560,
+    16856277
+  ],
+  &quot;host_simulation_cumulative_wall_seconds&quot;: [
+    1264.253847215,
+    1497.877100844,
+    1730.862026663,
+    1979.964259789,
+    2234.435684833
+  ],
+  &quot;timing_boundary&quot;: &quot;Sum of kernel entry-to-return mcycle deltas; excludes queue/transfer. Host simulation wall is not silicon latency.&quot;,
+  &quot;scope&quot;: &quot;One complete frozen question on the actually loaded FMA circuit candidate, exact token/hidden/logits equality. Not all12, whole-GPU physical memory equivalence, full-chip PPA or measured silicon response latency.&quot;,
+  &quot;full_gpu_signoff&quot;: false,
+  &quot;formal_promotion&quot;: false,
+  &quot;evidence_sha256&quot;: {
+    &quot;8-本轮实验/GPU-FMA整机LLM闭环-20261127/status.json&quot;: &quot;7c7b72a26ce8307f326076389134e2edc728b0df35a9ae107b4d6421bc8d8f39&quot;,
+    &quot;8-本轮实验/GPU-FMA整机LLM闭环-20261127/frozen09/live-runtime-audit.json&quot;: &quot;e3be1143c6bb1c50496ed39899a698b1b9b67e8909dcfac8e6d1b081836978bc&quot;,
+    &quot;8-本轮实验/GPU-FMA整机LLM闭环-20261127/frozen09/result.bin&quot;: &quot;bd73b075f55e7709649bdd57dc4deb8dea3983802757ec9dcd63dd82e66e6ad7&quot;,
+    &quot;8-本轮实验/GPU-FMA整机LLM闭环-20261127/frozen09/run.log&quot;: &quot;d6658ae2c5767d3af7a28715a074b92dc524ef17de372e2c15820304aeb0f7f4&quot;,
+    &quot;8-本轮实验/GPU-FMA整机LLM闭环-20261127/frozen09/host&quot;: &quot;5b436a53256d1b23ebc2edc386fff831e2238c0397ed3ea7bb6e6039961aafa5&quot;,
+    &quot;8-本轮实验/GPU-FMA整机LLM闭环-20261127/frozen09/kernel.vxbin&quot;: &quot;f0be5cc8411a8910b6940b7c41843855802a9965ea1cbd0b17c9637ec08a0748&quot;,
+    &quot;8-本轮实验/GPU-FMA整机LLM闭环-20261127/frozen09/kernel.cpp&quot;: &quot;e8fa8ed6a68d8ad3eee8216e009992071c50e248464890dbfd16dbcb2a5f9594&quot;,
+    &quot;8-本轮实验/GPU-FMA整机LLM闭环-20261127/frozen09/host.cpp&quot;: &quot;1a04ee5d7cf8ed28c19dc7db8a4bbad5af33326d5ab4e1ccfc573cc308946854&quot;,
+    &quot;8-本轮实验/Nano冻结问题GPU目标-20261108/09/execute.log&quot;: &quot;0a1f49934650385693930f3731603e8055261a2a6f7be2c859ee7cb5fafecbb3&quot;,
+    &quot;8-本轮实验/Nano冻结问题GPU目标-20261108/09/image/manifest.json&quot;: &quot;3de1cbed5c63f14c77d2c66ce754787123240ca1b7a777ee9c51f68b37d87449&quot;,
+    &quot;8-本轮实验/GPU-FMA-physical-functional-source-identity-20261127.json&quot;: &quot;4034b88b50b985a5b0ee6de7f9de7c944ec65299b3cf53ea7d921a21e5489fff&quot;,
+    &quot;8-本轮实验/GPU-FMA整机候选小单元接续-20261120/status.json&quot;: &quot;d55f16e047be5d6168b64d7832c6a6738f779150ea571d12a8afaca1c24a04ae&quot;
+  }
+}</pre></details></div></section><footer><p>所有指标均由本项目真实脚本与日志生成；未完成项及局限已明确标出。</p></footer></main><script>document.querySelector('#search').addEventListener('input',e=>document.querySelectorAll('details[data-search]').forEach(x=>x.hidden=!x.dataset.search.toLowerCase().includes(e.target.value.toLowerCase())));document.querySelector('#theme').onclick=()=>document.body.classList.toggle('dark');document.querySelector('#print').onclick=()=>window.print();const pairs=[{"index": 0, "question": "你好呀", "baseline_ttft_kernel_cycles": 9386213, "optimized_ttft_kernel_cycles": 5813338, "baseline_session_kernel_cycles": 16654711, "optimized_session_kernel_cycles": 11132761, "ttft_reduction": 0.3806513873060413, "session_reduction": 0.3315548375471661}, {"index": 1, "question": "早上好", "baseline_ttft_kernel_cycles": 9381884, "optimized_ttft_kernel_cycles": 5804175, "baseline_session_kernel_cycles": 16646479, "optimized_session_kernel_cycles": 11120947, "ttft_reduction": 0.38134227624217054, "session_reduction": 0.331933978350617}, {"index": 2, "question": "嗨", "baseline_ttft_kernel_cycles": 6434615, "optimized_ttft_kernel_cycles": 4069999, "baseline_session_kernel_cycles": 13456868, "optimized_session_kernel_cycles": 9227940, "ttft_reduction": 0.3674836800647746, "session_reduction": 0.3142579684960869}, {"index": 3, "question": "你叫什么", "baseline_ttft_kernel_cycles": 10872116, "optimized_ttft_kernel_cycles": 6683614, "baseline_session_kernel_cycles": 25938856, "optimized_session_kernel_cycles": 17665113, "ttft_reduction": 0.3852517761951767, "session_reduction": 0.31897100627722363}, {"index": 4, "question": "你是谁呀", "baseline_ttft_kernel_cycles": 10860861, "optimized_ttft_kernel_cycles": 6673993, "baseline_session_kernel_cycles": 25924182, "optimized_session_kernel_cycles": 17657861, "ttft_reduction": 0.3855005602226196, "session_reduction": 0.3188652586993873}, {"index": 5, "question": "介绍自己", "baseline_ttft_kernel_cycles": 10860582, "optimized_ttft_kernel_cycles": 6673222, "baseline_session_kernel_cycles": 25931834, "optimized_session_kernel_cycles": 17661112, "ttft_reduction": 0.3855557648752157, "session_reduction": 0.3189408816977619}, {"index": 6, "question": "今天天气怎么样？", "baseline_ttft_kernel_cycles": 16935783, "optimized_ttft_kernel_cycles": 10214762, "baseline_session_kernel_cycles": 44352845, "optimized_session_kernel_cycles": 30033485, "ttft_reduction": 0.39685327805629067, "session_reduction": 0.3228509918585831}, {"index": 7, "question": "今天会下雨吗？", "baseline_ttft_kernel_cycles": 15383909, "optimized_ttft_kernel_cycles": 9312463, "baseline_session_kernel_cycles": 42392095, "optimized_session_kernel_cycles": 28859270, "ttft_reduction": 0.3946621109108225, "session_reduction": 0.31922991774763665}, {"index": 8, "question": "现在冷不冷？", "baseline_ttft_kernel_cycles": 13881669, "optimized_ttft_kernel_cycles": 8436757, "baseline_session_kernel_cycles": 40514556, "optimized_session_kernel_cycles": 27738266, "ttft_reduction": 0.39223756163614043, "session_reduction": 0.3153506112716624}, {"index": 9, "question": "一加一等于几？", "baseline_ttft_kernel_cycles": 15407779, "optimized_ttft_kernel_cycles": 9329499, "baseline_session_kernel_cycles": 25767015, "optimized_session_kernel_cycles": 16856277, "ttft_reduction": 0.3944942356714748, "session_reduction": 0.3458195681571963}, {"index": 10, "question": "1+1是多少？", "baseline_ttft_kernel_cycles": 15428558, "optimized_ttft_kernel_cycles": 9343927, "baseline_session_kernel_cycles": 25792446, "optimized_session_kernel_cycles": 16876923, "ttft_reduction": 0.3943745747334262, "session_reduction": 0.34566411421390586}, {"index": 11, "question": "一加一？", "baseline_ttft_kernel_cycles": 10863729, "optimized_ttft_kernel_cycles": 6678291, "baseline_session_kernel_cycles": 20749039, "optimized_session_kernel_cycles": 13893115, "ttft_reduction": 0.38526715826582203, "session_reduction": 0.3304212787878995}];const w=860,h=50+pairs.length*48;let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="GPU冻结问答TTFT对比"><text x="0" y="20" fill="currentColor" font-size="13">GPU NanoChat 同一题：灰=基线，绿=优化（单位：device mcycle）</text>';const mx=Math.max(1,...pairs.map(x=>x.baseline_ttft_kernel_cycles));pairs.forEach((p,i)=>{let y=43+i*48;s+='<text x="0" y="'+(y+12)+'" fill="currentColor" font-size="12">题 '+p.index+'</text><rect x="70" y="'+y+'" width="'+(p.baseline_ttft_kernel_cycles/mx*650)+'" height="12" fill="#a9afa3"/><rect x="70" y="'+(y+16)+'" width="'+(p.optimized_ttft_kernel_cycles/mx*650)+'" height="12" fill="#478567"/><text x="735" y="'+(y+20)+'" fill="currentColor" font-size="12">−'+(p.ttft_reduction*100).toFixed(2)+'%</text>'});document.querySelector('#bars').innerHTML=s+'</svg>';
+window.ROUTEB_REPORT_DATA={"pairs": [{"index": 0, "question": "你好呀", "baseline_ttft_kernel_cycles": 9386213, "optimized_ttft_kernel_cycles": 5813338, "baseline_session_kernel_cycles": 16654711, "optimized_session_kernel_cycles": 11132761, "ttft_reduction": 0.3806513873060413, "session_reduction": 0.3315548375471661}, {"index": 1, "question": "早上好", "baseline_ttft_kernel_cycles": 9381884, "optimized_ttft_kernel_cycles": 5804175, "baseline_session_kernel_cycles": 16646479, "optimized_session_kernel_cycles": 11120947, "ttft_reduction": 0.38134227624217054, "session_reduction": 0.331933978350617}, {"index": 2, "question": "嗨", "baseline_ttft_kernel_cycles": 6434615, "optimized_ttft_kernel_cycles": 4069999, "baseline_session_kernel_cycles": 13456868, "optimized_session_kernel_cycles": 9227940, "ttft_reduction": 0.3674836800647746, "session_reduction": 0.3142579684960869}, {"index": 3, "question": "你叫什么", "baseline_ttft_kernel_cycles": 10872116, "optimized_ttft_kernel_cycles": 6683614, "baseline_session_kernel_cycles": 25938856, "optimized_session_kernel_cycles": 17665113, "ttft_reduction": 0.3852517761951767, "session_reduction": 0.31897100627722363}, {"index": 4, "question": "你是谁呀", "baseline_ttft_kernel_cycles": 10860861, "optimized_ttft_kernel_cycles": 6673993, "baseline_session_kernel_cycles": 25924182, "optimized_session_kernel_cycles": 17657861, "ttft_reduction": 0.3855005602226196, "session_reduction": 0.3188652586993873}, {"index": 5, "question": "介绍自己", "baseline_ttft_kernel_cycles": 10860582, "optimized_ttft_kernel_cycles": 6673222, "baseline_session_kernel_cycles": 25931834, "optimized_session_kernel_cycles": 17661112, "ttft_reduction": 0.3855557648752157, "session_reduction": 0.3189408816977619}, {"index": 6, "question": "今天天气怎么样？", "baseline_ttft_kernel_cycles": 16935783, "optimized_ttft_kernel_cycles": 10214762, "baseline_session_kernel_cycles": 44352845, "optimized_session_kernel_cycles": 30033485, "ttft_reduction": 0.39685327805629067, "session_reduction": 0.3228509918585831}, {"index": 7, "question": "今天会下雨吗？", "baseline_ttft_kernel_cycles": 15383909, "optimized_ttft_kernel_cycles": 9312463, "baseline_session_kernel_cycles": 42392095, "optimized_session_kernel_cycles": 28859270, "ttft_reduction": 0.3946621109108225, "session_reduction": 0.31922991774763665}, {"index": 8, "question": "现在冷不冷？", "baseline_ttft_kernel_cycles": 13881669, "optimized_ttft_kernel_cycles": 8436757, "baseline_session_kernel_cycles": 40514556, "optimized_session_kernel_cycles": 27738266, "ttft_reduction": 0.39223756163614043, "session_reduction": 0.3153506112716624}, {"index": 9, "question": "一加一等于几？", "baseline_ttft_kernel_cycles": 15407779, "optimized_ttft_kernel_cycles": 9329499, "baseline_session_kernel_cycles": 25767015, "optimized_session_kernel_cycles": 16856277, "ttft_reduction": 0.3944942356714748, "session_reduction": 0.3458195681571963}, {"index": 10, "question": "1+1是多少？", "baseline_ttft_kernel_cycles": 15428558, "optimized_ttft_kernel_cycles": 9343927, "baseline_session_kernel_cycles": 25792446, "optimized_session_kernel_cycles": 16876923, "ttft_reduction": 0.3943745747334262, "session_reduction": 0.34566411421390586}, {"index": 11, "question": "一加一？", "baseline_ttft_kernel_cycles": 10863729, "optimized_ttft_kernel_cycles": 6678291, "baseline_session_kernel_cycles": 20749039, "optimized_session_kernel_cycles": 13893115, "ttft_reduction": 0.38526715826582203, "session_reduction": 0.3304212787878995}], "evidence": [{"label": "CPU-Nano独立封存", "path": "8-本轮实验/CPU-Nano组合最终确认-20261110/验收结论.json", "sha256": "2f60af2adb9a539b6df16da05c3c3577f9a46d96ff14a6dedc3650205c2447a0"}, {"label": "GPU基线RTLSIM全1000", "path": "8-本轮实验/GPU同硬件全1000-20261108/验收结论.json", "sha256": "c5ea2ec03a819a1b99239bac201cac617cec30dfdfcebccde2a1d3ae1dadb4db"}, {"label": "GPU-R1消融9探针", "path": "8-本轮实验/GPU-opt-r1-simt-p3-20261211/probe-ablation-summary.json", "sha256": "65d98df5c9e092170aeb147b6b18418718b8311166e04ad6ad5150de8308da0b"}, {"label": "GPU-R1a全1000封存", "path": "8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/验收结论.json", "sha256": "6038fb95e188fcb553ff308245efb95a213d3d63b065cd6b9e7c0ed138778ee9"}, {"label": "GPU-Nano12题配对", "path": "8-本轮实验/GPU-frozen12-timed-pair-20261120/status.json", "sha256": "0b1a0db13bf2342f0ae87bce46b19cc6ded62a821e61eed430cd0a06751f4a2e"}, {"label": "GPU-Nano12题封存", "path": "8-本轮实验/GPU-frozen12-timed-pair-20261120/验收结论-12对-20261212.json", "sha256": "4dc98b0fc67a7f345b43946584a511d641fa0a0f5110af500201366c7a2bdb9f"}, {"label": "根号5三后端对比", "path": "10-NewMax归档-20261211/03-算子实验数据/根号5问答-优化版对比.json", "sha256": "f9a742b8242ab828924139f49b7e1cb99382ee1f1cd43bba118a5b66484d7f04"}, {"label": "IC四项理论与实测对照", "path": "7-审计与验收/课程理论与实测对照-20261211/results.json", "sha256": "1808f17a363c44457d93531a977503cc31acb50b20e0ed2beaa8c911068ca6a1"}, {"label": "32x256-v5r14封存", "path": "8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json", "sha256": "7782097c9828e3a7e395efca9ce444ef5fd44d921f17c930ea053e928ab6bee8"}, {"label": "8x128-v13封存", "path": "8-本轮实验/GPU-standard-cell-memory-8x128-physical-v13-20261125/nominal-acceptance-20261125.json", "sha256": "3e4b7f0fdd3cbf2db5ec91a845312ec9383a8a6e09a7557284b63cc6e6a9475d"}, {"label": "20x64-v4封存", "path": "8-本轮实验/GPU-standard-cell-memory-20x64-physical-v4-20261125/nominal-acceptance-20261125.json", "sha256": "d01a18d489dd36d2bdcc0145cd033151b4ae7a96436ded988019fcbf922e1393"}, {"label": "FMA完整问答独立验收", "path": "8-本轮实验/GPU-FMA整机LLM闭环-20261127/independent-full-model-acceptance.json", "sha256": "67497ad12e72cf1adaaf6e4d526446772b1de7bdf78a409a19a6b9d6547c25bf"}], "snapshot_date": "2026-12-12", "scope": "Real project evidence report; whole-chip GPU physical signoff remains HOLD until 8x1024 V7 + top complete"};
+(()=>{'use strict';
+const D=window.ROUTEB_REPORT_DATA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],store={get:k=>{try{return localStorage.getItem('routeb.'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('routeb.'+k,v)}catch{}}};
+const sections=$$('main>section');let slide=-1;const notice=document.createElement('div');notice.className='toast';notice.setAttribute('role','status');document.body.append(notice);let timer;
+function toast(t){notice.textContent=t;notice.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>notice.classList.remove('show'),2200)}
+function controls(parent,markup){const x=document.createElement('div');x.className='tools';x.innerHTML=markup;parent.append(x);return x}
+function download(name,text,type='application/json'){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast('已复制')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function category(s){s=String(s||'');if(/FAIL|REPAIR_REQUIRED|INCOMPLETE|INTERRUPT|SUPERSEDED/.test(s))return 'repair';if(/WAITING|RUNNING|PENDING|HARDENING|PREPARING|activity/.test(s))return 'pending';if(/PASS|QUALIFIED|SEALED|VERIFIED/.test(s))return 'recorded';return 'review'}
+const names={repair:'失败／需修复',pending:'等待／阶段中',recorded:'有通过记录',review:'需阅读原记录'};
+const header=$('header');const t=controls(header,'<input id="global-search" type="search" placeholder="全文检索栏目内容…（按 / 聚焦）" aria-label="全文检索"><span id="section-count"></span><button id="clear-search">清除</button><button id="present">演示阅读</button><button id="font-minus" aria-label="减小字号">A−</button><button id="font-plus" aria-label="增大字号">A＋</button><button id="share">复制栏目链接</button><button id="export-all">导出报告数据 JSON</button>');
+const progress=document.createElement('div');progress.id='reading-progress';progress.setAttribute('aria-label','页面阅读进度，不是工程完成度');document.body.append(progress);
+function filterSections(){const q=$('#global-search').value.trim().toLowerCase();sections.forEach(s=>s.hidden=!!q&&!s.textContent.toLowerCase().includes(q));$('#section-count').textContent=sections.filter(s=>!s.hidden).length+' / '+sections.length+' 栏目';if(q&&slide>=0)present(-1)}
+$('#global-search').oninput=filterSections;$('#clear-search').onclick=()=>{$('#global-search').value='';filterSections()};filterSections();
+const savedTheme=store.get('theme');if(savedTheme)document.body.classList.toggle('dark',savedTheme==='dark');$('#theme').onclick=()=>{document.body.classList.toggle('dark');store.set('theme',document.body.classList.contains('dark')?'dark':'light')};
+let font=Number(store.get('font')||16);function setFont(v){font=Math.max(14,Math.min(21,v));document.documentElement.style.setProperty('--reading-size',font+'px');store.set('font',font)}setFont(font);$('#font-minus').onclick=()=>setFont(font-1);$('#font-plus').onclick=()=>setFont(font+1);
+const slides=controls(document.body,'<button id="prev-slide">← 上一栏</button><span id="slide-label"></span><button id="next-slide">下一栏 →</button><button id="end-slides">退出演示 Esc</button>');slides.className='slide-tools';
+function present(i){slide=i;document.body.classList.toggle('presenting',i>=0);sections.forEach((s,n)=>s.classList.toggle('slide-current',n===i));if(i>=0){$('#global-search').value='';filterSectionsWithoutExit();$('#slide-label').textContent=(i+1)+' / '+sections.length+' · '+sections[i].querySelector('h2').textContent;location.hash=sections[i].id;window.scrollTo(0,0)}}
+function filterSectionsWithoutExit(){sections.forEach(s=>s.hidden=false);$('#section-count').textContent='17 / 17 栏目'}
+$('#present').onclick=()=>present(0);$('#prev-slide').onclick=()=>present(Math.max(0,slide-1));$('#next-slide').onclick=()=>present(Math.min(sections.length-1,slide+1));$('#end-slides').onclick=()=>present(-1);
+$$('nav a').forEach(a=>a.addEventListener('click',()=>{if(slide>=0)present(sections.findIndex(s=>'#'+s.id===a.hash));else if($('#global-search').value){$('#global-search').value='';filterSections()}}));
+let active='s01';const observer=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){active=e.target.id;$$('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+active))}},{rootMargin:'-5% 0px -70% 0px'});sections.forEach(s=>observer.observe(s));window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;progress.style.width=(h?scrollY/h*100:0)+'%'},{passive:true});
+$('#share').onclick=()=>copy(location.href.split('#')[0]+'#'+(slide>=0?sections[slide].id:active));$('#export-all').onclick=()=>download('RouteB-报告证据快照.json',JSON.stringify(D,null,2));
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='/'){e.preventDefault();$('#global-search').focus()}if(e.key==='Escape')present(-1);if(slide>=0&&e.key==='ArrowRight')$('#next-slide').click();if(slide>=0&&e.key==='ArrowLeft')$('#prev-slide').click()});
+// Evidence controls always distinguish disk receipts from current job liveness.
+const evidence=$$('#evidence details');evidence.forEach((x,i)=>{const r=D.evidence[i];x.id='evidence-'+(i+1);x.dataset.category=category(r.data.status);const badge=document.createElement('span');badge.className='badge '+x.dataset.category;badge.textContent=names[x.dataset.category];x.querySelector('summary').append(badge);const bar=controls(x,'<button data-action="sha">复制完整 SHA</button><button data-action="json">下载此收据 JSON</button><button data-action="link">复制证据定位链接</button>');bar.onclick=e=>{const action=e.target.dataset.action;if(action==='sha')copy(r.sha256);if(action==='json')download('receipt-'+(i+1)+'.json',JSON.stringify(r.data,null,2));if(action==='link')copy(location.href.split('#')[0]+'#'+x.id)}});
+const ebar=document.createElement('div');ebar.className='tools';ebar.innerHTML='<select id="evidence-filter" aria-label="按证据状态筛选"><option value="all">全部证据状态</option>'+Object.entries(names).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><span id="evidence-count"></span><button id="open-evidence">展开筛选结果</button><button id="close-evidence">收起全部</button><button id="export-evidence">导出筛选证据</button>';$('#search').after(ebar);
+function filterEvidence(){let q=$('#search').value.toLowerCase(),v=$('#evidence-filter').value;evidence.forEach(x=>x.hidden=!x.dataset.search.toLowerCase().includes(q)||(v!=='all'&&x.dataset.category!==v));$('#evidence-count').textContent=evidence.filter(x=>!x.hidden).length+' / '+evidence.length+' 份'}$('#search').oninput=filterEvidence;$('#evidence-filter').onchange=filterEvidence;filterEvidence();$('#open-evidence').onclick=()=>evidence.filter(x=>!x.hidden).forEach(x=>x.open=true);$('#close-evidence').onclick=()=>evidence.forEach(x=>x.open=false);$('#export-evidence').onclick=()=>download('RouteB-筛选证据.json',JSON.stringify(D.evidence.filter((r,i)=>!evidence[i].hidden),null,2));
+// Pair controls operate only on this verified cohort. No seconds conversion before physical qualification.
+const bar=$('#bars');const cp=document.createElement('div');cp.className='tools';cp.innerHTML='<label>比较指标 <select id="pair-metric"><option value="ttft">首 token 内核周期</option><option value="session">会话内核周期</option></select></label><label>题目 <select id="pair-question"><option value="all">全部有效配对</option>'+D.pairs.map(p=>'<option value="'+p.index+'">'+p.index+' · '+esc(p.question)+'</option>').join('')+'</select></label><label>排序 <select id="pair-sort"><option value="id">题号</option><option value="gain">周期降低幅度</option></select></label><button id="pair-csv">导出配对 CSV</button>';bar.before(cp);const stats=document.createElement('p');stats.className='metric-stats';bar.after(stats);
+function chosenPairs(){let rows=D.pairs.filter(p=>$('#pair-question').value==='all'||p.index===Number($('#pair-question').value));const metric=$('#pair-metric').value;if($('#pair-sort').value==='gain')rows.sort((a,b)=>b[metric+'_reduction']-a[metric+'_reduction']);return rows}
+function chart(){const rows=chosenPairs(),metric=$('#pair-metric').value,k=metric==='ttft'?'ttft':'session';const mx=Math.max(1,...rows.map(p=>p['baseline_'+k+'_kernel_cycles']));let s='<svg viewBox="0 0 880 '+(40+rows.length*58)+'" role="img" aria-label="已验证配对内核周期对比">';rows.forEach((p,i)=>{const b=p['baseline_'+k+'_kernel_cycles'],o=p['optimized_'+k+'_kernel_cycles'],y=16+i*58,g=p[k+'_reduction']*100;s+='<g><title>'+esc(p.question)+'；基线 '+b+'；优化 '+o+'；降低 '+g.toFixed(3)+'%</title><text x="0" y="'+(y+14)+'" fill="currentColor" font-size="13">题 '+p.index+'</text><rect x="65" y="'+y+'" width="'+b/mx*590+'" height="14" fill="#9da69b"/><rect x="65" y="'+(y+19)+'" width="'+o/mx*590+'" height="14" fill="#478567"/><text x="680" y="'+(y+24)+'" fill="currentColor" font-size="13">'+(g>=0?'降低 ':'增加 ')+Math.abs(g).toFixed(2)+'%</text></g>'});bar.innerHTML=s+'</svg>';const geo=rows.length?Math.exp(rows.reduce((a,p)=>a+Math.log(p['baseline_'+k+'_kernel_cycles']/p['optimized_'+k+'_kernel_cycles']),0)/rows.length):null;stats.textContent=rows.length+' 对 · 当前显示子集等权几何平均加速比 '+(geo?geo.toFixed(4)+'×':'—')+'。灰：基线；绿：优化。此值不是完整12题或冻结性能板的加权成绩。'}['#pair-metric','#pair-question','#pair-sort'].forEach(k=>$(k).onchange=chart);chart();
+const csv=rows=>'\uFEFF'+[['题号','问题','基线TTFT内核周期','优化TTFT内核周期','TTFT周期降低比例','基线会话内核周期','优化会话内核周期','会话周期降低比例'],...rows.map(p=>[p.index,p.question,p.baseline_ttft_kernel_cycles,p.optimized_ttft_kernel_cycles,p.ttft_reduction,p.baseline_session_kernel_cycles,p.optimized_session_kernel_cycles,p.session_reduction])].map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');$('#pair-csv').onclick=()=>download('RouteB-当前配对.csv',csv(chosenPairs()),'text/csv;charset=utf-8');
+// Personal notes cannot change acceptance, task status or a teacher score.
+const tasks=$('#s17');const taskbar=document.createElement('div');taskbar.className='tools';taskbar.innerHTML='<input id="task-search" type="search" placeholder="搜索任务编号、验收条件或缺项" aria-label="搜索工程待办"><button id="tasks-json">导出验收任务 JSON</button>';tasks.querySelector('.table').before(taskbar);const taskRows=$$('#s17 tbody tr');$('#task-search').oninput=()=>taskRows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes($('#task-search').value.toLowerCase()));$('#tasks-json').onclick=()=>download('RouteB-工程验收任务.json',JSON.stringify(D.tasks,null,2));
+const notes=controls(tasks,'<label for="personal-notes">个人阅读备注（仅保存在当前浏览器，不是工程证据，不改变验收状态）</label><textarea id="personal-notes" rows="4" placeholder="记录下次核验要点…"></textarea><button id="notes-export">导出个人备注</button><button id="notes-clear">清空备注</button>');$('#personal-notes').value=store.get('notes')||'';$('#personal-notes').oninput=e=>store.set('notes',e.target.value);$('#notes-clear').onclick=()=>{$('#personal-notes').value='';store.set('notes','')};$('#notes-export').onclick=()=>download('RouteB-个人阅读备注.txt',$('#personal-notes').value,'text/plain;charset=utf-8');
+const top=document.createElement('button');top.className='back-top';top.textContent='↑ 回到顶部';top.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.append(top);
+window.addEventListener('beforeprint',()=>{present(-1);sections.forEach(s=>s.hidden=false)});
+function openEvidenceHash(){const id=location.hash.slice(1),target=document.getElementById(id);if(target&&target.matches('#evidence details')){target.open=true;$('#global-search').value='';filterSections();$('#search').value='';$('#evidence-filter').value='all';filterEvidence()}}window.addEventListener('hashchange',openEvidenceHash);openEvidenceHash();
+window.ROUTEB_FEATURES={category,chosenPairs,csv};
+if(new URLSearchParams(location.search).has('reporttest')){try{const tests=[];$('#pair-metric').value='session';$('#pair-metric').dispatchEvent(new Event('change'));tests.push(['metric',stats.textContent.includes('几何平均')&&bar.querySelectorAll('rect').length===D.pairs.length*2]);$('#pair-question').value=String(D.pairs[0].index);chart();tests.push(['question',bar.querySelectorAll('rect').length===2]);$('#search').value='zz-no-evidence-match';filterEvidence();tests.push(['evidence-search',evidence.every(x=>x.hidden)]);$('#search').value='';filterEvidence();$('#open-evidence').click();tests.push(['expand',evidence.every(x=>x.open)]);$('#close-evidence').click();tests.push(['collapse',evidence.every(x=>!x.open)]);$('#global-search').value='zz-no-section-match';filterSections();tests.push(['global-search',sections.every(x=>x.hidden)]);$('#clear-search').click();present(0);$('#next-slide').click();tests.push(['slides',slide===1]);present(-1);tests.push(['csv',csv(D.pairs).split('\r\n').length===D.pairs.length+1]);tests.push(['failure-first',category('REPAIR_REQUIRED_PASS')==='repair']);$('#task-search').value='G01';$('#task-search').dispatchEvent(new Event('input'));tests.push(['tasks',taskRows.filter(r=>!r.hidden).length===1]);$('#task-search').value='';$('#task-search').dispatchEvent(new Event('input'));const oldTheme=document.body.classList.contains('dark');$('#theme').click();tests.push(['theme',document.body.classList.contains('dark')!==oldTheme]);$('#theme').click();tests.push(['viewport',document.documentElement.scrollWidth<=innerWidth+1]);$('#pair-question').value='all';$('#pair-metric').value='ttft';chart();document.body.dataset.reportTests=JSON.stringify(tests);document.body.dataset.reportTestPass=String(tests.every(x=>x[1]));}catch(e){document.body.dataset.reportTestPass='false';document.body.dataset.reportTestError=String(e)}}
+})();
+</script></html>

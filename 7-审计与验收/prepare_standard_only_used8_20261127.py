@@ -1,0 +1,3 @@
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];A=R/'7-审计与验收';s=(A/'repair_used8_predecode_fanout_v3_20261126.py').read_text().replace("O=E/'GPU-used-port-memory-8x1024-physical-v3-20261126'","O=E/'GPU-used-port-memory-8x1024-physical-v5-20261127'");s=s.replace('read_liberty sky130.lib','read_liberty sky130.lib\nset_dont_use [get_lib_cells {{*/*lpflow* */*probe*}}]');(A/'repair_used8_standard_cell_only_v5_20261127.py').write_text(s)
+p=R/'GPU整片签核接续-20261125.md';p.write_text(p.read_text()+'''\n2026-11-27 补充：V4重建PDN仍有3个load_slew缓冲器供电失败，不能放行。接续V5从干净V1 GRT重做，按官方sky130hd平台排除lpflow/probe单元供resizer选用，避免多电源单元引入普通M1电源轨无法连接的引脚；入口repair_used8_standard_cell_only_v5_20261127.py。此原因尚须结合V5严格PSM结果验证。V4详细路由等待器因供电未过已拒绝启动，未路由。32x256仍在resume-20261127真实迭代，未清零。\n''')

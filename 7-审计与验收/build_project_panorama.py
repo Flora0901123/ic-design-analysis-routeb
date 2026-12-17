@@ -140,6 +140,8 @@ if progress['delivery']:
             node['links'].append(path)
             node['evidence'].append({'path':path,'exists':True,'sha256':hashlib.sha256((R/path).read_bytes()).hexdigest()})
 data=dict(title='Route B · CPU + GPU 工程生产流程全景',completion=progress['completion'],counts=progress['counts'],gpu_numeric_progress={'status':progress['current']['status'],'records_validated':len(progress['current']['records']),'independently_sealed':progress['full_numeric'],'status_sha256':progress['current_sha256']},gpu_candidate_progress={'independently_sealed':progress['full_board'],'official_weighted_gain':None,'formal_promotion':'HOLD'},frozen_delivery_verified=bool(progress['delivery']),physical_recovery=physical['receipt'],new_physical_preflight=ffpre['receipt'],new_physical_mapping=ffmap['receipt'],new_physical_followup=followup['summary'],snapshot=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date().isoformat(),nodes=nodes,edges=edges,lanes=lanes,timings=timings,total_recorded_seconds=sum(x['seconds'] for x in timings),timing_note='仅为下列互不重复的已记录运行墙钟之和，不是整个项目耗时；不包含人工、未记录实验或失败尝试。')
+from gpu_llm_report_progress_20261120 import apply_panorama
+apply_panorama(R,data)
 missing=[p for x in nodes for p in x['links'] if not (R/p).exists()]
 if missing:raise RuntimeError('Missing evidence: '+repr(missing))
 (R/'工程全景数据.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')

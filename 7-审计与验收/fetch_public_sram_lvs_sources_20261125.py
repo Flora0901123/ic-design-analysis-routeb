@@ -1,0 +1,8 @@
+from pathlib import Path
+import urllib.request,json,hashlib
+R=Path('D:/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付');E=R/'8-本轮实验';base=E/'GPU公开SRAM视图-20261111';meta=json.loads((base/'download.json').read_text(encoding='utf-8'));commit=meta['commit'];O=E/'GPU-public-sram-lvs-reference-20261125';O.mkdir(exist_ok=False);headers={'User-Agent':'RouteB-engineering-audit'};url=f'https://api.github.com/repos/VLSIDA/sky130_sram_macros/git/trees/{commit}?recursive=1';tree=json.load(urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=60))['tree'];rows=[]
+for shape in ('32x256','8x1024'):
+ name='sky130_sram_1kbyte_1rw1r_'+shape+'_8';paths=[t['path'] for t in tree if t['path'].startswith(name+'/') and t['path'].lower().endswith(('.sp','.spice','.cdl'))]
+ for path in paths:
+  source=f'https://raw.githubusercontent.com/VLSIDA/sky130_sram_macros/{commit}/{path}';data=urllib.request.urlopen(source,timeout=60).read();dest=O/path;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data);rows.append({'path':path,'url':source,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)})
+state={'status':'PINNED_REFERENCE_FILES_FETCHED' if rows else 'NO_REFERENCE_NETLIST_IN_PINNED_TREE','commit':commit,'records':rows,'scope':'Reference source acquisition only; no LVS or physical pass claim'};(O/'source.json').write_text(json.dumps(state,indent=2),encoding='utf-8');print(json.dumps(state))

@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,hashlib,re,difflib
+R=next(Path('/mnt/d/Users/Camellia/Desktop').glob('*-RouteB*'));E=R/'8-本轮实验';P=E/'GPU-physical-acceptance-20261114';meta=json.loads((P/'gpu-floorplan/inputs.json').read_text());O=P/'signoff-input-audit-20261121';O.mkdir(exist_ok=True);rows=[]
+for shape,folder in [('8x128','SRAM-8x128-model-corrected-recovery-1795239568801504126'),('20x64','SRAM-20x64-model-corrected-1795189860929155445')]:
+ old=R/meta['inputs'][shape+'.lef']['path'];new=E/folder/'views'/('routeb_new_1w1r_'+shape+'.lef');a=old.read_text();b=new.read_text();norm=lambda s:'\n'.join(' '.join(x.split()) for x in s.splitlines() if x.strip() and not x.lstrip().startswith('#'))
+ row={'shape':shape,'old_lef_sha256':hashlib.sha256(old.read_bytes()).hexdigest(),'qualified_lef_sha256':hashlib.sha256(new.read_bytes()).hexdigest(),'same_LEF_geometry_pins_obstructions':norm(a)==norm(b),'old_SIZE':re.findall(r'\bSIZE\s+[^;]+;',a),'new_SIZE':re.findall(r'\bSIZE\s+[^;]+;',b),'qualified_gds':str(new.with_suffix('.gds'))};rows.append(row);(O/(shape+'-lef.diff')).write_text(''.join(difflib.unified_diff(a.splitlines(True),b.splitlines(True))))
+result={'status':'INPUT_AUDIT_RECORDED','macros':rows,'existing_route_can_use_new_macros_without_LEF_change':all(x['same_LEF_geometry_pins_obstructions'] for x in rows),'full_chip_signoff':False};(O/'status.json').write_text(json.dumps(result,indent=2));print(json.dumps(result))

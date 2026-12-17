@@ -1,0 +1,11 @@
+from pathlib import Path
+import json,re,hashlib,subprocess,shutil,os,sys
+R=next(Path('/mnt/d/Users/Camellia/Desktop').glob('*-RouteB*'));E=R/'8-本轮实验';P=E/'SRAM-m1m2-write-route-1795177972985200979';V=P/'independent-write-control-verification';O=P/'lvs-model-class-diagnostic';O.mkdir(exist_ok=False);N=E/'GPU-physical-acceptance-20261114/8x128-v3-native-lvs';name='routeb_new_1w1r_8x128';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();src=P/'views'/(name+'.lvs.sp');ext=V/(name+'.spice');meta=json.loads((N/'inputs.json').read_text());netgen=Path(next(x for x in meta['tools'] if x.endswith('/netgen')));assert sha(netgen)==meta['tools'][str(netgen)];sys.path.insert(0,str(R/'7-审计与验收'));from qualification_resource_guard import prepare,join
+prepare();join();text=src.read_text();count=text.count('sky130_fd_pr__special_nfet_01v8');assert count>0;text=text.replace('sky130_fd_pr__special_nfet_01v8','sky130_fd_pr__nfet_01v8');(O/'schematic-diagnostic.sp').write_text(text);shutil.copy2(ext,O/'extracted.spice');shutil.copy2(N/'setup.tcl',O/'setup.tcl');(O/'run.tcl').write_text(f'lvs {{extracted.spice {name}}} {{schematic-diagnostic.sp {name}}} setup.tcl lvs.report -full -json\nquit\n');state={'status':'DIAGNOSTIC_RUNNING','scope':'model-class isolation only; not final acceptance; original GDS, schematic and PDK unchanged; no pin or net permutation added','replacements':count,'source_schematic_sha256':sha(src),'source_extract_sha256':sha(ext),'physical_signoff':False};(O/'status.json').write_text(json.dumps(state,indent=2))
+with (O/'run.log').open('w') as f:p=subprocess.run([str(netgen),'-batch','source','run.tcl'],cwd=O,stdout=f,stderr=subprocess.STDOUT,timeout=300)
+raw=(O/'lvs.report').read_text();lines=raw.splitlines();summary=[]
+for i,line in enumerate(lines):
+ if any(x in line for x in ('Subcircuit summary:','Number of nets:','Number of devices:','Final result:','Netlists do not match')):
+  summary.append(line[:220])
+  if 'Subcircuit summary:' in line:summary.append(lines[i+1][:220])
+(O/'summary.txt').write_text('\n'.join(summary));state.update(status='DIAGNOSTIC_RESULTS_ONLY',exit_code=p.returncode,conclusion=[x.strip() for x in lines if 'Final result:' in x],files={x.name:sha(x) for x in O.iterdir() if x.is_file()});(O/'status.json').write_text(json.dumps(state,indent=2));print('\n'.join(summary))

@@ -1,0 +1,10 @@
+from pathlib import Path
+import sys,subprocess,json
+R=next(Path('/mnt/d/Users/Camellia/Desktop').glob('*-RouteB*'));A=R/'7-审计与验收';E=R/'8-本轮实验';oldref='SRAM-8x128-model-corrected-recovery-1795239568801504126';newref='SRAM-20x64-model-corrected-1795189860929155445';probe='GPU-standard-cell-memory-20x64-probe-20261125';physical='GPU-standard-cell-memory-20x64-physical-v1-20261125'
+text=(A/'probe_standard_cell_memory_v3_20261121.py').read_text().replace(oldref,newref).replace('GPU-standard-cell-memory-8x128-probe-v3-20261121',probe).replace('routeb_sc_memory_8x128','routeb_sc_memory_20x64').replace('routeb_new_1w1r_8x128','routeb_new_1w1r_20x64').replace('[6:0]','[5:0]').replace('[7:0]','[19:0]').replace('[0:127]','[0:63]').replace('i<128;','i<64;');(A/'probe_sc_20x64_20261125.py').write_text(text)
+text=(A/'harden_sc_memory_decoder_v9_20261125.py').read_text().replace(oldref,newref).replace('GPU-standard-cell-memory-8x128-probe-v3-20261121',probe).replace('GPU-standard-cell-memory-8x128-physical-v9-20261125',physical).replace('routeb_sc_memory_8x128','routeb_sc_memory_20x64').replace('routeb_new_1w1r_8x128','routeb_new_1w1r_20x64').replace('268.1','327.58').replace('256.1','315.58');(A/'harden_sc_20x64_20261125.py').write_text(text)
+text=(A/'extract_sc_memory_v9_rcx_20261125.py').read_text().replace('GPU-standard-cell-memory-8x128-physical-v9-20261125',physical).replace('routeb_sc_memory_8x128','routeb_sc_memory_20x64').replace('One 8x128','One 20x64');(A/'extract_sc_20x64_rcx_20261125.py').write_text(text)
+for script in ('probe_sc_20x64_20261125.py','harden_sc_20x64_20261125.py','extract_sc_20x64_rcx_20261125.py'):
+ print('START',script,flush=True);subprocess.run([sys.executable,str(A/script)],check=True)
+ if script.startswith('probe'):assert json.loads((E/probe/'status.json').read_text())['status']=='VALID_READ_DIFFERENTIAL_AND_SYNTHESIS_PASS'
+ if script.startswith('harden'):assert json.loads((E/physical/'status.json').read_text())['status']=='PHYSICAL_EXPORTED_NATIVE_DRC_LVS_PENDING'

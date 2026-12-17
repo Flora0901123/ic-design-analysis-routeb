@@ -1,0 +1,2 @@
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];A=R/'7-审计与验收';s=(A/'repair_used8_standard_cell_only_v5_20261127.py').read_text().replace('physical-v5-20261127','physical-v6-20261127');rule='set_dont_use [get_lib_cells {{*/*lpflow* */*probe*}}]';s=s.replace('\n'+rule,'').replace('read_db {C}/global-route.odb','read_db {C}/global-route.odb\n'+rule);(A/'repair_used8_standard_cell_only_v6_20261127.py').write_text(s)

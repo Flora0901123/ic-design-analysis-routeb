@@ -1,0 +1,3 @@
+from pathlib import Path
+R=Path(__file__).resolve().parents[1];A=R/'7-审计与验收';p=A/'prepare_large_macro_signoff_20261125.py';s=p.read_text().replace("('32x256','v2')","('32x256','v3')");exec(compile(s,str(p),'exec'))
+s=(A/'run_large_macro_signoff_sequence_20261125.py').read_text().replace('GPU-large-memory-signoff-sequence-20261125','GPU-large-memory-signoff-sequence-v2-20261125').replace('32x256-physical-v2-20261125','32x256-physical-v3-20261125').replace("('32x256','v2')","('32x256','v3')").replace('harden_onehot_8x1024_v2_20261125.py','harden_onehot_8x1024_v3_20261125.py');(A/'run_large_macro_signoff_sequence_v2_20261125.py').write_text(s)

@@ -1,0 +1,79 @@
+mkdir -p modules
+make -C modules -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/Makefile
+make[1]: Entering directory '/root/gate-build/modules'
+mkdir -p xgmii_ethernet
+make MOD=xgmii_ethernet -C xgmii_ethernet -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/xgmii_ethernet/Makefile
+make[2]: Entering directory '/root/gate-build/modules/xgmii_ethernet'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/root/gate-build/modules/xgmii_ethernet'
+cp xgmii_ethernet/xgmii_ethernet.so xgmii_ethernet.so
+mkdir -p ethernet
+make MOD=ethernet -C ethernet -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/ethernet/Makefile
+make[2]: Entering directory '/root/gate-build/modules/ethernet'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/root/gate-build/modules/ethernet'
+cp ethernet/ethernet.so ethernet.so
+mkdir -p serial2console
+make MOD=serial2console -C serial2console -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/serial2console/Makefile
+make[2]: Entering directory '/root/gate-build/modules/serial2console'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/root/gate-build/modules/serial2console'
+cp serial2console/serial2console.so serial2console.so
+mkdir -p serial2tcp
+make MOD=serial2tcp -C serial2tcp -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/serial2tcp/Makefile
+make[2]: Entering directory '/root/gate-build/modules/serial2tcp'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/root/gate-build/modules/serial2tcp'
+cp serial2tcp/serial2tcp.so serial2tcp.so
+mkdir -p clocker
+make MOD=clocker -C clocker -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/clocker/Makefile
+make[2]: Entering directory '/root/gate-build/modules/clocker'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/root/gate-build/modules/clocker'
+cp clocker/clocker.so clocker.so
+mkdir -p spdeeprom
+make MOD=spdeeprom -C spdeeprom -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/spdeeprom/Makefile
+make[2]: Entering directory '/root/gate-build/modules/spdeeprom'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/root/gate-build/modules/spdeeprom'
+cp spdeeprom/spdeeprom.so spdeeprom.so
+mkdir -p gmii_ethernet
+make MOD=gmii_ethernet -C gmii_ethernet -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/gmii_ethernet/Makefile
+make[2]: Entering directory '/root/gate-build/modules/gmii_ethernet'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/root/gate-build/modules/gmii_ethernet'
+cp gmii_ethernet/gmii_ethernet.so gmii_ethernet.so
+mkdir -p jtagremote
+make MOD=jtagremote -C jtagremote -f /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules/jtagremote/Makefile
+make[2]: Entering directory '/root/gate-build/modules/jtagremote'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/root/gate-build/modules/jtagremote'
+cp jtagremote/jtagremote.so jtagremote.so
+make[1]: Leaving directory '/root/gate-build/modules'
+mkdir -p /root/gate-build/obj_dir
+cc -c -ggdb -Wall -O0   -o /root/gate-build/obj_dir/libdylib.o /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/libdylib.c
+cc -c -ggdb -Wall -O0   -o /root/gate-build/obj_dir/modules.o /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/modules.c
+cc -c -ggdb -Wall -O0   -o /root/gate-build/obj_dir/pads.o /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/pads.c
+cc -c -ggdb -Wall -O0   -o /root/gate-build/obj_dir/parse.o /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/parse.c
+cc -c -ggdb -Wall -O0   -o /root/gate-build/obj_dir/sim.o /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/sim.c
+verilator -Wno-fatal -O3 --cc /root/gate-build/cells.v --cc /root/gate-build/cpu-soc-gate.v --top-module sim --exe \
+	-DPRINTF_COND=0 \
+	sim_init.cpp /mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/veril.cpp libdylib.o modules.o pads.o parse.o sim.o \
+	--top-module sim \
+	 \
+	-CFLAGS "-ggdb -Wall -O0   -I/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core" \
+	-LDFLAGS "-lpthread -Wl,--no-as-needed -ljson-c -lz -lm -lstdc++ -Wl,--no-as-needed -ldl -levent " \
+	--trace \
+	 \
+	 \
+	--unroll-count 256 \
+	--output-split 5000 \
+	--output-split-cfuncs 500 \
+	--output-split-ctrace 500 \
+	-I/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core \
+	-Wno-BLKANDNBLK \
+	-Wno-WIDTH \
+	-Wno-COMBDLY \
+	-Wno-CASEINCOMPLETE \
+	--relative-includes
+make: *** [/mnt/d/Users/Camellia/Desktop/集成电路设计与分析-RouteB交付/student-mini-v1-cpu-gpu/sources/.venv/lib/python3.12/site-packages/litex/build/sim/core/Makefile:44: sim] Terminated

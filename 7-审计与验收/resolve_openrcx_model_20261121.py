@@ -1,0 +1,3 @@
+from pathlib import Path
+import urllib.request,json,hashlib
+R=next(Path('/mnt/d/Users/Camellia/Desktop').glob('*-RouteB*'));O=R/'8-本轮实验/GPU-physical-acceptance-20261114/openrcx-model-inputs-v2-20261121';meta=json.loads((O/'source.json').read_text());url=f"https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/{meta['commit']}/flow/platforms/sky130hs/rcx_patterns.rules";data=urllib.request.urlopen(url,timeout=60).read();assert len(data)>1000;(O/'rcx_sky130_shared.rules').write_bytes(data);meta.update(status='OFFICIAL_SYMLINK_RESOLVED_MODEL_READY',resolved_url=url,resolved_model_sha256=hashlib.sha256(data).hexdigest(),resolved_model_bytes=len(data));(O/'source.json').write_text(json.dumps(meta,indent=2));print(json.dumps(meta))

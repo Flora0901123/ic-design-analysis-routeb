@@ -1,0 +1,12 @@
+from pathlib import Path
+import shutil,hashlib,json,ast
+R=next(Path('/mnt/d/Users/Camellia/Desktop').glob('*-RouteB*'));W=Path('/root/.cache/routeb-openram-b2b069c');old=W/'label-fast-v2-execution-20261120';new=W/'bbox-filter-execution-20261120';O=R/'8-本轮实验/SRAM-exact-bbox-filter-candidate-20261120';O.mkdir(exist_ok=False);shutil.copytree(old,new,symlinks=True,ignore=shutil.ignore_patterns('.git','__pycache__'));changes=[]
+for rel in ('compiler/router/graph_shape.py','compiler/router/router.py'):
+ f=new/rel;before=f.read_text();text=before
+ if rel.endswith('/graph_shape.py'):
+  a=text.index('    def core_contained_by_any(');b=text.index('    def aligns(',a);part=text[a:b];part=part.replace('        for shape in shape_list:','        self_ll, self_ur = self_core.rect\n        for shape in shape_list:');part=part.replace('            if shape_core.contains(self_core):','            other_ll, other_ur = shape_core.rect\n            if other_ll.x > self_ll.x or other_ur.x < self_ur.x or other_ll.y > self_ll.y or other_ur.y < self_ur.y:\n                continue\n            if shape_core.contains(self_core):');text=text[:a]+part+text[b:]
+ else:
+  a=text.index('    def merge_shapes(');b=text.index('    def find_pins(',a);part=text[a:b];needle='            shape_core = shape.get_core()';part=part.replace(needle,needle+'\n            mll, mur = merger_core.rect\n            sll, sur = shape_core.rect\n            if mur.x < sll.x or sur.x < mll.x or mur.y < sll.y or sur.y < mll.y:\n                continue');text=text[:a]+part+text[b:]
+ ast.parse(text);assert before!=text;f.write_text(text);dest=O/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text);changes.append({'path':rel,'before_sha256':hashlib.sha256(before.encode()).hexdigest(),'after_sha256':hashlib.sha256(text.encode()).hexdigest()})
+(O/'patch.json').write_text(json.dumps({'status':'CANDIDATE_REQUIRES_DIFFERENTIAL_AND_DRC_LVS','scope':'exact disjoint/containment bounding-box rejection only; original same-layer and merge predicates retained; no approximate geometry','changes':changes,'physical_signoff':False},indent=2));t=(R/'7-审计与验收/generate_sram_label_cache_bounded_20261120.py').read_text(encoding='utf-8-sig').replace("source=W/'label-fast-v2-execution-20261120'","source=W/'bbox-filter-execution-20261120'")
+(R/'7-审计与验收/generate_sram_bbox_filter_bounded_20261120.py').write_text(t);print(O)

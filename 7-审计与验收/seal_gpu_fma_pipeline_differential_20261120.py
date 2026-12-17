@@ -1,0 +1,15 @@
+from pathlib import Path
+import json,hashlib,re,datetime
+R=next(Path('/mnt/d/Users/Camellia/Desktop').glob('*-RouteB*'));O=R/'8-本轮实验/GPU-FMA完整流水线差分-modes-20261120';d=json.loads((O/'status.json').read_text());assert d['status']=='HALF_SINGLE_DOUBLE_PIPELINE_DIFFERENTIAL_PASS'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+for rel,h in d['source_sha256'].items():assert sha(R/rel)==h
+for prefix,rel in zip(('ref_','dut_'),d['source_sha256']):
+ text=(R/rel).read_text();mods={m.group(1):m.group(0) for m in re.finditer(r'(?m)^module\s+(\w+)\b.*?\bendmodule\b',text,re.S)};selected=d[prefix+'modules'];text='\n'.join(mods[n] for n in sorted(selected));text=re.sub(r'\b('+'|'.join(map(re.escape,sorted(selected,key=len,reverse=True)))+r')\b',lambda m:prefix+m.group(),text);assert (O/(prefix+'fma.v')).read_text()==text
+for name in ('ref_fma.v','dut_fma.v','tb.sv'):assert sha(O/name)==sha(Path(d['execution_cache'])/name)
+for stage in d['stages']:assert stage['exit_code']==0 and sha(O/stage['log'])==stage['log_sha256']
+assert sha(O/'Vtb')==d['executable_sha256'];log=(O/'simulation.log').read_text();assert 'ALL_FMA_PIPELINES_DIFFERENTIAL_PASS' in log and 'Verilator 5.040' in log
+rows=[dict(zip(('id','width','cycles','valid_output_samples','stalls','resets','bubbles'),map(int,x))) for x in re.findall(r'FMA_PIPE_PASS id=(\d+) width=(\d+) cycles=(\d+) checked=(\d+) stalls=(\d+) resets=(\d+) bubbles=(\d+)',log)];assert [(x['id'],x['width'],x['cycles']) for x in rows]==[(0,16,5000),(1,32,5000),(2,64,5000),(3,32,5000)]
+bench=(O/'tb.sv').read_text();assert 'op_type=i%4;fmt=(i/20)%4;frm=(i/4)%5' in bench and '.L(6)' in bench
+files={p.name:sha(p) for p in O.iterdir() if p.is_file()};files['runner']=sha(R/'7-审计与验收/test_gpu_fma_whole_pipeline_modes_20261120.py')
+receipt={'status':'INDEPENDENT_FMA_PIPELINE_DIFFERENTIAL_EVIDENCE_VERIFIED','observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'cycles_across_four_instances':20000,'valid_output_comparison_samples':sum(x['valid_output_samples'] for x in rows),'sample_count_note':'Includes repeated valid outputs during enable stalls; not unique transactions or IEEE oracle vectors.','rows':rows,'pipeline_depths':{'half':8,'single':8,'double':8,'additional_single':6},'coverage':'four legal FMA op_type choices, four fmt/sign values, five frm rounding values; special value bit patterns and pseudorandom operands; enable stalls, bubbles, resets','files':files,'source_sha256':d['source_sha256'],'verilator_bin_sha256':sha(Path('/root/.cache/routeb-verilator-5.040/verilator-5.040/bin/verilator_bin')),'physical_signoff':False,'integrated_llm_with_this_circuit_verified':False,'scope':'two-state cycle-by-cycle equivalence to original FMA for this stimulus; arithmetic SAT receipts separately cover combinational equivalence; not independent IEEE correctness, four-state or final PPA'}
+(O/'independent-acceptance.json').write_text(json.dumps(receipt,indent=2,ensure_ascii=False));print(json.dumps({k:receipt[k] for k in ('status','cycles_across_four_instances','valid_output_comparison_samples','physical_signoff','integrated_llm_with_this_circuit_verified')}))

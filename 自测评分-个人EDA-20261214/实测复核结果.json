@@ -1,0 +1,266 @@
+{
+  "frozen_inputs": {
+    "golden_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "cases": 100,
+    "records": 1000,
+    "input_binary_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "record_sha256_verified": 1000,
+    "weights_sha256": "809472c0b65cab930dbf05254f23bf6dd4a13f3b6b6ee76f08e4c086a9446b74",
+    "status_counts": {
+      "OK": 770,
+      "BAD_LENGTH": 20,
+      "NUMERIC_ERROR": 150,
+      "BUS_ERROR": 30,
+      "BAD_DESCRIPTOR": 30
+    }
+  },
+  "CPU": {
+    "verified_by_file": {
+      "before_rtl": 1000,
+      "before_gate": 1000,
+      "after_rtl": 1000,
+      "after_gate": 1000
+    },
+    "same_rom_words": 10492,
+    "shared_simulator_repeat_matches": 2000,
+    "gate_type": "synthesis mapped, behavioral storage, not post-route",
+    "comparison": {
+      "speedup": 1.057105138607015,
+      "per_op": {
+        "p1": 1.073982365177588,
+        "p2": 1.0621518719476999,
+        "p3": 1.0353998622041851
+      },
+      "totals": {
+        "cycles": [
+          46278804,
+          44290741
+        ],
+        "instructions": [
+          23006955,
+          22999165
+        ],
+        "ibus_bytes": [
+          19347840,
+          16236064
+        ],
+        "dbus_bytes": [
+          7228318,
+          7217638
+        ],
+        "dma_bytes": [
+          480,
+          480
+        ]
+      },
+      "slower": 3,
+      "slower_gt5": 0,
+      "max_slowdown_pct": 1.6570605187319787,
+      "first_worst": [
+        "P2-MINI-25",
+        1,
+        1388,
+        1411
+      ]
+    }
+  },
+  "GPU": {
+    "verified_by_directory": [
+      1000,
+      1000
+    ],
+    "backend": "Vortex RTLSIM",
+    "comparison": {
+      "speedup": 1.095697266155185,
+      "per_op": {
+        "p1": 1.0507801707024793,
+        "p2": 1.0591237292625872,
+        "p3": 1.183204877940025
+      },
+      "totals": {
+        "instructions": [
+          15878728,
+          13568557
+        ],
+        "cycles": [
+          163952135,
+          141756703
+        ],
+        "dma_beats": [
+          450488,
+          489688
+        ],
+        "fault": [
+          30,
+          30
+        ],
+        "protocol_marker": [
+          0,
+          0
+        ]
+      },
+      "slower": 270,
+      "slower_gt5": 0,
+      "max_slowdown_pct": 2.30189944815391,
+      "first_worst": [
+        "P3-MINI-10",
+        1,
+        360789,
+        369094
+      ]
+    },
+    "slower_OK": {
+      "case_counts": {
+        "P3-MINI-10": 10,
+        "P3-MINI-14": 10,
+        "P3-MINI-15": 10,
+        "P3-MINI-16": 10
+      },
+      "input_times_gate_up_and_intermediate": {
+        "(0.015625, 0.015625, 0.015625)": 40
+      }
+    }
+  },
+  "one_set": {
+    "BF16_words": 12320,
+    "p1_indices": 590,
+    "primitives": 180
+  },
+  "protocol": {
+    "cpu_pending": [
+      90,
+      90
+    ],
+    "gpu_separate_baseline": 90,
+    "gpu_protocol_bindings": {
+      "/root/.cache/routeb-gpu-protocol-20261108/student_mini": "3c335b58e1d6a6f7265c0625d82b7cd86405cee635d406af89787ce354c1459a",
+      "/root/.cache/routeb-gpu-protocol-20261108/vortex-build/sw/runtime/librtlsim.so": "d3eb74268f4504ab72e86be63571bc65966afec7a8cbf426187addc892b8fb81"
+    },
+    "gpu_r1a_binary_sha256": "a249bf4311d388b9326ba2f7f78ab10eceb712260b251da2ef96eb53add2eef9",
+    "gpu_main_markers": [
+      0,
+      0
+    ]
+  },
+  "NanoChat": {
+    "sessions": 12,
+    "tokens_per_platform": 81,
+    "metric_order": [
+      "TTFT",
+      "TPOT",
+      "session"
+    ],
+    "gpu_speedups": [
+      1.631385108945368,
+      1.37302246311541,
+      1.484202456195842
+    ],
+    "cpu_single_prompt_3_repeats": {
+      "baseline": [
+        3859315,
+        831250.5,
+        7184546
+      ],
+      "stride_rne15": [
+        3681514,
+        771051.75,
+        6765949
+      ]
+    },
+    "open": [
+      {
+        "question": "根号5等于几？",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "recorded_answer": "我无法获知实时天气。EOS",
+        "oov_char_ids": [
+          1,
+          1,
+          1
+        ],
+        "prompt": [
+          1,
+          2,
+          5,
+          5,
+          5,
+          92,
+          16,
+          27,
+          111,
+          3
+        ]
+      },
+      {
+        "question": "明天会下雨吗？",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "recorded_answer": "我无法获知实时天气。EOS",
+        "oov_char_ids": [],
+        "prompt": [
+          1,
+          2,
+          72,
+          51,
+          21,
+          11,
+          107,
+          36,
+          111,
+          3
+        ]
+      },
+      {
+        "question": "二加一等于几？",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "recorded_answer": "等于二。EOS",
+        "oov_char_ids": [],
+        "prompt": [
+          1,
+          2,
+          15,
+          29,
+          9,
+          92,
+          16,
+          27,
+          111,
+          3
+        ]
+      }
+    ]
+  },
+  "documents": {
+    "report_sha256": "ff0c15d545b80afc4e21add09260036d72fe035bcef9393af2c9cc5c3033458e",
+    "readme_actual": "4b3a98fc344f393fb6f4188a36fd9a01c83470255b0beb773fe1ab6769eb83ad",
+    "readme_index": "3d7867ec8f8c13a289c9b7e09d959b2644a4bfdc42e5b43dc9d4134ce55a5dfc"
+  }
+}

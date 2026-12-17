@@ -557,7 +557,7 @@
     "public_gds_check_sha256": "27c731cd226ed219d2d5ccaa2646f97f3c2174641da61027750d5011cc7ba3a5",
     "public_macro_view_sets": 2
   },
-  "snapshot": "2026-11-14",
+  "snapshot": "2026-11-20",
   "nodes": [
     {
       "id": "contract",
@@ -963,12 +963,13 @@
       "lane": 4,
       "title": "CPU / GPU 提问与模型边界",
       "status": "partial",
-      "summary": "冻结12题双端通过；扩展√3仍答错",
-      "detail": "同一冻结模型和输入，CPU RTL/GPU SimX各12题通过，81步token、1296个hidden值和20736个logits值逐位一致。问候、自我介绍、天气诚实回退和固定加法覆盖齐；根号3扩展回答错误保留。SimX不用于GPU性能结论，开放表达质量仍需教师审核。",
+      "summary": "GPU RTL 6/12 题配对已独立验收",
+      "detail": "锁定 GPU RTL 已独立核验 12/24 次运行、6/12 题基线/优化配对，逐 token/hidden/logits 一致。已配对题的首 token 内核周期减少 36.75–38.56%，会话内核周期减少 31.43–33.19%。这是 GPU 内核入口至返回的 mcycle 累计，排除排队和传输；主机仿真墙钟另列。尚无布线后频率和完整输入至显示时延签核，不能据此认定全部 12 题或 PPA 通过。 冻结 12 题 SimX 功能与 CPU RTL 历史证据分别保留；扩展根号3回答仍错误。",
       "links": [
         "8-本轮实验/Nano冻结问题双端验收-20261108/completion.json",
         "8-本轮实验/根号3提问结果/result.json",
-        "8-本轮实验/根号3提问结果/跨后端核对.json"
+        "8-本轮实验/根号3提问结果/跨后端核对.json",
+        "8-本轮实验/GPU-frozen12-timed-pair-20261120/independent-completed-0012.json"
       ],
       "seconds": 2280.4454010259997,
       "time_scope": "GPU12题全流程+本次CPU恢复5题流程；不含迁移前CPU7题，非双端完整总工时",
@@ -988,6 +989,11 @@
           "path": "8-本轮实验/根号3提问结果/跨后端核对.json",
           "exists": true,
           "sha256": "1542e163210ee274c4b60e985f79575c8129973c069a83a8c2fd721f6e4e94a3"
+        },
+        {
+          "path": "8-本轮实验/GPU-frozen12-timed-pair-20261120/independent-completed-0012.json",
+          "exists": true,
+          "sha256": "f6b915f9d60c4ec1ce249a10536444625ef6de21e315d45dc0d8b7c7c0ef07db"
         }
       ]
     },
@@ -1110,49 +1116,19 @@
       "lane": 6,
       "title": "映射硬件 / 物理来源",
       "status": "blocked",
-      "summary": "164 宏平面规划通过 · 签核 HOLD",
-      "detail": "164 个 SRAM 宏的边界和重叠检查通过，328 个供电引脚通过逻辑绑定检查。整机 10 ns 布局前 setup -7.42 ns、hold +0.31 ns。8×128 v3 DRC 0，20×64 v2 DRC 1，两种宏 LVS 均有顶层引脚不匹配。标准单元布局通过。布局估算 setup -7.96 ns，hold +0.31 ns。固定中线分块预检有 7 个宏跨线。重排宏、四块及顶层布线后签核与活动功耗待完成。 历史物理来源 32/50 项 SHA 匹配，仍有 18 项。",
+      "summary": "来源恢复32/50匹配，18仍缺",
+      "detail": "物理来源32/50项SHA精确匹配，仍18项未匹配；原物理身份与本轮PPA仍未建立。 在历史压缩视图26项及标准单元LIB27项核对之后，按发布生成规则恢复5项精确SHA匹配；旧审计作为历史保留。 新FF物理输入：4种存储形状5326条四态检查及整机结构检查已独立封存；标准单元映射另有独立收据；布局布线、STA及功耗继续验收。原物理身份与PPA仍HOLD。 新FF标准单元映射已独立重读封存：1547376个单元、79种真实库单元，未解析叶单元为0；综合单元面积21.096mm²，属于代价测量。整机映射后等价、布局布线、STA和功耗仍待验，不代表PPA合格。",
       "links": [
-        "8-本轮实验/GPU-physical-acceptance-20261114/GPU物理验收.md",
-        "8-本轮实验/GPU-physical-acceptance-20261114/gpu-floorplan/status.json",
-        "8-本轮实验/GPU-physical-acceptance-20261114/gpu-macro-supply-audit-v2/status.json",
-        "8-本轮实验/GPU-physical-acceptance-20261114/8x128-v3-native-lvs/status.json",
-        "8-本轮实验/GPU-physical-acceptance-20261114/gpu-placement-v2/status.json",
         "8-本轮实验/GPU生成规则物理恢复-20261110/binding-recheck.json",
         "8-本轮实验/GPU生成规则物理恢复-20261110/verification.json",
         "8-本轮实验/GPU生成规则物理恢复-20261110/completion.json",
         "8-本轮实验/GPU物理依赖公开来源核对-20261109/binding-recheck.json",
         "8-本轮实验/GPU压缩物理视图复核-20261108/completion.json"
       ],
-      "seconds": 814.6355254920002,
-      "time_scope": "OpenROAD 平面规划、布局前时序复测及布局成功轮墙钟之和；宏 LVS 和失败轮见验收记录",
+      "seconds": null,
+      "time_scope": "未记录完整制作耗时",
       "human_time": null,
       "evidence": [
-        {
-          "path": "8-本轮实验/GPU-physical-acceptance-20261114/GPU物理验收.md",
-          "exists": true,
-          "sha256": "b397313493ee69f5287bde46d0f57ef65841a9f9227ba9002adfe776dcdc6c91"
-        },
-        {
-          "path": "8-本轮实验/GPU-physical-acceptance-20261114/gpu-floorplan/status.json",
-          "exists": true,
-          "sha256": "ab9663468ad627987ec0f4812d760a6385ee6bea4040f5f8c37ac73691ba30a3"
-        },
-        {
-          "path": "8-本轮实验/GPU-physical-acceptance-20261114/gpu-macro-supply-audit-v2/status.json",
-          "exists": true,
-          "sha256": "bb8867a71c3c39e8bdedc81c7b1379109c4cad7171955524dc475d979eb9c5bf"
-        },
-        {
-          "path": "8-本轮实验/GPU-physical-acceptance-20261114/8x128-v3-native-lvs/status.json",
-          "exists": true,
-          "sha256": "dedf4ca1a8794e31d24e5559cdddf35b0e823b7faf6ba5e2e2b43dd0a4a65a0f"
-        },
-        {
-          "path": "8-本轮实验/GPU-physical-acceptance-20261114/gpu-placement-v2/status.json",
-          "exists": true,
-          "sha256": "b77feb9c09e67cc3bc7d783bd0a3b4d060d7332637f776768842f1ba5aeee312"
-        },
         {
           "path": "8-本轮实验/GPU生成规则物理恢复-20261110/binding-recheck.json",
           "exists": true,
@@ -1236,7 +1212,7 @@
         {
           "path": "00-教师审阅/04-未完成事项.md",
           "exists": true,
-          "sha256": "01477e3ea4c626b265bec57f7cbb6f940a32c9d98fdf20d9696721190609e799"
+          "sha256": "d281b229c2575e1eceba7bed1f0bffe048bca9f9e5495d53f783ce7229c7282c"
         }
       ]
     },
@@ -1341,7 +1317,7 @@
         {
           "path": "00-教师审阅/04-未完成事项.md",
           "exists": true,
-          "sha256": "01477e3ea4c626b265bec57f7cbb6f940a32c9d98fdf20d9696721190609e799"
+          "sha256": "d281b229c2575e1eceba7bed1f0bffe048bca9f9e5495d53f783ce7229c7282c"
         },
         {
           "path": "7-审计与验收/打包预检-20261108/completion.json",
@@ -1491,8 +1467,8 @@
       "lane": 6,
       "title": "SRAM包装与整机宏绑定",
       "status": "partial",
-      "summary": "5326条四态事务 · 164个宏实例",
-      "detail": "4种SRAM包装通过5326条四态事务，整机Yosys层级和端口检查确认164个宏实例。事务使用半周期替代模型，层级检查绑定接口声明。两种公开宏的原版模型通过3624条事务，LEF端口、TT Liberty和GDS单元名均已核对。剩余两种宏、整机时序等价及物理签核待验。 两种新宏的 1,702 条四态事务通过。OpenROAD 已链接整机 164 个实宏；10 ns 布局前缓冲修复后 setup −11.95 ns，原为 −326.54 ns。FMA 候选路径 setup +1.58 ns，整机 −7.42 ns。新宏 DRC/LVS 仍有违规。",
+      "summary": "完整原生 DRC/LVS 未签核",
+      "detail": "4种SRAM包装通过5326条四态事务，整机Yosys层级和端口检查确认164个宏实例。事务使用半周期替代模型，层级检查绑定接口声明。两种公开宏的原版模型通过3624条事务，LEF端口、TT Liberty和GDS单元名均已核对。剩余两种宏、整机时序等价及物理签核待验。 两种新宏的 1,702 条四态事务通过。OpenROAD 已链接整机 164 个实宏；10 ns 布局前缓冲修复后 setup −11.95 ns，原为 −326.54 ns。FMA 候选路径 setup +1.58 ns，整机 −7.42 ns。新宏 DRC/LVS 仍有违规。 SRAM 官方宏集成 DRC 使用部分黑盒 MAGLEF 视图，不能替代库内完整几何验证。同版完整 GDS 展开检查：新8×128及旧v3各175,181项，新20×64为194,857项；两种宏尚无完整原生 DRC/LVS 签核。",
       "links": [
         "8-本轮实验/GPU新SRAM整机绑定预检-20261111/status.json",
         "8-本轮实验/GPU新SRAM包装四态预检-20261111/status.json",
@@ -1510,7 +1486,8 @@
         "8-本轮实验/GPU公开SRAM独立通道替代预检-20261112/status.json",
         "8-本轮实验/GPU新实宏标准单元映射-20261112-221037/openroad-preplacement-repair/status.json",
         "8-本轮实验/GPU-FMA候选实宏映射-20261112-224536/openroad-fma-cone/status.json",
-        "8-本轮实验/GPU-FMA候选实宏映射-20261112-224536/openroad-fma-timing/status.json"
+        "8-本轮实验/GPU-FMA候选实宏映射-20261112-224536/openroad-fma-timing/status.json",
+        "8-本轮实验/SRAM-flat-native-GDS-DRC-v2-20261120/status.json"
       ],
       "seconds": 48.99059738200003,
       "time_scope": "4形状仿真与整机层级/端口检查墙钟之和",
@@ -1600,6 +1577,11 @@
           "path": "8-本轮实验/GPU-FMA候选实宏映射-20261112-224536/openroad-fma-timing/status.json",
           "exists": true,
           "sha256": "e97af7ff3d7ef8dfd771fc0a8c16956b1238cd6e360e8a38d8b033c0fe04da47"
+        },
+        {
+          "path": "8-本轮实验/SRAM-flat-native-GDS-DRC-v2-20261120/status.json",
+          "exists": true,
+          "sha256": "baa501f2290356922651c232731b1a48715b6fb6d1e4e45d7957e0c4f292f861"
         }
       ]
     }
@@ -2002,5 +1984,67 @@
     }
   ],
   "total_recorded_seconds": 13693.094096240999,
-  "timing_note": "仅为下列互不重复的已记录运行墙钟之和，不是整个项目耗时；不包含人工、未记录实验或失败尝试。"
+  "timing_note": "仅为下列互不重复的已记录运行墙钟之和，不是整个项目耗时；不包含人工、未记录实验或失败尝试。",
+  "gpu_llm_rtl_progress": {
+    "receipt_path": "8-本轮实验/GPU-frozen12-timed-pair-20261120/independent-completed-0012.json",
+    "receipt_sha256": "f6b915f9d60c4ec1ce249a10536444625ef6de21e315d45dc0d8b7c7c0ef07db",
+    "records": 12,
+    "paired_questions": 6,
+    "required_questions": 12,
+    "metrics": {
+      "ttft_kernel_cycles": {
+        "min": 36.74836800647746,
+        "max": 38.55557648752157
+      },
+      "decode_mean_kernel_cycles": {
+        "min": 26.548630475148073,
+        "max": 27.114299443675282
+      },
+      "session_kernel_cycles": {
+        "min": 31.425796849608687,
+        "max": 33.1933978350617
+      }
+    },
+    "note": "锁定 GPU RTL 已独立核验 12/24 次运行、6/12 题基线/优化配对，逐 token/hidden/logits 一致。已配对题的首 token 内核周期减少 36.75–38.56%，会话内核周期减少 31.43–33.19%。这是 GPU 内核入口至返回的 mcycle 累计，排除排队和传输；主机仿真墙钟另列。尚无布线后频率和完整输入至显示时延签核，不能据此认定全部 12 题或 PPA 通过。",
+    "physical_signoff": false,
+    "formal_promotion": false
+  },
+  "sram_native_gds_audit": {
+    "path": "8-本轮实验/SRAM-flat-native-GDS-DRC-v2-20261120/status.json",
+    "sha256": "baa501f2290356922651c232731b1a48715b6fb6d1e4e45d7957e0c4f292f861",
+    "note": "SRAM 官方宏集成 DRC 使用部分黑盒 MAGLEF 视图，不能替代库内完整几何验证。同版完整 GDS 展开检查：新8×128及旧v3各175,181项，新20×64为194,857项；两种宏尚无完整原生 DRC/LVS 签核。",
+    "physical_signoff": false,
+    "records": [
+      {
+        "tag": "new8",
+        "gds_sha256": "690c5ece5e0ff1f9f2754f29c285ee6cafd1979d18eb70b593decf384e09fbb6",
+        "exit_code": 0,
+        "drc_counts": [
+          175181
+        ],
+        "seconds": 106.32729414700225,
+        "log_sha256": "3cfa8a24824768bf93a36fe0752c26de204f84bbf38e1356942f008719ccefa5"
+      },
+      {
+        "tag": "new20",
+        "gds_sha256": "00e5a53d99bbf7c2420b1cf7f3690a059a30b6d5ff57cd4c947cd7e267e9cb4a",
+        "exit_code": 0,
+        "drc_counts": [
+          194857
+        ],
+        "seconds": 99.89463064299707,
+        "log_sha256": "bbc10ef5b2061aed6389fc263502995c3f6eb4e8af1b5688c7ddd75191bde1c8"
+      },
+      {
+        "tag": "baseline8",
+        "gds_sha256": "5fa6b85418c2ad80738b64af004b7a99d75bccc6c9c76e446e95d254d885c699",
+        "exit_code": 0,
+        "drc_counts": [
+          175181
+        ],
+        "seconds": 103.702083123997,
+        "log_sha256": "deb7c80cbe74af8b4ec7d230e810964612f79cd80cd75e7e116ee91251547ad1"
+      }
+    ]
+  }
 }

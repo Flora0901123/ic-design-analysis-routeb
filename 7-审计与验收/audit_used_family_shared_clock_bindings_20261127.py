@@ -1,0 +1,8 @@
+from pathlib import Path
+import sys,json,re,hashlib,collections
+R=Path(__file__).resolve().parents[1];E=R/'8-本轮实验';P=E/'GPU-physical-acceptance-20261114';B=P/'gpu-used-port-family-binding-20261125';sys.path.insert(0,str(R/'7-审计与验收'));from qualification_resource_guard import prepare,join
+prepare();join();source=B/'gpu-used-port-family-mapped.v';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();parent=json.loads((B/'receipt.json').read_text());assert sha(source)==parent['candidate_sha256'];data=source.read_bytes();pattern=re.compile(rb'(?ms)^[\t ]*(routeb_sc_(?:gpu_)?memory_(?:32x256|8x1024|8x128|20x64))[\t \r\n]+(\S+)[\t \r\n]*\((.*?)\);');counts=collections.Counter();rows=[]
+for match in pattern.finditer(data):
+ master,inst,body=match.groups();pins=dict(re.findall(rb'\.\s*(\w+)\s*\(([^()]*)\)',body));assert b'clk0' in pins and b'clk1' in pins,(master,inst);c0=re.sub(rb'\s+',b'',pins[b'clk0']);c1=re.sub(rb'\s+',b'',pins[b'clk1']);assert c0==c1,(inst,c0,c1);counts[master.decode()]+=1;rows.append({'master':master.decode(),'instance':inst.decode(),'clock_net':c0.decode()})
+assert dict(counts)==parent['macro_counts'] and len(rows)==164
+result={'status':'ALL_164_RAW_MEMORY_INSTANCES_HAVE_SHARED_CLOCK_PORTS','source_netlist_sha256':sha(source),'macro_counts':dict(counts),'clock_nets':sorted({x['clock_net'] for x in rows}),'instances':rows,'full_gpu_signoff':False,'scope':'Exact candidate netlist connection audit; validates applicability of per-memory shared-clock capture proof, not final skew/clock timing or whole-GPU functional equivalence'};(B/'shared-clock-binding-acceptance-20261127.json').write_text(json.dumps(result,indent=2));print(json.dumps({k:v for k,v in result.items() if k!='instances'}),flush=True)

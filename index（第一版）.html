@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五分钟大作业答辩 · Route B CPU+GPU 算子优化与前后端验证</title>
+<style>
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f8f9fb;
+  --bg-warm:#faf8f4;
+  --surface:#ffffff;
+  --surface2:#f3f5f8;
+  --line:#e2e6ed;
+  --line2:#cbd3df;
+  --text:#14181f;
+  --text2:#3d4654;
+  --text3:#687385;
+  --accent:#c84b2c;
+  --accent2:#a3381d;
+  --accent-soft:#fdf1ee;
+  --cpu:#d45d2a;
+  --cpu-soft:#fef2ec;
+  --gpu:#2563eb;
+  --gpu-soft:#eff6ff;
+  --pass:#15803d;
+  --pass-soft:#ecfdf3;
+  --warn:#b45309;
+  --warn-soft:#fef8eb;
+  --fail:#c81e1e;
+  --fail-soft:#fef2f2;
+  --purple:#6d28d9;
+  --purple-soft:#f5f3ff;
+  --sans:-apple-system,BlinkMacSystemFont,"Microsoft YaHei","PingFang SC","Noto Sans SC","Segoe UI",sans-serif;
+  --serif:"Songti SC","SimSun","Noto Serif SC",Georgia,serif;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"SFMono-Regular",monospace;
+  --shadow:0 8px 28px rgba(15,23,42,.07);
+  --shadow-sm:0 2px 10px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#eef1f6;color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+code{font-family:var(--mono);font-size:0.9em;background:var(--surface2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--accent2)}
+
+/* ===== 16:9 Scaled Stage ===== */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#e9edf3;overflow:hidden}
+#deck{position:relative;width:1600px;height:900px;background:var(--bg);box-shadow:0 24px 64px rgba(15,23,42,.18);border-radius:12px;overflow:hidden;transform-origin:center center;flex-shrink:0}
+:fullscreen #viewport,:-webkit-full-screen #viewport{background:#ffffff}
+:fullscreen #deck,:-webkit-full-screen #deck{border-radius:0;box-shadow:none}
+
+/* ===== Top HUD Bar ===== */
+.topbar{position:absolute;top:0;left:0;right:0;height:56px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);z-index:30}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--text);cursor:pointer}
+.brand-dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--cpu),var(--gpu));box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.nav-pills{display:flex;align-items:center;gap:6px}
+.nav-pill{padding:6px 12px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--text2);border:1px solid transparent;transition:all .18s;display:flex;align-items:center;gap:6px}
+.nav-pill:hover{background:var(--surface2);color:var(--text)}
+.nav-pill.active{background:var(--accent-soft);color:var(--accent2);border-color:rgba(200,75,44,.3)}
+.nav-pill .num{font-family:var(--mono);font-size:12px;opacity:.75}
+.nav-pill .dur{font-family:var(--mono);font-size:11px;color:var(--text3);font-weight:500}
+.nav-pill.active .dur{color:var(--accent)}
+.top-tools{display:flex;align-items:center;gap:8px}
+.tool-btn{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--text2);display:flex;align-items:center;gap:6px;transition:all .15s}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent)}
+.timer-badge{font-family:var(--mono);font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg-soft);color:var(--text);min-width:92px;text-align:center;cursor:pointer}
+.timer-badge.running{border-color:var(--pass);background:var(--pass-soft);color:var(--pass)}
+.timer-badge.warn{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.timer-badge.over{border-color:var(--fail);background:var(--fail-soft);color:var(--fail)}
+
+/* ===== Progress & Bottom Controls ===== */
+.progress-track{position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--surface2);z-index:40}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--cpu),var(--gpu));width:0%;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.footer-bar{position:absolute;bottom:4px;left:0;right:0;height:40px;padding:0 36px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.94);border-top:1px solid var(--line);font-size:12.5px;color:var(--text3);z-index:30}
+.footer-left{display:flex;align-items:center;gap:14px}
+.footer-right{display:flex;align-items:center;gap:8px}
+.kbd{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--line2);background:var(--surface);color:var(--text2)}
+.arrow-btn{padding:4px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;color:var(--text2);transition:all .15s}
+.arrow-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.arrow-btn:disabled{opacity:.38;cursor:not-allowed}
+
+/* ===== Slides Container ===== */
+.slide{position:absolute;top:56px;left:0;right:0;bottom:44px;padding:24px 36px 18px;opacity:0;pointer-events:none;transform:translateX(24px);transition:opacity .32s ease,transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;background:var(--bg)}
+.slide.active{opacity:1;pointer-events:auto;transform:translateX(0)}
+.slide.home-slide{top:0;bottom:4px;padding:42px 56px 34px;background:radial-gradient(ellipse 55% 45% at 88% 12%,rgba(37,99,235,.06),transparent 70%),radial-gradient(ellipse 45% 45% at 8% 92%,rgba(200,75,44,.06),transparent 70%),#ffffff}
+
+/* ===== Typography & Slide Header ===== */
+.s-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px;gap:20px;flex-shrink:0}
+.s-kicker{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:3px;display:flex;align-items:center;gap:8px}
+.s-kicker .badge{font-family:var(--sans);font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent2);letter-spacing:0}
+.s-title{font-size:28px;font-weight:800;line-height:1.22;color:var(--text);letter-spacing:-.015em}
+.s-lead{font-size:15px;color:var(--text2);margin-top:4px;line-height:1.45}
+.s-meta{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* ===== Reusable Cards & Controls ===== */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;min-height:0;position:relative}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-shrink:0}
+.panel-t{font-size:16px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.panel-sub{font-size:12.5px;color:var(--text3);font-family:var(--mono)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.tag.cpu{background:var(--cpu-soft);color:var(--cpu);border:1px solid rgba(212,93,42,.25)}
+.tag.gpu{background:var(--gpu-soft);color:var(--gpu);border:1px solid rgba(37,99,235,.25)}
+.tag.pass{background:var(--pass-soft);color:var(--pass);border:1px solid rgba(21,128,61,.25)}
+.tag.warn{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(180,83,9,.28)}
+.tag.fail{background:var(--fail-soft);color:var(--fail);border:1px solid rgba(200,30,30,.25)}
+.tag.neutral{background:var(--surface2);color:var(--text2);border:1px solid var(--line)}
+
+.btn-group{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:3px;gap:3px}
+.seg-btn{padding:5px 12px;border-radius:6px;font-size:13px;font-weight:600;color:var(--text2);transition:all .16s}
+.seg-btn:hover{color:var(--text)}
+.seg-btn.active{background:var(--surface);color:var(--accent2);box-shadow:0 1px 4px rgba(15,23,42,.08)}
+.act-btn{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid var(--line2);background:var(--surface);color:var(--text);display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.act-btn:hover{border-color:var(--accent);color:var(--accent)}
+.act-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.act-btn.primary:hover{background:var(--accent2)}
+
+.clickable-kpi{cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.clickable-kpi:hover{transform:translateY(-2px);border-color:var(--accent)!important;box-shadow:0 8px 20px rgba(200,75,44,.12)}
+
+/* ===== Home Cover Layout ===== */
+.home-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.home-grid{display:grid;grid-template-columns:1.05fr 1.15fr;gap:42px;flex:1;min-height:0;align-items:center}
+.home-eyebrow{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:14px}
+.home-title{font-size:48px;font-weight:900;line-height:1.18;color:var(--text);margin-bottom:18px;letter-spacing:-.02em}
+.home-title em{font-style:normal;color:var(--accent)}
+.home-q{font-size:18px;line-height:1.65;color:var(--text2);background:var(--bg-warm);border-left:4px solid var(--accent);padding:14px 18px;border-radius:0 12px 12px 0;margin-bottom:24px}
+.home-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.home-kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.home-kpi b{display:block;font-size:28px;font-weight:900;font-family:var(--mono);color:var(--text);line-height:1.15}
+.home-kpi span{display:block;font-size:13px;color:var(--text3);margin-top:4px}
+.home-cta{display:flex;align-items:center;gap:14px}
+.start-btn{padding:14px 28px;border-radius:12px;background:var(--accent);color:#fff;font-size:17px;font-weight:700;box-shadow:0 10px 24px rgba(200,75,44,.25);transition:all .18s;display:inline-flex;align-items:center;gap:10px}
+.start-btn:hover{background:var(--accent2);transform:translateY(-2px)}
+.chapter-grid{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);gap:14px;height:100%}
+.chap-card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:all .2s;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.chap-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.chap-card .c-top{display:flex;justify-content:space-between;align-items:center}
+.chap-card .c-no{font-family:var(--mono);font-size:14px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:7px}
+.chap-card .c-time{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text3)}
+.chap-card h3{font-size:20px;font-weight:800;color:var(--text);margin:10px 0 6px}
+.chap-card p{font-size:13.5px;color:var(--text2);line-height:1.45}
+.chap-card .c-metric{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--gpu);margin-top:8px}
+
+/* ===== Slide 01: Background & Roadmap ===== */
+.s1-top{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;margin-bottom:14px;flex-shrink:0}
+.s1-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.s1-card h3{font-size:16px;font-weight:800;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.s1-card p,.s1-card li{font-size:14.5px;line-height:1.55;color:var(--text2)}
+.s1-card ul{padding-left:18px}
+.s1-roadmap{flex:1;min-height:0}
+.s1-bottom{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;flex-shrink:0}
+.rubric-chip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:12px}
+.rubric-pts{font-family:var(--mono);font-size:22px;font-weight:900;color:var(--accent);min-width:52px}
+.rubric-chip b{display:block;font-size:14px;color:var(--text)}
+.rubric-chip span{display:block;font-size:12px;color:var(--text3);margin-top:2px}
+
+/* ===== Slide 02: Baseline QA Demo ===== */
+.s2-layout{display:grid;grid-template-columns:1.52fr 1fr;gap:16px;flex:1;min-height:0}
+.qa-stage{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.qa-bubble{border-radius:12px;padding:13px 16px;border:1.5px solid var(--line);background:var(--bg-soft)}
+.qa-bubble.ans{background:var(--accent-soft);border-color:rgba(200,75,44,.35)}
+.qa-label{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--text3);letter-spacing:.06em;margin-bottom:5px;display:flex;justify-content:space-between}
+.qa-text{font-size:22px;font-weight:800;color:var(--text);min-height:32px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.token-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tok-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;padding:5px 7px;border-radius:9px;border:1.5px solid var(--line2);background:var(--surface);transition:all .22s;position:relative}
+.tok-chip.sp{background:var(--surface2);border-style:dashed;color:var(--text3)}
+.tok-chip.unk{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.tok-chip.out{background:#fff;border-color:rgba(200,75,44,.45);opacity:.28;transform:scale(.92)}
+.tok-chip.out.shown{opacity:1;transform:scale(1);background:var(--accent-soft);border-color:var(--accent)}
+.tok-chip.out.active-now{box-shadow:0 0 0 3px rgba(200,75,44,.25)}
+.tok-ch{font-size:18px;font-weight:800;line-height:1.2}
+.tok-id{font-family:var(--mono);font-size:10.5px;color:var(--text3);margin-top:2px}
+.live-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.m-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.m-card .mk{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--text3)}
+.m-card .mv{font-family:var(--mono);font-size:22px;font-weight:900;color:var(--text);margin:2px 0}
+.m-card .ms{font-size:12px;color:var(--text3)}
+.hook-banner{margin-top:auto;padding:12px 16px;border-radius:11px;background:linear-gradient(90deg,#1e293b,#334155);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hook-banner button{background:#fff;color:#1e293b;padding:6px 14px;border-radius:7px;font-size:13px;font-weight:800;white-space:nowrap;flex-shrink:0}
+
+/* ===== Slide 03: Bottleneck & Dataflow ===== */
+.s3-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;flex:1;min-height:0}
+.dim-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px;flex-shrink:0}
+.dim-card{border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--surface);cursor:pointer;transition:all .16s}
+.dim-card:hover,.dim-card.active{border-color:var(--accent);background:var(--accent-soft)}
+.dim-card.hot{border-color:var(--fail);background:var(--fail-soft)}
+.dim-card h4{font-size:14.5px;font-weight:800;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
+.dim-card p{font-size:12.5px;color:var(--text2);line-height:1.4}
+
+/* ===== Slide 04: Optimization & Convergence ===== */
+.s4-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.s4-tab-view{display:none;flex:1;min-height:0}
+.s4-tab-view.active{display:grid;gap:16px}
+.s4-conv-grid{grid-template-columns:1.42fr 1fr}
+.s4-diff-grid{grid-template-columns:1fr 1fr}
+.s4-ai-grid{grid-template-columns:1.2fr 1fr}
+.node-detail{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1;overflow:auto}
+.ver-table{width:100%;border-collapse:collapse;font-size:12px}
+.ver-table th,.ver-table td{padding:4.5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ver-table th{background:var(--surface2);font-weight:700;color:var(--text2);font-size:11.5px}
+.ver-table tr{cursor:pointer;transition:background .15s}
+.ver-table tr:hover{background:var(--bg-soft)}
+.ver-table tr.sel{background:var(--accent-soft)}
+.code-box{font-family:var(--mono);font-size:12.5px;line-height:1.55;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;color:var(--text)}
+.code-bad{background:#fef2f2;color:#991b1b;padding:1px 4px;border-radius:4px;font-weight:700}
+.code-good{background:#ecfdf3;color:#166534;padding:1px 4px;border-radius:4px;font-weight:700}
+
+/* ===== Slide 05: Sync 4-Grid Verification ===== */
+.s5-layout{display:grid;grid-template-columns:1.18fr 1fr;gap:16px;flex:1;min-height:0}
+.sync-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;flex:1;min-height:0}
+.sync-cell{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface);display:flex;flex-direction:column;gap:6px;min-height:0}
+.sync-cell.opt{border-color:rgba(21,128,61,.45);background:linear-gradient(180deg,#ffffff,#f5fcf7)}
+.sync-cell.hold{border-style:dashed;border-color:var(--warn);background:var(--warn-soft)}
+.sync-out{font-size:17px;font-weight:800;color:var(--text);min-height:26px;background:var(--bg-soft);border-radius:8px;padding:5px 9px;border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog-bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.prog-bar>i{display:block;height:100%;width:0%;border-radius:99px;transition:width .08s linear}
+.metric-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.metric-tbl th,.metric-tbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}
+.metric-tbl th:first-child,.metric-tbl td:first-child{text-align:left;font-weight:700}
+.metric-tbl th{background:var(--surface2);color:var(--text2);font-size:12px}
+.metric-tbl tr.clickable-row{cursor:pointer}
+.metric-tbl tr.clickable-row:hover{background:var(--accent-soft)}
+.imp-pos{color:var(--pass);font-weight:800;font-family:var(--mono)}
+.check-list{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:2px}
+.check-item{font-size:11.8px;line-height:1.32;background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:var(--text2)}
+.check-item.span2{grid-column:1 / -1}
+.check-item b{color:var(--text)}
+
+/* ===== Slide 06: Summary & Outlook ===== */
+.s6-heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:14px;flex-shrink:0}
+.hero-box{border-radius:16px;padding:18px 22px;border:1.5px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.hero-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--accent))}
+.hero-box .hk{font-size:13.5px;font-weight:700;color:var(--text2);margin-bottom:6px}
+.hero-box .hv{font-family:var(--mono);font-size:34px;font-weight:900;color:var(--c,var(--accent));line-height:1.15}
+.hero-box .hs{font-size:13.5px;color:var(--text2);margin-top:6px;line-height:1.45}
+.s6-mid{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;flex:1;min-height:0}
+.cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.cost-item{background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.cost-item h4{font-size:14px;font-weight:800;margin-bottom:4px;display:flex;justify-content:space-between}
+.cost-item p{font-size:13px;color:var(--text2);line-height:1.45}
+.closure-list{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.closure-q{background:var(--bg-warm);border:1px solid rgba(200,75,44,.25);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px}
+.closure-q>b{display:block;font-size:14.5px;color:var(--accent2);margin-bottom:3px}
+.closure-q span{font-size:14.5px;color:var(--text);line-height:1.5}
+.closure-q span b{display:inline;color:var(--text);font-weight:800}
+
+/* ===== Tooltip & Evidence Modal ===== */
+#tip{position:fixed;z-index:999;pointer-events:none;background:#111827;color:#f9fafb;padding:8px 12px;border-radius:8px;font-size:12.5px;line-height:1.45;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .12s}
+#modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+#modal-backdrop.open{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:680px;width:100%;padding:24px 28px;box-shadow:0 24px 60px rgba(15,23,42,.25);border:1px solid var(--line)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-h h3{font-size:20px;font-weight:800}
+.modal-body{font-size:14px;line-height:1.65;color:var(--text2)}
+.modal-sha{font-family:var(--mono);font-size:12px;background:var(--surface2);padding:10px 12px;border-radius:8px;border:1px solid var(--line);margin-top:10px;word-break:break-all;color:var(--text)}
+
+/* ===== SVG Helpers & Animations ===== */
+@keyframes dashFlow{to{stroke-dashoffset:-28}}
+.flow-anim{stroke-dasharray:8 6;animation:dashFlow 1.1s linear infinite}
+.paused .flow-anim{animation-play-state:paused}
+@keyframes pulseRing{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.75;transform:scale(1.12)}}
+svg text{font-family:var(--sans)}
+</style>
+</head>
+<body>
+<div id="viewport">
+<div id="deck">
+
+<!-- ================= TOP HUD BAR ================= -->
+<header class="topbar" id="topbar" style="display:none">
+  <div class="brand" onclick="goSlide(0)" title="返回首页 (Esc)">
+    <span class="brand-dot"></span>
+    <span>Route B · CPU+GPU 算子优化五分钟答辩</span>
+  </div>
+  <nav class="nav-pills" id="navPills"></nav>
+  <div class="top-tools">
+    <div class="timer-badge" id="timerBadge" onclick="toggleTimer()" ondblclick="resetTimer()" title="点击开始/暂停 5 分钟答辩计时，双击归零">00:00 / 5:00</div>
+    <button class="tool-btn" onclick="goSlide(0)" title="返回首页 (Esc)">首页</button>
+    <button class="tool-btn" onclick="toggleFullscreen()" title="全屏演示 (F)">全屏</button>
+  </div>
+</header>
+
+<!-- ================= HOME COVER (SLIDE 0) ================= -->
+<section class="slide home-slide active" id="slide-0">
+  <div class="home-top">
+    <div class="brand" style="cursor:default">
+      <span class="brand-dot"></span>
+      <span>《集成电路设计与分析》大作业答辩 · Route B (VexRiscv CPU + Vortex GPU)</span>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="tag pass">全部基于实测封存证据</span>
+      <span class="tag neutral">离线单文件 · 16:9</span>
+      <button class="tool-btn" onclick="toggleFullscreen()">全屏演示 (F)</button>
+    </div>
+  </div>
+  <div class="home-grid">
+    <div>
+      <div class="home-eyebrow">5-MINUTE RESEARCH DEFENSE · CPU &amp; GPU CO-OPTIMIZATION</div>
+      <h1 class="home-title">向芯片上的 AI 提一个问题：<br><em>时间花在哪，怎么让它答得更快？</em></h1>
+      <div class="home-q">
+        围绕 <b>P1 / P2 / P3</b> 三个冻结算子与 <b>NanoChat</b> 极小模型，完整走通：<br>
+        <b>发现问题 A → 剖析瓶颈 B → 提出方案 F → 多轮失败与收敛 → 前后端位精确验证</b>。
+      </div>
+      <div class="home-kpis">
+        <div class="home-kpi clickable-kpi" onclick="openEvidence('gpu_r1a')">
+          <b style="color:var(--gpu)">+9.57%</b>
+          <span>GPU 1000 题等权提速<br>(P3 +18.32% · 零 RTL 改动)</span>
+        </div>
+        <div class="home-kpi clickable-kpi" onclick="openEvidence('cpu_4000')">
+          <b style="color:var(--cpu)">+5.71%</b>
+          <span>CPU 四格 4000 次零失配<br>(RTL = 门级 9 字段全一致)</span>
+        </div>
+        <div class="home-kpi clickable-kpi" onclick="openEvidence('gpu_nano12')">
+          <b style="color:var(--pass)">-38.70%</b>
+          <span>GPU 12 题 TTFT 周期降幅<br>(CPU TTFT -4.61% · 逐位一致)</span>
+        </div>
+      </div>
+      <div class="home-cta">
+        <button class="start-btn" onclick="startDefense()">▶ 开始五分钟答辩汇报</button>
+        <span style="font-size:13.5px;color:var(--text3)">快捷键：<span class="kbd">←</span> <span class="kbd">→</span> 翻页 · <span class="kbd">Esc</span> 回首页 · <span class="kbd">F</span> 全屏</span>
+      </div>
+    </div>
+    <div class="chapter-grid" id="homeChapters"></div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 01: 研究背景与目标 (20s) ================= -->
+<section class="slide" id="slide-1">
+  <div class="s-head">
+    <div>
+      <div class="s-kicker">01 · 研究背景与目标 <span class="badge">建议讲解 20 秒</span></div>
+      <h2 class="s-title">我们要解决什么问题？——让双平台芯片上的 AI 答得更快且一字不差</h2>
+      <p class="s-lead">首先，我们选择 Route B 双平台路线，围绕冻结算子与小模型问答，在不牺牲逐位正确性的前提下定位瓶颈并实现端到端加速。</p>
+    </div>
+    <div class="s-meta">
+      <button class="act-btn" onclick="replayRoadmap()">↻ 重播路线图</button>
+      <span class="tag cpu">VexRiscv RV32IM</span>
+      <span class="tag gpu">Vortex 1c2w4t GPU</span>
+    </div>
+  </div>
+
+  <div class="s1-top">
+    <div class="s1-card">
+      <h3><span class="tag neutral">研究对象</span> 三个冻结算子 + NanoChat 模型</h3>
+      <p><b>P1 稀疏注意力</b>（主指标 <b>TTFT</b>）、<b>P2 分段注意力</b>（主指标 <b>TPOT</b>）、<b>P3 量化 MoE 专家层</b>（主指标 <b>E2E</b>），组装为 <b>11,344 参数</b>、1 层、INT8 量化小模型 <code>ptq.npz</code>。</p>
+    </div>
+    <div class="s1-card">
+      <h3><span class="tag gpu">实验平台</span> 前后端软硬件全链</h3>
+      <p>前端：Verilator 5.040 驱动 CPU RTL 与锁定 Vortex <code>librtlsim.so</code>（100 MHz 硬件周期口径）。后端：SKY130HD 10 ns 标准单元综合、OpenROAD 布局布线、Magic 原生天线与 Netgen LVS。</p>
+    </div>
+    <div class="s1-card">
+      <h3><span class="tag pass">个人贡献</span> 全链条实证与边界守门</h3>
+      <p>独立完成双端算子剖析与多轮迭代（含失败反例留档）、CPU 4000 次与 GPU 1000 次封存、12 题问答配对、<code>32×256 v5r14</code> 物理签核及 4 项 IC 理论实测对照。</p>
+    </div>
+  </div>
+
+  <div class="panel s1-roadmap">
+    <div class="panel-h">
+      <div class="panel-t">动态研究逻辑与技术路线图 <span style="font-weight:500;font-size:13px;color:var(--text3)">（遵循“发现问题 A → 共性瓶颈 B → 方案 F → 仿真验证 → 结论”闭环）</span></div>
+      <div class="panel-sub">悬停或点击任意节点可跳转对应章节</div>
+    </div>
+    <svg id="roadmapSvg" viewBox="0 0 1490 255" style="width:100%;height:100%"></svg>
+  </div>
+
+  <div class="s1-bottom">
+    <div class="rubric-chip"><div class="rubric-pts">40分</div><div><b>合规与正确性</b><span>SPEC、4000+1000 算子、24 次问答零失配</span></div></div>
+    <div class="rubric-chip"><div class="rubric-pts">20分</div><div><b>理解与研究能力</b><span>瓶颈解剖、消融反汇编、失败反例反思</span></div></div>
+    <div class="rubric-chip"><div class="rubric-pts">20分</div><div><b>优化晋升与交互</b><span>双端跨过 5%/2% 满分档、代价透明披露</span></div></div>
+    <div class="rubric-chip"><div class="rubric-pts">20分</div><div><b>报告与课程理论</b><span>逻辑努力/Elmore/功耗/时序 4 项实测对照</span></div></div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 02: Baseline 问答演示 (40s) ================= -->
+<section class="slide" id="slide-2">
+  <div class="s-head">
+    <div>
+      <div class="s-kicker">02 · Baseline 优化前表现 <span class="badge">建议讲解 40 秒</span></div>
+      <h2 class="s-title">优化前向芯片提问：回答逐位准确，但单句耗时高达数千万周期</h2>
+      <p class="s-lead">我们先看优化前的真实问答回放：文本切成 Token 送入芯片，区分<b>硬件周期时间 (@100 MHz)</b> 与<b>电脑仿真墙钟</b>，也区分<b>回答质量</b>与<b>计算正确性</b>。</p>
+    </div>
+    <div class="s-meta">
+      <div class="btn-group" id="s2PlatBtns">
+        <button class="seg-btn active" onclick="setS2Mode('cpu_rtl')">CPU RTL</button>
+        <button class="seg-btn" onclick="setS2Mode('gpu_rtl')">GPU RTLSIM</button>
+        <button class="seg-btn" onclick="setS2Mode('cpu_gate')">CPU 后端门级</button>
+      </div>
+      <div class="btn-group" id="s2QBtns">
+        <button class="seg-btn active" onclick="setS2Q('sqrt5')">根号5等于几</button>
+        <button class="seg-btn" onclick="setS2Q('add1')">一加一等于几？</button>
+        <button class="seg-btn" onclick="setS2Q('hello')">你好呀(门级对照)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="s2-layout">
+    <div class="panel">
+      <div class="panel-h">
+        <div class="panel-t" id="s2PanelTitle">交互式逐 Token 问答回放 · Baseline</div>
+        <div style="display:flex;gap:6px">
+          <button class="act-btn primary" id="s2PlayBtn" onclick="toggleS2Play()">▶ 播放问答</button>
+          <button class="act-btn" onclick="replayS2()">↻ 重播</button>
+          <button class="act-btn" onclick="skipS2()">⏭ 跳过</button>
+        </div>
+      </div>
+
+      <div class="qa-stage">
+        <div class="qa-bubble">
+          <div class="qa-label"><span>INPUT · 提问与分词编码 (Tokenizer 词表 256 / 字符 106)</span><span id="s2TokNote"></span></div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <div class="qa-text" id="s2PromptText" style="min-width:165px"></div>
+            <div style="color:var(--text3);font-weight:800">→</div>
+            <div class="token-strip" id="s2InTokens" style="margin-top:0"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--line)">
+          <span class="tag gpu" id="s2ChipTag">芯片执行中</span>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-family:var(--mono);color:var(--text2);margin-bottom:4px">
+              <span id="s2PhaseText">等待启动...</span>
+              <span id="s2CycleLive">0 cycles (0.00 ms @ 100 MHz)</span>
+            </div>
+            <div class="prog-bar"><i id="s2ProgFill" style="background:linear-gradient(90deg,var(--cpu),var(--accent))"></i></div>
+          </div>
+        </div>
+
+        <div class="qa-bubble ans">
+          <div class="qa-label"><span>OUTPUT · 芯片逐 Token 自回归生成</span><span id="s2MatchBadge" class="tag pass">与 Host Golden 逐位一致 ✓</span></div>
+          <div class="qa-text" id="s2OutText">（点击“播放问答”查看逐 Token 生成）</div>
+          <div class="token-strip" id="s2OutTokens"></div>
+        </div>
+
+        <div class="live-metrics" id="s2Metrics"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <div class="panel-h" style="margin-bottom:0">
+        <div class="panel-t">实测时间轴与关键工程区分</div>
+        <span class="panel-sub" id="s2EvidenceTag">点击看证据</span>
+      </div>
+      <svg id="s2TimelineSvg" viewBox="0 0 560 210" style="width:100%;height:205px;flex-shrink:0"></svg>
+
+      <div style="background:var(--warn-soft);border:1px solid rgba(180,83,9,.3);border-radius:11px;padding:11px 14px;font-size:13.5px;line-height:1.5;color:var(--text2)" id="s2ExplainBox"></div>
+
+      <div style="background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-size:13px;line-height:1.5;color:var(--text2)" id="s2WallBox"></div>
+
+      <div class="hook-banner">
+        <span>❓ 问题 A：完成一次回答要跑这么多周期，时间究竟花在了哪里？</span>
+        <button onclick="goSlide(3)">定位瓶颈 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 03: 算子分析与瓶颈定位 (45s) ================= -->
+<section class="slide" id="slide-3">
+  <div class="s-head">
+    <div>
+      <div class="s-kicker">03 · 算子分析与瓶颈定位 <span class="badge">建议讲解 45 秒</span></div>
+      <h2 class="s-title">解剖核心瓶颈 B：真正拖慢芯片的不是乘加，而是“重复换算与软件除法”</h2>
+      <p class="s-lead">接着，我们按老师黑板上的三维度——<b>数据类型转换、数据搬运、数据计算</b>——拆解算子数据流与真实周期/指令剖析。</p>
+    </div>
+    <div class="s-meta">
+      <button class="act-btn" id="s3AnimBtn" onclick="toggleS3Anim()">⏸ 暂停数据流</button>
+      <div class="btn-group" id="s3FocusBtns">
+        <button class="seg-btn active" onclick="setS3Focus('all')">全景三维度</button>
+        <button class="seg-btn" onclick="setS3Focus('conv')">聚焦：类型转换</button>
+        <button class="seg-btn" onclick="setS3Focus('move')">数据搬运</button>
+        <button class="seg-btn" onclick="setS3Focus('comp')">数据计算</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="s3-layout">
+    <div class="panel">
+      <div class="panel-h">
+        <div class="panel-t">三算子动态数据流与三维度开销解剖</div>
+        <span class="panel-sub">红色高亮 = 本项目核心主瓶颈</span>
+      </div>
+      <div class="dim-cards">
+        <div class="dim-card hot" id="dim-conv" onclick="setS3Focus('conv')">
+          <h4>① 数据类型转换 <span class="tag fail">主瓶颈</span></h4>
+          <p>CPU <code>rne_div(n,32768)</code> 调 64 位软除；GPU 循环内反复拆解 IEEE 尾数指数 + <code>O(b)</code> 位扫描循环。</p>
+        </div>
+        <div class="dim-card" id="dim-move" onclick="setS3Focus('move')">
+          <h4>② 数据搬运 <span class="tag warn">次瓶颈</span></h4>
+          <p>P1 冒泡选 Top-K；CPU <code>matmul</code> 内层算地址乘法；GPU 88 次逐字节清零；16KiB I-Cache 冷取指。</p>
+        </div>
+        <div class="dim-card" id="dim-comp" onclick="setS3Focus('comp')">
+          <h4>③ 数据计算 <span class="tag pass">紧凑高效</span></h4>
+          <p>INT8×INT8→INT32 整型点积、冻结 <code>exp/SiLU</code> 查表，实际循环体小但被外围控制与换算淹没。</p>
+        </div>
+      </div>
+      <svg id="s3FlowSvg" viewBox="0 0 820 380" style="width:100%;flex:1;min-height:0"></svg>
+    </div>
+
+    <div class="panel" style="display:flex;flex-direction:column;gap:12px">
+      <div class="panel-h" style="margin-bottom:0">
+        <div class="panel-t">真实实测剖析：为什么锁定这些热点？</div>
+        <div class="btn-group" id="s3ChartMode">
+          <button class="seg-btn active" onclick="setS3Chart('cpu')">CPU 周期拆解</button>
+          <button class="seg-btn" onclick="setS3Chart('gpu')">GPU 热点归因</button>
+        </div>
+      </div>
+      <svg id="s3ProfSvg" viewBox="0 0 570 305" style="width:100%;height:300px;flex-shrink:0"></svg>
+      <div id="s3InsightBox" style="background:var(--bg-warm);border:1px solid rgba(200,75,44,.25);border-left:4px solid var(--accent);border-radius:0 11px 11px 0;padding:12px 15px;font-size:13.8px;line-height:1.58;color:var(--text);flex:1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 04: 优化方案与迭代收敛 (65s) ================= -->
+<section class="slide" id="slide-4">
+  <div class="s-head">
+    <div>
+      <div class="s-kicker">04 · 优化方案与迭代收敛过程 <span class="badge">核心重点 · 建议讲解 65 秒</span></div>
+      <h2 class="s-title">方案 F 并非一步到位：从多次失败与性能回退中收敛出最优设计</h2>
+      <p class="s-lead">这个问题很麻烦：盲目展开和满 Warp 并行都踩了坑！所以，我们保留全部失败实验，靠实测一步步收敛到最终方案。</p>
+    </div>
+    <div class="s-meta">
+      <div class="btn-group" id="s4MainTabs">
+        <button class="seg-btn active" onclick="setS4Tab('conv')">📈 动态迭代收敛曲线</button>
+        <button class="seg-btn" onclick="setS4Tab('diff')">⚡ 优化前后结构对比</button>
+        <button class="seg-btn" onclick="setS4Tab('ai')">🤖 AI 辅助优化闭环</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="s4-body">
+    <!-- TAB A: Convergence Curve -->
+    <div class="s4-tab-view s4-conv-grid active" id="s4-tab-conv">
+      <div class="panel">
+        <div class="panel-h">
+          <div class="btn-group" id="s4TrackBtns">
+            <button class="seg-btn active" onclick="setS4Track('gpu')">GPU 算子收敛 (+9.57%)</button>
+            <button class="seg-btn" onclick="setS4Track('cpu')">CPU Nano 收敛 (-4.61%)</button>
+            <button class="seg-btn" onclick="setS4Track('phy')">物理 32×256 天线/时序收敛</button>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="act-btn primary" id="s4PlayBtn" onclick="playS4Curve()">▶ 逐步播放</button>
+            <button class="act-btn" onclick="replayS4Curve()">↻ 重播</button>
+            <button class="act-btn" onclick="skipS4Curve()">⏭ 全部绘制</button>
+          </div>
+        </div>
+        <svg id="s4CurveSvg" viewBox="0 0 850 385" style="width:100%;flex:1;min-height:0"></svg>
+        <div style="font-size:12.5px;color:var(--text3);margin-top:6px;display:flex;justify-content:space-between">
+          <span>💡 提示：点击曲线上任意节点或右侧表格行，查看该轮发现的问题、踩坑与改进</span>
+          <span id="s4TrackSource" style="font-family:var(--mono)"></span>
+        </div>
+      </div>
+
+      <div class="panel" style="gap:10px">
+        <div class="panel-h" style="margin-bottom:0">
+          <div class="panel-t" id="s4NodeTitle">迭代版本台账与节点详情</div>
+          <span class="tag neutral" id="s4NodeBadge">点击节点切换</span>
+        </div>
+        <div style="max-height:275px;overflow:auto;border:1px solid var(--line);border-radius:10px;flex-shrink:0">
+          <table class="ver-table" id="s4VerTable"></table>
+        </div>
+        <div class="node-detail" id="s4NodeDetail"></div>
+      </div>
+    </div>
+
+    <!-- TAB B: Before/After Architecture Diff -->
+    <div class="s4-tab-view s4-diff-grid" id="s4-tab-diff">
+      <div class="panel" style="gap:10px">
+        <div class="panel-h" style="margin-bottom:0">
+          <div class="panel-t"><span class="tag gpu">GPU R1a</span> 零 RTL 改动四项标量外提对比</div>
+          <span class="tag pass">1000 题 +9.57% · 指令 -14.93%</span>
+        </div>
+        <svg id="s4GpuDiffSvg" viewBox="0 0 700 265" style="width:100%;height:255px;flex-shrink:0"></svg>
+        <div class="code-box"><span class="code-bad">// 优化前（每次循环重复拆解 + O(b) 位扫描）</span>
+for(j=0..15) scale_to_q511(acc, scale); <span style="color:#64748b">// 16× 重复 unpack IEEE</span>
+for(p=denom; p&gt;1; p&gt;&gt;=1) ++shift;       <span style="color:#64748b">// O(b) 串行循环</span>
+
+<span class="code-good">// 优化后 R1a（循环外预解包 + O(1) 移位 RNE + 定长展开）</span>
+s_meta = unpack_scale_once(scale);      <span style="color:#15803d">// 循环外仅 1 次</span>
+q = (val &gt;&gt; sh) + rne_bit_O1(val, sh);  <span style="color:#15803d">// O(1) 移位 + 偶舍入，逐位等值</span></div>
+      </div>
+
+      <div class="panel" style="gap:10px">
+        <div class="panel-h" style="margin-bottom:0">
+          <div class="panel-t"><span class="tag cpu">CPU Final</span> <code>stride + rne15</code> 紧凑访存与移位对比</div>
+          <span class="tag pass">Nano TTFT -4.61% · E2E -5.83%</span>
+        </div>
+        <svg id="s4CpuDiffSvg" viewBox="0 0 700 265" style="width:100%;height:255px;flex-shrink:0"></svg>
+        <div class="code-box"><span class="code-bad">// 优化前（软件 64 位除法 + 内层地址乘法）</span>
+rne_div(n, 32768);        <span style="color:#64748b">// 反汇编调用 __udivdi3 / __umoddi3</span>
+acc += a[k] * w[k*out+j]; <span style="color:#64748b">// 每拍重复做地址乘法</span>
+
+<span class="code-good">// 优化后 stride_rne15（零软除移位 + 指针步进，避免 matmul4 膨胀）</span>
+rne15(n);                 <span style="color:#15803d">// 移位 >>15 + 0x7fff 偶舍入，反汇编零除法调用</span>
+acc += a[k] * (*p); p += stride; <span style="color:#15803d">// 代码紧凑不冲刷 I-Cache</span></div>
+      </div>
+    </div>
+
+    <!-- TAB C: AI Assisted Optimization Case -->
+    <div class="s4-tab-view s4-ai-grid" id="s4-tab-ai">
+      <div class="panel">
+        <div class="panel-h">
+          <div class="panel-t">AI 辅助工程闭环实战案例：如何从 +0.356% 破局至 +9.570%？</div>
+          <span class="tag gpu">人机协同 · 人工把关正确性</span>
+        </div>
+        <svg id="s4AiSvg" viewBox="0 0 820 450" style="width:100%;flex:1;min-height:0"></svg>
+      </div>
+      <div class="panel" style="gap:12px">
+        <div class="panel-h" style="margin-bottom:0">
+          <div class="panel-t">关键工程判断：为什么不能盲信 AI 建议？</div>
+          <span class="tag fail">三道人工防线</span>
+        </div>
+        <div class="cost-item" style="border-left:4px solid var(--fail)">
+          <h4>防线 1：否决破坏逐位精确的近似方案</h4>
+          <p>AI 曾建议改用更快浮点近似或粗粒度查表来提速；我们依据 SPEC 严守 <b>RNE 偶舍入与 INT8/BF16 饱和边界</b>，直接拒绝任何“以精度换速度”的违规方案。</p>
+        </div>
+        <div class="cost-item" style="border-left:4px solid var(--warn)">
+          <h4>防线 2：识别并封存失败架构尝试</h4>
+          <p>AI 辅助实现 <code>r1b-simt4-warp</code>（4 线程满 Warp 并行）时，我们在真实 RTLSIM 捕捉到 PoCL <code>__shared__</code> GEP 缺陷与运行期 <code>rc=3</code> 早退，未强行凑数而是转回稳健的 <code>r1a</code> 并完整留档。</p>
+        </div>
+        <div class="cost-item" style="border-left:4px solid var(--pass)">
+          <h4>防线 3：坚持“跑出来才算过”的实证原则</h4>
+          <p>所有修改必须经过 <b>9 探针 → 100 题 → 1000 题全量 RTLSIM + SHA256 封存</b>；在 CPU 门级也正是靠实跑才抓出 Yosys/Lint 都漏掉的上电复位（POR）综合缺陷。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 05: 优化效果与前后端验证 (70s) ================= -->
+<section class="slide" id="slide-5">
+  <div class="s-head">
+    <div>
+      <div class="s-kicker">05 · 优化效果与前后端验证 <span class="badge">建议讲解 70 秒</span></div>
+      <h2 class="s-title">优化真的有效吗？——同题同步对比，双端跨越满分线且零失配</h2>
+      <p class="s-lead">回到同一问题、同一冻结模型与 100 MHz 时钟口径：左侧同步直观播放速度差异，右侧用实测图表与五项验证回答“为什么可信”。</p>
+    </div>
+    <div class="s-meta">
+      <div class="btn-group" id="s5QBtns">
+        <button class="seg-btn active" onclick="setS5Scenario('add1')">一加一等于几？(推荐)</button>
+        <button class="seg-btn" onclick="setS5Scenario('sqrt5')">根号5等于几</button>
+      </div>
+      <button class="act-btn primary" id="s5PlayBtn" onclick="toggleS5Play()">▶ 同步播放对比</button>
+      <button class="act-btn" onclick="replayS5()">↻ 重播</button>
+      <button class="act-btn" onclick="skipS5()">⏭ 直达终点</button>
+    </div>
+  </div>
+
+  <div class="s5-layout">
+    <div class="panel" style="gap:10px">
+      <div class="panel-h" style="margin-bottom:0">
+        <div class="panel-t">四格同步对比：前端 RTL 问答 × 后端门级验证</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span style="font-size:12px;color:var(--text3)">播放倍速：</span>
+          <div class="btn-group" id="s5SpeedBtns">
+            <button class="seg-btn" onclick="setS5Speed(1)">1×</button>
+            <button class="seg-btn active" onclick="setS5Speed(2)">2×</button>
+            <button class="seg-btn" onclick="setS5Speed(4)">4×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sync-grid">
+        <!-- Cell 1: GPU RTL Baseline -->
+        <div class="sync-cell" id="s5c0">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="tag gpu">前端 GPU RTLSIM · Baseline</span>
+            <span class="panel-sub" style="white-space:nowrap" id="s5t0">0.00 ms</span>
+          </div>
+          <div class="sync-out" id="s5o0">等待同步启动...</div>
+          <div class="prog-bar"><i id="s5p0" style="background:#94a3b8"></i></div>
+          <div style="font-size:12px;color:var(--text2);font-family:var(--mono)" id="s5m0"></div>
+        </div>
+
+        <!-- Cell 2: GPU RTL Optimized -->
+        <div class="sync-cell opt" id="s5c1">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="tag pass">前端 GPU RTLSIM · Optimized</span>
+            <span class="panel-sub" style="color:var(--pass);font-weight:800;white-space:nowrap" id="s5t1">0.00 ms</span>
+          </div>
+          <div class="sync-out" id="s5o1">等待同步启动...</div>
+          <div class="prog-bar"><i id="s5p1" style="background:var(--gpu)"></i></div>
+          <div style="font-size:12px;color:var(--pass);font-weight:700;font-family:var(--mono)" id="s5m1"></div>
+        </div>
+
+        <!-- Cell 3: CPU RTL Baseline vs Opt -->
+        <div class="sync-cell" id="s5c2">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="tag cpu">前端 CPU RTL · 优前 vs 优后</span>
+            <span class="panel-sub" style="white-space:nowrap" id="s5t2">0.00 ms</span>
+          </div>
+          <div class="sync-out" id="s5o2">等待同步启动...</div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-family:var(--mono)">
+              <span style="width:28px;color:var(--text3)">优前</span><div class="prog-bar" style="flex:1"><i id="s5p2a" style="background:#94a3b8"></i></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;font-family:var(--mono)">
+              <span style="width:28px;color:var(--cpu);font-weight:700">优后</span><div class="prog-bar" style="flex:1"><i id="s5p2b" style="background:var(--cpu)"></i></div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text2);font-family:var(--mono)" id="s5m2"></div>
+        </div>
+
+        <!-- Cell 4: Gate-Level Backend Truth -->
+        <div class="sync-cell opt" id="s5c3" style="border-color:rgba(21,128,61,.45)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="tag pass">后端门级网表 · 真实状态</span>
+            <span class="tag warn" style="font-size:11px">GPU 整片门级：待补充(HOLD)</span>
+          </div>
+          <div style="font-size:12.8px;line-height:1.5;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;flex:1">
+            <b>✅ CPU 门级 4,000/4,000 封存：</b>优前 <code>46,278,804</code> → 优后 <code>44,290,741</code> 周期（<b>+5.71%</b>），RTL 与门级 <b>9 字段 0 失配</b>。<br>
+            <b>✅ CPU 门级问答“你好呀”：</b>4 token <code>4,876,836 == 4,876,836</code> 单周期完全一致。<br>
+            <b style="color:var(--warn)">⏳ GPU 门级全会话回放：</b>待 <code>8×1024 V8</code> 整片签核收口后补跑，<b>绝不编造数据</b>。
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;color:var(--text3);display:flex;justify-content:space-between">
+        <span>口径：CPU 为 <code>mcycle</code>；GPU 为设备端 <code>kernel entry→return</code> 周期（不含宿主墙钟）；两平台各自做优前/优后相对对比</span>
+      </div>
+    </div>
+
+    <div class="panel" style="gap:8px">
+      <div class="panel-h" style="margin-bottom:0">
+        <div class="panel-t">实测性能对比与五项严格验证</div>
+        <span class="panel-sub">点击表格行查看 SHA256 证据</span>
+      </div>
+
+      <svg id="s5BarSvg" viewBox="0 0 600 185" style="width:100%;height:154px;flex-shrink:0"></svg>
+
+      <table class="metric-tbl" id="s5Table">
+        <thead>
+          <tr>
+            <th>指标（点击行查证据）</th>
+            <th>Baseline</th>
+            <th>Optimized</th>
+            <th>改善幅度</th>
+          </tr>
+        </thead>
+        <tbody id="s5Tbody"></tbody>
+      </table>
+
+      <div class="check-list">
+        <div class="check-item"><b>① 优前/优后一致：</b>100% 逐 token/hidden/logits 一致</div>
+        <div class="check-item"><b>② 前后端一致：</b>CPU 4000 次与门级问答 9 字段 0 失配</div>
+        <div class="check-item"><b>③ 参考模型匹配：</b>与 Host Golden 逐位完全对齐</div>
+        <div class="check-item"><b>④ 因果归因：</b>GPU 动态指令 <b>-14.93%</b>，CPU 反汇编零软除</div>
+        <div class="check-item span2"><b>⑤ 副作用与回退完整披露：</b>两平台 &gt;5% 回退均为 <b>0 例</b>；GPU 4 题最大回退 +2.30%、外存 DMA beat +9.47%（源于 16KiB I-Cache 冷取指）；CPU 最大 +1.66%。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDE 06: 总结与展望 (30s) ================= -->
+<section class="slide" id="slide-6">
+  <div class="s-head">
+    <div>
+      <div class="s-kicker">06 · 总结与展望 <span class="badge">建议讲解 30 秒</span></div>
+      <h2 class="s-title">三个核心数字、代价边界与研究闭环</h2>
+      <p class="s-lead">最后，用三组实测硬核数字收束全篇，如实汇报硬件与访存代价，并用三句话完成本次研究闭环。</p>
+    </div>
+    <div class="s-meta">
+      <button class="act-btn" onclick="openEvidence('theory4')">📐 查看 4 项 IC 理论对照</button>
+      <button class="act-btn primary" onclick="goSlide(0)">回到首页</button>
+    </div>
+  </div>
+
+  <div class="s6-heroes">
+    <div class="hero-box clickable-kpi" style="--c:var(--gpu)" onclick="openEvidence('gpu_r1a')">
+      <div class="hk">① 算子性能提升（1000 题全量实测）</div>
+      <div class="hv">GPU +9.57% · CPU +5.71%</div>
+      <div class="hs">GPU P3 达 <b>+18.32%</b>（峰值 <code>P3-MINI-13</code> <b>1.76×</b>），CPU P1 达 <b>+7.40%</b>；双平台均跨过 ≥5% 满分档。</div>
+    </div>
+    <div class="hero-box clickable-kpi" style="--c:var(--cpu)" onclick="openEvidence('gpu_nano12')">
+      <div class="hk">② 模型端到端问答提速（100 MHz 口径）</div>
+      <div class="hv">TTFT -38.7% · E2E -32.6%</div>
+      <div class="hs">GPU 12 题几何平均吞吐 <b>24.99 → 37.03 tok/s</b>；CPU <code>stride+rne15</code> <b>TTFT -4.61% / E2E -5.83%</b>，双端跨过 ≥2% 档。</div>
+    </div>
+    <div class="hero-box clickable-kpi" style="--c:var(--pass)" onclick="openEvidence('v5r14')">
+      <div class="hk">③ 位精确验证与物理硬化闭环</div>
+      <div class="hv">5,000+ 算子 · 0 失配</div>
+      <div class="hs">CPU 4000 次 + GPU 1000 次 + 24 次问答全 PASS；<code>32×256 v5r14</code> <b>DRC=0、原生天线=0、LVS 34,501 全匹配</b>。</div>
+    </div>
+  </div>
+
+  <div class="s6-mid">
+    <div class="panel">
+      <div class="panel-h">
+        <div class="panel-t">优化代价与课程 IC 理论实测洞察（不回避短板）</div>
+        <span class="tag warn">诚实边界声明</span>
+      </div>
+      <div class="cost-grid">
+        <div class="cost-item clickable-kpi" onclick="openEvidence('gpu_r1a')">
+          <h4>访存与代码尺寸代价 <span class="tag warn">DMA +9.47%</span></h4>
+          <p>GPU R1a 内联展开换来动态指令 <b>-14.93%</b>，但 16 KiB I-Cache 冷取指使外存 beat 增 +9.47%，并致 4 题超界回退 +2.30%（0 例超 5%）。</p>
+        </div>
+        <div class="cost-item clickable-kpi" onclick="openEvidence('theory4')">
+          <h4>能耗与 αCV²f 理论揭示 <span class="tag gpu">93.3 mW</span></h4>
+          <p><code>32×256</code> VCD 全注释 111,980 引脚；理论开关功耗 35.21 vs 36.10 mW（仅差 <b>-2.47%</b>），但 DFF 内部功耗占 <b>61.3%</b>，揭示时钟门控可省 40–55%。</p>
+        </div>
+        <div class="cost-item clickable-kpi" onclick="openEvidence('theory4')">
+          <h4>时序与逻辑努力预警 <span class="tag warn">Hold +5.32 ps</span></h4>
+          <p><code>v5r14</code> Setup <b>+0.925 ns</b>，但 <code>nand4_1</code> 单级占 1.07 ns（30.7%），且 Hold 仅 +5.32 ps，进入 FF 角/OCV 前必须加 150 ps 保护裕量。</p>
+        </div>
+        <div class="cost-item">
+          <h4>待完成边界（如实标 HOLD） <span class="tag neutral">不夸大</span></h4>
+          <p><code>8×1024 V8</code> 剩余 22 处顽固违例待收敛（已存 <code>drt_iter21.odb</code>）；GPU 整片顶层/门级回放与 CPU 顶层 <code>(* keep *)</code> P&amp;R 为下一阶段收口。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">
+        <div class="panel-t">三句话完成研究闭环</div>
+        <span class="tag pass">首尾呼应</span>
+      </div>
+      <div class="closure-list">
+        <div class="closure-q">
+          <b>1. 我们发现了什么问题？</b>
+          <span>芯片回答一次问题需数百万至四千万周期；剖析表明真正瓶颈是<b>数据类型转换中的重复浮点解包、64 位软件除法与 O(b) 位扫描</b>，以及内层地址计算与缓存抖动。</span>
+        </div>
+        <div class="closure-q">
+          <b>2. 我们通过什么方法解决了它？</b>
+          <span>在不改 RTL、严守逐位 RNE 精确边界的前提下，经多轮消融淘汰 <code>matmul4</code> 与 <code>r1b</code> 失败方案，收敛出 <b>GPU R1a 标量外提/移位</b>与 <b>CPU stride+rne15</b>，并以单点 <code>diode_2</code> ECO 攻克大宏原生天线。</span>
+        </div>
+        <div class="closure-q">
+          <b>3. 最终取得了什么效果，还有哪些可改进？</b>
+          <span>双平台算子与端到端问答均跨过满分档且 0 失配；未来将继续收敛 <code>8×1024 V8</code> 完成整片顶层签核与 GPU 门级回放，并引入分字时钟门控与 FF 角 Hold 加固。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOTTOM BAR ================= -->
+<footer class="footer-bar" id="footerBar" style="display:none">
+  <div class="footer-left">
+    <span id="footerSlideInfo" style="font-family:var(--mono);font-weight:700;color:var(--text2)">01 / 06</span>
+    <span>·</span>
+    <span id="footerSource">数据来源：本工作区独立封存收据（零编造）</span>
+  </div>
+  <div class="footer-right">
+    <span><span class="kbd">←</span> <span class="kbd">→</span> 翻页 · <span class="kbd">Esc</span> 首页 · <span class="kbd">F</span> 全屏</span>
+    <button class="arrow-btn" id="prevBtn" onclick="stepSlide(-1)">← 上一页</button>
+    <button class="arrow-btn" id="nextBtn" onclick="stepSlide(1)">下一页 →</button>
+  </div>
+</footer>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+</div><!-- #deck -->
+</div><!-- #viewport -->
+
+<div id="tip"></div>
+<div id="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <div class="modal-h">
+      <h3 id="modalTitle">实验依据与封存收据</h3>
+      <button class="act-btn" onclick="closeModal()">✕ 关闭</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   100% REAL PROJECT DATA (Extracted from sealed receipts in Route B workspace)
+   ========================================================================= */
+const DATA = {
+  chapters: [
+    {n:1, no:"01", short:"背景目标", title:"研究背景与目标", dur:"20秒", desc:"Route B 双平台与三个冻结算子、研究路线图与评分对齐", metric:"VexRiscv + Vortex · 6 步闭环"},
+    {n:2, no:"02", short:"Baseline", title:"Baseline 优化前表现", dur:"40秒", desc:"交互式逐 Token 问答回放，区分硬件周期与仿真墙钟", metric:"根号5 / 1+1 / 你好呀(门级)"},
+    {n:3, no:"03", short:"瓶颈定位", title:"算子分析与瓶颈定位", dur:"45秒", desc:"类型转换 × 数据搬运 × 数据计算三维度剖析与热点定位", metric:"转换与软除为主瓶颈"},
+    {n:4, no:"04", short:"迭代收敛", title:"优化方案与迭代收敛", dur:"65秒", desc:"保留真实失败与回退的动态收敛曲线、结构对比与 AI 闭环", metric:"GPU +9.57% · CPU -4.61%"},
+    {n:5, no:"05", short:"效果验证", title:"优化效果与前后端验证", dur:"70秒", desc:"同题四格同步播放对比、全指标表、因果归因与副作用披露", metric:"TTFT -38.7% · 5000+ 零失配"},
+    {n:6, no:"06", short:"总结展望", title:"总结与展望", dur:"30秒", desc:"三大核心成果、功耗/访存/时序代价、三句话研究闭环", metric:"理论误差 -2.47% · 诚实边界"}
+  ],
+
+  /* Slide 02 Real Baseline QA Records */
+  s2Records: {
+    "cpu_rtl:sqrt5": {
+      title: "CPU VexRiscv RTL · Baseline（根号5等于几）",
+      chipTag: "CPU VexRiscv RV32IM · 前端 RTL",
+      prompt: "根号5等于几",
+      inTokens: [
+        {ch:"BOS",id:1,type:"sp"},{ch:"USR",id:2,type:"sp"},
+        {ch:"?",orig:"根",id:5,type:"unk"},{ch:"?",orig:"号",id:5,type:"unk"},{ch:"?",orig:"5",id:5,type:"unk"},
+        {ch:"等",id:92},{ch:"于",id:16},{ch:"几",id:27},{ch:"AST",id:3,type:"sp"}
+      ],
+      outTokens: [
+        {ch:"我",id:67},{ch:"无",id:69},{ch:"法",id:84},{ch:"获",id:97},{ch:"知",id:90},
+        {ch:"实",id:56},{ch:"时",id:71},{ch:"天",id:51},{ch:"气",id:82},{ch:"。",id:8},{ch:"EOS",id:4,type:"sp"}
+      ],
+      answerText: "我无法获知实时天气。",
+      ttftCyc: 3860817,
+      tpotCyc: 906823.2,
+      e2eCyc: 12929278,
+      itlCyc: [794856,819632,842406,864392,894146,917669,944796,971998,996779,1021558],
+      throughput: 85.08,
+      wallText: "硬件时间 = 周期 ÷ 100 MHz = <b>129.29 ms</b>（Verilator 仿真墙钟秒级，非硅上延迟）；算子周期：P1 294,138 / P2 1,051,112 / P3 1,849,772。",
+      explain: "<b>为什么答成“我无法获知实时天气。”？</b><br>模型词表仅 106 字符，不含“根/号/5”，编码后全降级为 <code>UNK(id=5)</code>；叠加参数量仅 <b>11,344</b> 且未学过开方，触发了训练集里的拒答模板。<b>这属于模型能力边界，而非硬件错误</b>——芯片输出与 Host Golden <b>11/11 逐 token 一致</b>！",
+      evidenceKey: "sqrt5_pair"
+    },
+    "gpu_rtl:sqrt5": {
+      title: "GPU Vortex RTLSIM · Baseline（根号5等于几）",
+      chipTag: "GPU Vortex 1c2w4t · 前端 RTLSIM",
+      prompt: "根号5等于几",
+      inTokens: [
+        {ch:"BOS",id:1,type:"sp"},{ch:"USR",id:2,type:"sp"},
+        {ch:"?",orig:"根",id:5,type:"unk"},{ch:"?",orig:"号",id:5,type:"unk"},{ch:"?",orig:"5",id:5,type:"unk"},
+        {ch:"等",id:92},{ch:"于",id:16},{ch:"几",id:27},{ch:"AST",id:3,type:"sp"}
+      ],
+      outTokens: [
+        {ch:"我",id:67},{ch:"无",id:69},{ch:"法",id:84},{ch:"获",id:97},{ch:"知",id:90},
+        {ch:"实",id:56},{ch:"时",id:71},{ch:"天",id:51},{ch:"气",id:82},{ch:"。",id:8},{ch:"EOS",id:4,type:"sp"}
+      ],
+      answerText: "我无法获知实时天气。",
+      ttftCyc: 13886308,
+      tpotCyc: 2667016.9,
+      e2eCyc: 40556477,
+      itlCyc: [2493776,2535419,2569253,2608696,2643555,2684230,2721337,2764538,2809092,2840273],
+      throughput: 27.12,
+      wallText: "<b>硬件时间 vs 仿真墙钟：</b>芯片在 100 MHz 下跑 <b>405.56 ms</b>（40,556,477 内核周期），但电脑跑 RTLSIM 仿真耗时 <b>2,913.3 s（48.6 分钟）</b>，两者相差约 7,183 倍，绝不混用！",
+      explain: "<b>跨平台逐位一致：</b>Vortex GPU RTLSIM 与 CPU RTL、Host Golden 吐出完全相同的 11 个 token <code>[67,69,84,97,90,56,71,51,82,8,4]</code>，0 fault 行。但基线单句就要跑 4055 万周期，明显太慢！",
+      evidenceKey: "sqrt5_pair"
+    },
+    "cpu_rtl:add1": {
+      title: "CPU VexRiscv RTL · Baseline（一加一等于几？）",
+      chipTag: "CPU VexRiscv RV32IM · 前端 RTL",
+      prompt: "一加一等于几？",
+      inTokens: [
+        {ch:"BOS",id:1,type:"sp"},{ch:"USR",id:2,type:"sp"},
+        {ch:"一",id:14},{ch:"加",id:28},{ch:"一",id:14},{ch:"等",id:92},{ch:"于",id:16},{ch:"几",id:27},{ch:"？",id:110},{ch:"AST",id:3,type:"sp"}
+      ],
+      outTokens: [
+        {ch:"等",id:92},{ch:"于",id:16},{ch:"二",id:15},{ch:"。",id:8},{ch:"EOS",id:4,type:"sp"}
+      ],
+      answerText: "等于二。",
+      ttftCyc: 3859315,
+      tpotCyc: 831250.5,
+      e2eCyc: 7184546,
+      itlCyc: [805000,822000,840000,858002],
+      throughput: 69.59,
+      wallText: "硬件时间 @ 100 MHz = <b>71.85 ms</b>（7,184,546 周期），其中 <b>P1=293,328、P2=342,286、P3=1,264,956</b>（合计占 26.5%），其余为 embedding/matmul/lm_head。",
+      explain: "<b>训练域内题准确作答：</b>所有字均在词表内，模型输出“等于二。”<code>[92,16,15,8,4]</code>，5 步 80 个 hidden 与 1,280 个 logits 全部与参考模型逐位一致（3+3 交错重启方差为 0）。",
+      evidenceKey: "cpu_nano"
+    },
+    "gpu_rtl:add1": {
+      title: "GPU Vortex RTLSIM · Baseline（一加一等于几？）",
+      chipTag: "GPU Vortex 1c2w4t · 前端 RTLSIM",
+      prompt: "一加一等于几？",
+      inTokens: [
+        {ch:"BOS",id:1,type:"sp"},{ch:"USR",id:2,type:"sp"},
+        {ch:"一",id:14},{ch:"加",id:28},{ch:"一",id:14},{ch:"等",id:92},{ch:"于",id:16},{ch:"几",id:27},{ch:"？",id:110},{ch:"AST",id:3,type:"sp"}
+      ],
+      outTokens: [
+        {ch:"等",id:92},{ch:"于",id:16},{ch:"二",id:15},{ch:"。",id:8},{ch:"EOS",id:4,type:"sp"}
+      ],
+      answerText: "等于二。",
+      ttftCyc: 15407779,
+      tpotCyc: 2589809.0,
+      e2eCyc: 25767015,
+      itlCyc: [2528000,2570000,2609458,2651778],
+      throughput: 19.40,
+      wallText: "<b>硬件时间 vs 仿真墙钟：</b>芯片在 100 MHz 下需 <b>257.67 ms</b>（TTFT 154.08 ms），宿主机 RTLSIM 仿真墙钟为 <b>1,254.5 s（20.9 分钟）</b>；本项来自 12 题独立封存第 09 题。",
+      explain: "<b>GPU 基线首 Token 延迟极高：</b>预填充 10 个 token 就花掉 <b>1,540 万周期（154.08 ms）</b>，占整句会话近 60%！这说明预填充阶段的算子执行效率存在巨大优化空间。",
+      evidenceKey: "gpu_nano12"
+    },
+    "cpu_gate:hello": {
+      title: "CPU 后端门级网表 vs RTL · Baseline（你好呀）",
+      chipTag: "CPU SKY130HD 门级网表 (27,995+ 单元)",
+      prompt: "你好呀",
+      inTokens: [
+        {ch:"BOS",id:1,type:"sp"},{ch:"USR",id:2,type:"sp"},
+        {ch:"你",id:23},{ch:"好",id:52},{ch:"呀",id:109},{ch:"AST",id:3,type:"sp"}
+      ],
+      outTokens: [
+        {ch:"你",id:23},{ch:"好",id:52},{ch:"！",id:109},{ch:"EOS",id:4,type:"sp"}
+      ],
+      answerText: "你好！",
+      ttftCyc: 2644631,
+      tpotCyc: 743992.0,
+      e2eCyc: 4876836,
+      itlCyc: [719059,744324,768593],
+      throughput: 82.02,
+      wallText: "<b>门级与 RTL 单拍完全相等：</b>周期 <code>4,876,836 == 4,876,836</code>、指令 <code>2,733,578</code>、<code>ibus 1,668,512 B</code>、<code>op1=178,711 / op2=193,703 / op3=877,825</code> 全部逐位一致！",
+      explain: "<b>真实踩坑故事：</b>门级网表通过了 Yosys 综合、Verilator Lint 和 C++ 编译，但一实跑却输出 0 字节！排查发现综合把上电复位简化成 <code>dfxtp_1(D=0)</code> 导致从未复位——修好后，门级才与 RTL 单周期严丝合缝！（注：GPU 门级全会话回放待 8×1024 V8 签核后补齐）",
+      evidenceKey: "cpu_gate_native"
+    }
+  },
+
+  /* Slide 04 Convergence Tracks (100% real project iterations) */
+  s4Tracks: {
+    gpu: {
+      unit: "等权加速比 (×)",
+      source: "证据：GPU-opt-r1-simt-p3-20261211/验收结论.json & R1-优化分析与消融记录.md",
+      yMin: 0.96, yMax: 1.12,
+      nodes: [
+        {ver:"Baseline", label:"基线 (3c335b)", val:1.0000, status:"neutral", metric:"1.0000× (0.00%)",
+         prob:"原始单线程内核，P3 循环内重复解包 IEEE 尺度 + O(b) 位扫描循环",
+         act:"锁定 Vortex 1c2w4t RTLSIM，封存 1000/1000 基线（含 30 条真实 DMA 故障）",
+         res:"1000/1000 位精确通过，确立公平起跑线"},
+        {ver:"V1", label:"旧 combined", val:1.00356, status:"warn", metric:"1.0036× (+0.36%)",
+         prob:"仅优化了 P1 Top-K 排序与局部内联，完全没打中 P3 的换算主瓶颈",
+         act:"在 1000 题全量 RTLSIM 上实测旧 combined 候选板",
+         res:"总增益仅 +0.356%，P3 反而退化 -0.32%！仅落入 1/3 最低档，必须重找瓶颈"},
+        {ver:"V2 (失败)", label:"r1b-simt4-warp", val:0.975, failed:true, status:"fail", metric:"淘汰 (RTLSIM rc=3)",
+         prob:"试图用 <<<count, 4>>> 4 线程满 Warp 并行切分 P3 的 16 通道与点积",
+         act:"先撞 PoCL __shared__ LLVM GEP 地址空间缺陷；改用 L1 全局块缓冲 + __syncthreads() 绕过编译",
+         res:"RTLSIM 跑至 1,572 指令 / 22,897 周期异常早退（rc=3）！果断淘汰并留档作架构边界反例"},
+        {ver:"V3 (探针)", label:"r1a 9探针/100题", val:1.08758, status:"pass", metric:"1.0876× (+8.76%)",
+         prob:"在不改 RTL 与 PoCL 运行时的约束下，必须彻底根除标量换算热点",
+         act:"提出 r1a-scalar-hoist：尺度预解包外提 + O(1) 移位 RNE + rne15 + 展开 dot8/12/16 + 32b 字清零",
+         res:"9 探针 +7.43%、100 题 seed1 全过 +8.76%（P3 +15.69%，峰值 P3-MINI-13 -43.30%）"},
+        {ver:"Final", label:"r1a 全1000题封存", val:1.09570, status:"pass", metric:"1.0957× (+9.57%)",
+         prob:"需在全量 100 案例×10 seed 上验证稳定性、回退与访存代价",
+         act:"完成全 1000 条独立 RTLSIM 跑板与 1000 份日志 SHA256 封存",
+         res:"等权 +9.570%（P1 +5.08% / P2 +5.91% / P3 +18.32%），>5% 回退 0 例，指令降 -14.93%，跨越 5% 满分档！"}
+      ]
+    },
+    cpu: {
+      unit: "TTFT 周期缩减 (%)",
+      source: "证据：CPU-Nano四组消融/summary.json · matmul4/summary.json · CPU-Nano组合最终确认/验收结论.json",
+      yMin: -2.5, yMax: 5.5,
+      nodes: [
+        {ver:"Baseline", label:"基线 (3.859M)", val:0.0, status:"neutral", metric:"0.00% (3,859,315)",
+         prob:"NanoChat 单句“一加一等于几？”首 Token 需 3.859M 周期，会话 7.185M 周期",
+         act:"固定 VexRiscv RTL + 128 KiB ROM，记录精确 mcycle 与算子占比",
+         res:"5 步 token/hidden/logits 全匹配，发现注意力软除与 matmul 占主导"},
+        {ver:"V1 (回退)", label:"仅 Top-K 排序", val:-1.572, failed:true, status:"fail", metric:"-1.57% (退化!)",
+         prob:"先只把 P1 冒泡排序改为选择排序，预期加速却意外变慢",
+         act:"单变量消融实测 3,919,990 周期（会话也退化 -1.594%）",
+         res:"揭示关键教训：函数体尺寸变化扰动了 4 KiB I-Cache 布局，单改排序不够"},
+        {ver:"V2", label:"仅 RNE15 移位", val:0.201, status:"warn", metric:"+0.20% (解码+2.34%)",
+         prob:"定位到 rne_div(n, 32768) 触发 RV32IM 64 位软件除法 __udivdi3/__umoddi3",
+         act:"用移位 >>15 + 0x7fff 偶舍入替换固定分母软除，反汇编确认零除法调用",
+         res:"P1 算子降 -29.7%、P2 降 -52.1%，但端到端 TTFT 仅 +0.20%（因注意力占比有限）"},
+        {ver:"V3", label:"Top-K + RNE15", val:0.792, status:"warn", metric:"+0.79% (未达2%)",
+         prob:"合并前两项后虽比单改更好，但仍未跨过 Nano 2% 满分门槛",
+         act:"100+100 次独立 RTL 重启验证（标准差为 0），分析剩余非算子热点",
+         res:"TTFT 改善 0.792%、会话 1.513%；定位到剩余大头在 matmul 内层循环"},
+        {ver:"V4 (否决)", label:"matmul4 四路展开", val:-1.723, failed:true, status:"fail", metric:"-1.72% (退化否决)",
+         prob:"尝试对 matmul 做 4 路循环展开以减少分支开销",
+         act:"同 ROM 公平对照实跑：解码虽快 +2.07%，但 TTFT 退化至 3,925,798（-1.723%）",
+         res:"固件体积膨胀 +304B 引发预填充 I-Cache 抖动，严守主指标红线果断否决！"},
+        {ver:"Final", label:"stride + rne15", val:4.607, status:"pass", metric:"+4.61% (E2E +5.83%)",
+         prob:"需要既消除内层地址乘法，又不扩大代码足迹",
+         act:"改用紧凑指针步进 p += stride 替代 w[k*out+j]，叠加 rne15 移位",
+         res:"TTFT 3.859M→3.682M（-4.61%）、TPOT -7.24%、E2E -5.83%！3+3 交错重启 & 12 题逐位全过"}
+      ]
+    },
+    phy: {
+      unit: "32×256 Setup Slack (ns)",
+      source: "证据：GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json",
+      yMin: -2.8, yMax: 1.5,
+      nodes: [
+        {ver:"V1", label:"初版标准单元宏", val:-2.38, failed:true, status:"fail", badge:"-2.38 ns", metric:"Setup -2.38 / Hold -0.12 ns",
+         prob:"公开 OpenRAM 宏触发约 115 万项完整 DRC 违例，改用 SKY130HD 标准单元硬化",
+         act:"完成 32×256 首轮布线，跑实际 OpenRCX 寄生提取 STA",
+         res:"虽 DRC/路由天线清零，但实际 RCX 时序严重违例（-2.38 ns），不能晋升"},
+        {ver:"V2", label:"裁剪未用口调优", val:0.92, status:"warn", badge:"+0.92ns(Hold负)", metric:"Setup +0.92 / Hold -0.02 ns",
+         prob:"发现大宏 dout0 端口全未使用，造成约 15–16% 冗余面积与拥塞",
+         act:"裁剪未用读口重建网表并收敛布线天线 49→19→6→2→0",
+         res:"Setup 翻正至 +0.92 ns，但实际 RCX Hold 仍差 -0.02 ns，继续修复"},
+        {ver:"V3", label:"Hold 修复(遇天线)", val:0.921, failed:true, status:"fail", badge:"天线 1,127处!", metric:"原生天线 1,127 处!",
+         prob:"系统旧版 magic rev105 存在假阴性漏报，锁定 rev306 后检出大面积天线",
+         act:"修复 Hold 至 +0.0007 ns、DRC=0、LVS 通过，但原生全 GDS 天线 1,127 处",
+         res:"严守签核底线拒绝晋升，启动二极管修复迭代"},
+        {ver:"V4", label:"插管 14,547 只", val:0.924, status:"warn", badge:"天线 → 29处", metric:"天线 1,127 → 29 处",
+         prob:"常规批量插入二极管难以覆盖全部长金属支路",
+         act:"实施保守 90% 二极管插入与合法化重布，将 29 处栅违例 100% 映射至 28 网",
+         res:"天线暴降 97.4%，但仍剩 28 条网未清零"},
+        {ver:"v5r13", label:"定点 ECO 56管", val:0.92536, status:"warn", badge:"仅剩 1处 m2", metric:"仅剩最后 1 处 metal2!",
+         prob:"精确定点插入 56 只二极管保留 273,736 旧连接，仅余 1 条超标网",
+         act:"Magic rev306 全扫 105,300 栅极，定位 _23605_.A1 处 metal2 ratio=570.9 > 400",
+         res:"定位根因：既有二极管距栅极约 115 µm 过远，无法就近泄放电荷"},
+        {ver:"v5r14", label:"单点 diode_2", val:0.92535, status:"pass", badge:"DRC=0 天线=0", metric:"DRC=0 · 天线=0 · 93.3 mW",
+         prob:"如何在不扰动已收敛时序的前提下清零最后 1 处天线",
+         act:"仅将距栅极 2.87 µm 的 1 个 fill_2 替换为 diode_2，仅局部重布 8/33,199 网",
+         res:"天线=0、DRC=0、严格 LVS 34,501=34,501、Setup 仅扰 -0.011 ps、VCD 功耗 93.3 mW 正式封存！"}
+      ]
+    }
+  },
+
+  /* Slide 05 Synchronized Scenarios (100% real data) */
+  s5Scenarios: {
+    add1: {
+      question: "一加一等于几？",
+      answer: "等于二。",
+      tokens: ["等","于","二","。","[EOS]"],
+      gpuBase: { ttft:154.08, tpot:25.90, e2e:257.67, cyc:25767015, tps:19.40, steps:[154.08,179.36,205.06,231.15,257.67] },
+      gpuOpt:  { ttft:93.30,  tpot:18.82, e2e:168.56, cyc:16856277, tps:29.66, steps:[93.30,111.75,130.52,149.33,168.56] },
+      cpuBase: { ttft:38.59,  tpot:8.31,  e2e:71.85,  cyc:7184546,  tps:69.59, steps:[38.59,46.64,54.86,63.26,71.85] },
+      cpuOpt:  { ttft:36.82,  tpot:7.71,  e2e:67.66,  cyc:6765949,  tps:73.90, steps:[36.82,44.28,51.92,59.71,67.66] },
+      tableRows: [
+        {name:"GPU 12题几何平均 TTFT (P1主)", base:"12 题基线", opt:"12 题优化", imp:"-38.70% (1.63×)", ev:"gpu_nano12"},
+        {name:"GPU 本题 TTFT / TPOT / E2E", base:"154.1 / 25.9 / 257.7 ms", opt:"93.3 / 18.8 / 168.6 ms", imp:"-39.4% / -27.3% / -34.6%", ev:"gpu_nano12"},
+        {name:"GPU 12题汇总吞吐 (@100MHz)", base:"24.99 tok/s", opt:"37.03 tok/s", imp:"+48.19%", ev:"gpu_nano12"},
+        {name:"CPU 本题 TTFT / TPOT / E2E", base:"38.59 / 8.31 / 71.85 ms", opt:"36.82 / 7.71 / 67.66 ms", imp:"-4.61% / -7.24% / -5.83%", ev:"cpu_nano"},
+        {name:"GPU 1000题算子 (R1a 零RTL改)", base:"1.0000×", opt:"1.0957× (P3 1.183×)", imp:"+9.57% (0例>5%回退)", ev:"gpu_r1a"},
+        {name:"CPU 4000次四格 (RTL=门级)", base:"46,278,804 周期", opt:"44,290,741 周期", imp:"+5.71% (9字段0失配)", ev:"cpu_4000"}
+      ],
+      bars: [
+        {g:"GPU TTFT\n(P1 主指标)", b:154.08, o:93.30, unit:"ms", imp:"-39.4%"},
+        {g:"GPU E2E\n(P3 主指标)", b:257.67, o:168.56, unit:"ms", imp:"-34.6%"},
+        {g:"CPU TTFT\n(P1 主指标)", b:38.59, o:36.82, unit:"ms", imp:"-4.6%"},
+        {g:"CPU E2E\n(P3 主指标)", b:71.85, o:67.66, unit:"ms", imp:"-5.8%"}
+      ]
+    },
+    sqrt5: {
+      question: "根号5等于几",
+      answer: "我无法获知实时天气。",
+      tokens: ["我","无","法","获","知","实","时","天","气","。","[EOS]"],
+      gpuBase: { ttft:138.86, tpot:26.67, e2e:405.56, cyc:40556477, tps:27.12, steps:[138.86,163.80,189.16,214.85,240.93,267.37,294.21,321.43,349.07,377.16,405.56] },
+      gpuOpt:  { ttft:84.43,  tpot:19.33, e2e:277.69, cyc:27768665, tps:39.61, steps:[84.43,102.63,121.08,139.77,158.71,177.89,197.32,217.00,236.98,257.22,277.69] },
+      cpuBase: { ttft:38.61,  tpot:9.07,  e2e:129.29, cyc:12929278, tps:85.08, steps:[38.61,46.56,54.75,63.18,71.82,80.76,89.94,99.39,109.11,119.07,129.29] },
+      cpuOpt:  { ttft:38.28,  tpot:8.79,  e2e:126.18, cyc:12617851, tps:87.18, steps:[38.28,46.08,54.09,62.30,70.70,79.37,88.25,97.38,106.76,116.36,126.18] },
+      tableRows: [
+        {name:"GPU √5 TTFT (P1 主指标)", base:"138.86 ms (13.89M)", opt:"84.43 ms (8.44M)", imp:"-39.20% (1.64×)", ev:"sqrt5_pair"},
+        {name:"GPU √5 TPOT (P2 主指标)", base:"26.67 ms (2.67M)", opt:"19.33 ms (1.93M)", imp:"-27.54% (1.38×)", ev:"sqrt5_pair"},
+        {name:"GPU √5 E2E (P3 主指标)", base:"405.56 ms (40.56M)", opt:"277.69 ms (27.77M)", imp:"-31.53% (1.46×)", ev:"sqrt5_pair"},
+        {name:"CPU √5 TTFT / TPOT / E2E", base:"38.61 / 9.07 / 129.29 ms", opt:"38.28 / 8.79 / 126.18 ms", imp:"-0.86% / -3.07% / -2.41%", ev:"sqrt5_pair"},
+        {name:"GPU 1000题算子 (R1a 零RTL改)", base:"1.0000×", opt:"1.0957× (P3 1.183×)", imp:"+9.57% (0例>5%回退)", ev:"gpu_r1a"},
+        {name:"CPU 4000次四格 (RTL=门级)", base:"46,278,804 周期", opt:"44,290,741 周期", imp:"+5.71% (9字段0失配)", ev:"cpu_4000"}
+      ],
+      bars: [
+        {g:"GPU TTFT\n(P1 主指标)", b:138.86, o:84.43, unit:"ms", imp:"-39.2%"},
+        {g:"GPU E2E\n(P3 主指标)", b:405.56, o:277.69, unit:"ms", imp:"-31.5%"},
+        {g:"CPU TTFT\n(P1 主指标)", b:38.61, o:38.28, unit:"ms", imp:"-0.9%"},
+        {g:"CPU E2E\n(P3 主指标)", b:129.29, o:126.18, unit:"ms", imp:"-2.4%"}
+      ]
+    }
+  },
+
+  /* Evidence Modal Receipts */
+  evidence: {
+    gpu_r1a: {
+      title: "GPU R1a 1000/1000 RTLSIM 独立封存收据",
+      html: `<p><b>状态：</b><code>FULL_1000_GPU_R1A_RTLSIM_INDEPENDENTLY_SEALED</code>（零 RTL 改动）</p>
+      <p><b>实测收益：</b>逐记录等权几何平均 <b>1.095697×（+9.570%）</b>，两级等权 <b>+9.607%</b>；P1 <b>+5.078%</b>、P2 <b>+5.912%</b>、P3 <b>+18.320%</b>（峰值 <code>P3-MINI-13</code> 1.7636× / -43.30%）。</p>
+      <p><b>正确性与副作用：</b>1000/1000 位精确通过（含 30 条真实 DMA 注入故障）；<code>&gt;5%</code> 回退 <b>0 例</b>（最大 +2.302%）；770 条 OK 动态指令降至基线 85.07%（-14.93%），外存 DMA beat +9.47%。</p>
+      <div class="modal-sha">文件：8-本轮实验/GPU-opt-r1-simt-p3-20261211/board-r1a-scalar-hoist/验收结论.json<br>student_mini.cu SHA256: 00cc632eed1ed72e07293cbe4c73be3751b9b2120d53848d7a8ec6fb564d6976<br>librtlsim.so SHA256: 1a868cd647315fdb9c451db89be4a5b785a8dff13494fc39178893c403ea0fd1</div>`
+    },
+    cpu_4000: {
+      title: "CPU 四格 4,000/4,000（RTL + 门级）零失配封存收据",
+      html: `<p><b>状态：</b><code>CPU_FOUR_CELL_4000_VERIFICATION_AND_SYNTH10_ARCHIVED_SEALED</code></p>
+      <p><b>四格周期总和：</b>优前 RTL = 优前门级 = <b>46,278,804</b>；优后 RTL = 优后门级 = <b>44,290,741</b>（9 个字段 <code>status/cycles/instructions/ibus/dbus/dma/primitive/bits/selected</code> 全 0 失配）。</p>
+      <p><b>实测收益：</b>等权几何平均 <b>+5.7105%</b>（P1 +7.398%、P2 +6.215%、P3 +3.540%），<code>&gt;5%</code> 回退 <b>0 例</b>（最大 +1.657%，仅 3/1000 条变慢）。</p>
+      <p><b>诚实边界：</b>门级网表采用逻辑全映射 <code>sky130_fd_sc_hd</code> + 行为数组存储（带 POR 复位修复）；<code>dut_gate10.v</code>（274,647 单元）已审出 <code>opt_clean</code> 误删 84 bank 黑盒，整片顶层 P&amp;R 留待补 <code>(* keep *)</code> 收口。</p>
+      <div class="modal-sha">文件：8-本轮实验/CPU-门级四格封存-20261212/验收结论-CPU四格4000次-20261212.json<br>gate_baseline_1000.log SHA256: 243a289743fa04d06840d94f9900877a69cbf26447552feb799800578bb14697<br>gate_candidate_1000.log SHA256: bb0071343a0e96474e96901d739c0e80b2571f7bafc1d12e4888d5f1b353d4a4</div>`
+    },
+    gpu_nano12: {
+      title: "GPU NanoChat 冻结 12 题（24/24 运行）独立封存收据",
+      html: `<p><b>状态：</b><code>GPU_FROZEN12_ALL_12_PAIRS_RTLSIM_INDEPENDENTLY_SEALED</code></p>
+      <p><b>12 题几何平均收益（100 MHz）：</b>TTFT <b>-38.702%（1.6314×）</b>、TPOT <b>-27.168%（1.3730×）</b>、E2E <b>-32.624%（1.4842×）</b>；12 题汇总吞吐 <b>24.991 → 37.033 tok/s</b>（共 81 个输出 token 含 EOS）。</p>
+      <p><b>口径与一致性：</b>48 份日志/结果文件 SHA256 全验、12/12 逐位一致；测量边界为 GPU kernel entry→return 设备 <code>mcycle</code>，已显式区分并单列宿主仿真墙钟。</p>
+      <div class="modal-sha">文件：8-本轮实验/GPU-frozen12-timed-pair-20261120/验收结论-12对-20261212.json<br>status.json SHA256: 0b1a0db13bf2342f0ae87bce46b19cc6ded62a821e61eed430cd0a06751f4a2e</div>`
+    },
+    cpu_nano: {
+      title: "CPU NanoChat stride_rne15 组合最终确认收据",
+      html: `<p><b>状态：</b><code>CPU_COMBO_RESET3X2_FROZEN12_INDEPENDENTLY_SEALED</code></p>
+      <p><b>主指标实测（一加一等于几？）：</b>TTFT <code>3,859,315 → 3,681,514</code>（<b>-4.607%</b>）、TPOT <code>831,250.5 → 771,051.75</code>（<b>-7.242%</b>）、E2E <code>7,184,546 → 6,765,949</code>（<b>-5.826%</b>）。</p>
+      <p><b>验证覆盖：</b>3+3 交错独立重启方差为 0；12 道冻结问题共 81 步、1,296 个 hidden、20,736 个 logits 全部逐位一致。</p>
+      <div class="modal-sha">文件：8-本轮实验/CPU-Nano组合最终确认-20261110/验收结论.json<br>模拟器 SHA256: aab301bb8baa56545942c0e9188d1d26712fae494fbe7c81055d3fae39f224cf</div>`
+    },
+    sqrt5_pair: {
+      title: "「根号5等于几」双平台前后对比收据",
+      html: `<p><b>问题与输出：</b>输入 9 token（含 3 个 UNK），CPU RTL 与 GPU RTLSIM 优前/优后均输出完全相同的 11 token <code>[67,69,84,97,90,56,71,51,82,8,4]</code> → 「我无法获知实时天气。」</p>
+      <p><b>GPU RTLSIM：</b>TTFT 13,886,308 → 8,443,260（<b>-39.197%</b>），TPOT 2,667,017 → 1,932,541（<b>-27.539%</b>），E2E 40,556,477 → 27,768,665（<b>-31.531%</b>），0 fault。</p>
+      <p><b>CPU RTL (combined)：</b>TTFT 3,860,817 → 3,827,601（-0.860%），TPOT 906,823 → 879,002（-3.068%），E2E 12,929,278 → 12,617,851（-2.409%）。</p>
+      <div class="modal-sha">文件：10-NewMax归档-20261211/03-算子实验数据/根号5问答-优化版对比.json</div>`
+    },
+    cpu_gate_native: {
+      title: "CPU 门级网表 vs RTL 前端一致性收据（你好呀）",
+      html: `<p><b>4 token 逐周期一致：</b>step 0..3 分别为 <code>2,644,631 / 3,363,690 / 4,108,014 / 4,876,607</code>，总周期 <b>4,876,836 == 4,876,836</b>，指令 2,733,578、ibus/dbus 与 P1/P2/P3 算子周期完全相同。</p>
+      <p><b>真实排障：</b>门级实跑首次输出 0 字节，最终定位 Yosys 将上电复位简化为 <code>dfxtp_1(D=0)</code> 导致复位未触发，修复后实现单拍等价。</p>
+      <div class="modal-sha">文件：10-NewMax归档-20261211/04-实验证据/gate-cpu/门级与RTL一致性收据.md</div>`
+    },
+    v5r14: {
+      title: "32×256 v5r14 标准单元存储宏全 6 项正式封存收据",
+      html: `<p><b>状态：</b><code>SINGLE_MEMORY_MACRO_FULL_GDS_DRC_LVS_NATIVE_ANTENNA_TT_100MHZ_QUALIFIED</code></p>
+      <p><b>六项全过：</b>完整 GDS DRC = <b>0</b>；Magic 8.3 rev306 原生天线 = <b>0</b>（扫描 105,300 栅极）；严格晶体管 LVS = <b>34,501=34,501</b> 器件、34,023=34,023 网；OpenRCX STA Setup <b>+0.925351 ns</b> / Hold <b>+0.005320 ns</b>；VCD 全注释 111,980 引脚（0 未注释）功耗 <b>93.3 mW</b>。</p>
+      <p><b>诚实范围：</b>单宏名义角封存，不代表整片 GPU 签核（<code>8×1024 V8</code> 及顶层仍在途）。</p>
+      <div class="modal-sha">文件：8-本轮实验/GPU-used-port-memory-32x256-physical-v5-20261129/nominal-acceptance-v5r14-20261212.json<br>GDS SHA256: 0eb2d80223392b5647d84e39edb9e3b527fddd256dc58325e5f6b233eec42adf</div>`
+    },
+    theory4: {
+      title: "《数字集成电路设计与分析》4 项理论模型 vs 实测对照",
+      html: `<p>基于 <code>32×256 v5r14</code> 150 万行 <code>routed.spef</code>、<code>sky130.lib</code>、<code>rcx-v5r14.log</code> 与 VCD 功耗日志实算：</p>
+      <p><b>1. 逻辑努力 vs STA：</b>纯门模型 1.722 ns 低估实测 3.480 ns 达 <b>-50.51%</b>（漏 0.302 pF 线容）；实际离散尺寸手算高估 +163.72%（<code>nand4_1</code> 非线性压摆饱和，单级占 1.07 ns / 30.7%）。</p>
+      <p><b>2. Elmore vs RCX：</b>28 扇出总线 <code>data_r[2]</code> 集总 0.69RC (1.012 ns) 高估分布树 Elmore (<b>0.0676 ns</b>) 达 <b>14.96×</b>；点对点网 <code>_18327_</code> 误差仅 <b>0.9%</b>。</p>
+      <p><b>3. αCV²f vs VCD 功耗：</b>外载开关理论 35.21 vs 实测 36.10 mW 仅差 <b>-2.47%</b>；但 8,769 个 DFF 的 Internal Power 占 <b>57.10 mW (61.3%)</b>，预测分字时钟门控可省 40–55%。</p>
+      <p><b>4. 时序方程核对：</b>Setup +0.925 ns 吻合（反相捕获致 -0.13 ns 不利 skew）；Hold 仅 <b>+5.32 ps</b>，预警 FF 角/OCV 需补 150 ps 裕量。</p>
+      <div class="modal-sha">文件：7-审计与验收/课程理论与实测对照-20261211/四项理论模型与实测对照报告.md</div>`
+    }
+  }
+};
+
+/* =========================================================================
+   CORE NAVIGATION, SCALING, TIMER, TOOLTIP & MODAL
+   ========================================================================= */
+let curSlide = 0;
+const TOTAL_SLIDES = 6;
+const tipEl = document.getElementById("tip");
+
+function fitDeck() {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const s = Math.min(vw / 1600, vh / 900);
+  document.getElementById("deck").style.transform = `scale(${s})`;
+}
+window.addEventListener("resize", fitDeck);
+fitDeck();
+
+function showTip(evt, html) {
+  tipEl.innerHTML = html;
+  tipEl.style.opacity = "1";
+  moveTip(evt);
+}
+function moveTip(evt) {
+  const x = Math.min(window.innerWidth - 360, evt.clientX + 14);
+  const y = Math.min(window.innerHeight - 120, evt.clientY + 14);
+  tipEl.style.left = Math.max(10, x) + "px";
+  tipEl.style.top = Math.max(10, y) + "px";
+}
+function hideTip() { tipEl.style.opacity = "0"; }
+
+function bindTip(el, html) {
+  el.addEventListener("pointerenter", e => showTip(e, html));
+  el.addEventListener("pointermove", moveTip);
+  el.addEventListener("pointerleave", hideTip);
+}
+
+function openEvidence(key) {
+  const ev = DATA.evidence[key];
+  if (!ev) return;
+  document.getElementById("modalTitle").textContent = ev.title;
+  document.getElementById("modalBody").innerHTML = ev.html;
+  document.getElementById("modal-backdrop").classList.add("open");
+}
+function closeModal() { document.getElementById("modal-backdrop").classList.remove("open"); }
+
+/* Build Navigation & Home Tiles */
+(function initChrome() {
+  const nav = document.getElementById("navPills");
+  const home = document.getElementById("homeChapters");
+  DATA.chapters.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "nav-pill";
+    b.dataset.slide = c.n;
+    b.innerHTML = `<span class="num">${c.no}</span><span>${c.short}</span><span class="dur">${c.dur}</span>`;
+    b.onclick = () => goSlide(c.n);
+    nav.appendChild(b);
+
+    const card = document.createElement("button");
+    card.className = "chap-card";
+    card.innerHTML = `<div class="c-top"><span class="c-no">PAGE ${c.no}</span><span class="c-time">⏱ ${c.dur}</span></div>
+      <div><h3>${c.title}</h3><p>${c.desc}</p></div>
+      <div class="c-metric">${c.metric} →</div>`;
+    card.onclick = () => goSlide(c.n);
+    home.appendChild(card);
+  });
+})();
+
+const SLIDE_SOURCES = [
+  "",
+  "数据来源：Route B 交付工作区总览 & 课程评分标准（40+20+20+20）",
+  "数据来源：根号5问答-优化版对比.json · CPU-Nano组合最终确认 · 门级与RTL一致性收据.md",
+  "数据来源：CPU-Nano四组消融/summary.json · R1-优化分析与消融记录.md · student_mini.cu",
+  "数据来源：R1-优化分析与消融记录.md · CPU-Nano四组消融 · nominal-acceptance-v5r14-20261212.json",
+  "数据来源：验收结论-12对-20261212.json · 验收结论-CPU四格4000次-20261212.json · R1a 验收结论.json",
+  "数据来源：四项理论模型与实测对照报告.md · 最新评分对照表-20261211.md"
+];
+
+function goSlide(idx) {
+  idx = Math.max(0, Math.min(TOTAL_SLIDES, idx));
+  curSlide = idx;
+  hideTip();
+  document.querySelectorAll(".slide").forEach((s, i) => s.classList.toggle("active", i === idx));
+  const isHome = idx === 0;
+  document.getElementById("topbar").style.display = isHome ? "none" : "flex";
+  document.getElementById("footerBar").style.display = isHome ? "none" : "flex";
+  document.getElementById("progressFill").style.width = isHome ? "0%" : `${(idx / TOTAL_SLIDES) * 100}%`;
+  document.querySelectorAll(".nav-pill").forEach(p => p.classList.toggle("active", +p.dataset.slide === idx));
+  if (!isHome) {
+    document.getElementById("footerSlideInfo").textContent = `0${idx} / 0${TOTAL_SLIDES} · ${DATA.chapters[idx - 1].title} (${DATA.chapters[idx - 1].dur})`;
+    document.getElementById("footerSource").textContent = SLIDE_SOURCES[idx];
+    document.getElementById("prevBtn").disabled = idx <= 1;
+    document.getElementById("nextBtn").disabled = idx >= TOTAL_SLIDES;
+  }
+  if (idx === 1) replayRoadmap();
+  if (idx === 2) renderS2Static();
+  if (idx === 3) { drawS3Flow(); drawS3Prof(); }
+  if (idx === 4) { drawS4Curve(true); drawS4Diffs(); drawS4Ai(); }
+  if (idx === 5) { renderS5Static(); }
+}
+function stepSlide(d) { goSlide(curSlide + d); }
+function startDefense() { resetTimer(); toggleTimer(); goSlide(1); }
+
+document.addEventListener("keydown", e => {
+  if (document.getElementById("modal-backdrop").classList.contains("open")) {
+    if (e.key === "Escape") closeModal();
+    return;
+  }
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); stepSlide(1); }
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); stepSlide(-1); }
+  else if (e.key === "Escape") { e.preventDefault(); goSlide(0); }
+  else if (e.key === "f" || e.key === "F") { toggleFullscreen(); }
+  else if (e.key >= "1" && e.key <= "6") { goSlide(+e.key); }
+});
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+}
+
+/* 5-Minute Defense Timer */
+let timerSec = 0, timerHandle = null;
+function fmtTimer(s) { return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")} / 5:00`; }
+function updateTimerUI() {
+  const el = document.getElementById("timerBadge");
+  el.textContent = fmtTimer(timerSec);
+  el.className = "timer-badge" + (timerSec >= 300 ? " over" : timerSec >= 240 ? " warn" : timerHandle ? " running" : "");
+}
+function toggleTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  else { timerHandle = setInterval(() => { timerSec++; updateTimerUI(); }, 1000); }
+  updateTimerUI();
+}
+function resetTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  timerSec = 0; updateTimerUI();
+}
+
+/* SVG helper */
+function svgEl(tag, attrs, parent) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "text") el.textContent = v;
+    else if (v != null) el.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(el);
+  return el;
+}
+
+/* =========================================================================
+   SLIDE 01: ANIMATED TECHNICAL ROADMAP
+   ========================================================================= */
+const ROAD_NODES = [
+  {id:1, tag:"起点 · 02页", title:"模型问答", sub:"根号5 / 1+1 / 你好呀", lines:["真实问题切分为 Token，","记录 Baseline 硬件周期"], col:"#2563eb", go:2},
+  {id:2, tag:"剖析 · 03页", title:"算子执行", sub:"P1稀疏 · P2分段 · P3 MoE", lines:["拆解类型转换、数据搬运、","数据计算三大执行维度"], col:"#6d28d9", go:3},
+  {id:3, tag:"瓶颈 B · 03页", title:"瓶颈定位", sub:"软除 + 重复解包 + 位扫描", lines:["发现换算与控制开销","远超乘加计算本身"], col:"#c81e1e", go:3},
+  {id:4, tag:"方案 F · 04页", title:"优化设计", sub:"R1a 外提 · stride+rne15", lines:["多轮迭代，果断淘汰","matmul4 与 r1b 失败尝试"], col:"#c84b2c", go:4},
+  {id:5, tag:"实证 · 05页", title:"前后端验证", sub:"CPU 4000 + GPU 1000", lines:["RTL=门级零失配，32×256","v5r14 物理全 6 项通过"], col:"#15803d", go:5},
+  {id:6, tag:"闭环 · 06页", title:"性能提升", sub:"TTFT -38.7% · 算子 +9.57%", lines:["双平台跨过满分档，完整","披露访存/功耗/时序代价"], col:"#0f766e", go:6}
+];
+
+function replayRoadmap() {
+  const svg = document.getElementById("roadmapSvg");
+  svg.innerHTML = "";
+  const defs = svgEl("defs", {}, svg);
+  const mk = svgEl("marker", {id:"rm-arr", viewBox:"0 0 10 10", refX:8, refY:5, markerWidth:7, markerHeight:7, orient:"auto"}, defs);
+  svgEl("path", {d:"M0 1 L9 5 L0 9 Z", fill:"#94a3b8"}, mk);
+
+  // Research logic top ribbon (Blackboard mapping)
+  svgEl("rect", {x:16, y:8, width:1458, height:32, rx:8, fill:"#faf8f4", stroke:"#e5ddd2"}, svg);
+  svgEl("text", {x:745, y:29, "text-anchor":"middle", fill:"#7c2d12", "font-size":"13.5", "font-weight":"700",
+    text:"研究逻辑主线（黑板思路）：研究对象 (Route B)  →  发现问题 A (周期长)  →  剖析共性瓶颈 B (换算/软除)  →  提出方案 F (外提/移位)  →  迭代仿真验证  →  结论与展望"}, svg);
+
+  const w = 216, h = 152, gap = 32, x0 = 16, y0 = 64;
+  ROAD_NODES.forEach((n, i) => {
+    const x = x0 + i * (w + gap);
+    if (i < ROAD_NODES.length - 1) {
+      svgEl("path", {d:`M${x+w+2} ${y0+h/2} L${x+w+gap-6} ${y0+h/2}`, stroke:"#94a3b8", "stroke-width":"2.6", fill:"none", class:"flow-anim", "marker-end":"url(#rm-arr)"}, svg);
+    }
+    const g = svgEl("g", {style:`cursor:pointer;opacity:0;transition:opacity .45s ease ${i*0.14}s, transform .45s ease ${i*0.14}s;transform:translateY(14px)`}, svg);
+    svgEl("rect", {x, y:y0, width:w, height:h, rx:14, fill:"#ffffff", stroke:n.col, "stroke-width":"2"}, g);
+    svgEl("rect", {x, y:y0, width:w, height:32, rx:12, fill:n.col, opacity:"0.12"}, g);
+    svgEl("circle", {cx:x+22, cy:y0+16, r:11, fill:n.col}, g);
+    svgEl("text", {x:x+22, y:y0+20.5, "text-anchor":"middle", fill:"#fff", "font-size":"12", "font-weight":"800", text:String(n.id)}, g);
+    svgEl("text", {x:x+40, y:y0+21, fill:n.col, "font-size":"12.5", "font-weight":"800", text:n.tag}, g);
+    svgEl("text", {x:x+16, y:y0+62, fill:"#14181f", "font-size":"21", "font-weight":"800", text:n.title}, g);
+    svgEl("text", {x:x+16, y:y0+88, fill:n.col, "font-size":"13", "font-weight":"700", text:n.sub}, g);
+    svgEl("text", {x:x+16, y:y0+114, fill:"#475569", "font-size":"12.5", text:n.lines[0]}, g);
+    if (n.lines[1]) svgEl("text", {x:x+16, y:y0+133, fill:"#475569", "font-size":"12.5", text:n.lines[1]}, g);
+
+    g.onclick = () => goSlide(n.go);
+    bindTip(g, `<b>${n.id}. ${n.title}</b><br>${n.lines.join("")}<br><span style="color:#93c5fd">点击跳转到第 0${n.go} 页</span>`);
+    requestAnimationFrame(() => requestAnimationFrame(() => { g.style.opacity = "1"; g.style.transform = "translateY(0)"; }));
+  });
+
+  // Feedback loop arrow at bottom from step 5 back to step 4
+  const fx1 = x0 + 4*(w+gap) + w/2, fx2 = x0 + 3*(w+gap) + w/2, fy = y0 + h + 26;
+  svgEl("path", {d:`M${fx1} ${y0+h+2} L${fx1} ${fy} L${fx2} ${fy} L${fx2} ${y0+h+6}`, fill:"none", stroke:"#c84b2c", "stroke-width":"2", "stroke-dasharray":"5 4", "marker-end":"url(#rm-arr)"}, svg);
+  svgEl("rect", {x:(fx1+fx2)/2-96, y:fy-11, width:192, height:22, rx:11, fill:"#fdf1ee", stroke:"#c84b2c"}, svg);
+  svgEl("text", {x:(fx1+fx2)/2, y:fy+4, "text-anchor":"middle", fill:"#a3381d", "font-size":"12", "font-weight":"700", text:"实测不达标 → 回溯迭代优化"}, svg);
+}
+
+/* =========================================================================
+   SLIDE 02: INTERACTIVE BASELINE QA PLAYER
+   ========================================================================= */
+let s2Mode = "cpu_rtl", s2Q = "sqrt5", s2Timer = null, s2Playing = false, s2Step = -1;
+
+function getS2Rec() {
+  if (s2Mode === "cpu_gate") return DATA.s2Records["cpu_gate:hello"];
+  if (s2Q === "hello") return DATA.s2Records["cpu_gate:hello"];
+  return DATA.s2Records[`${s2Mode}:${s2Q}`] || DATA.s2Records["cpu_rtl:sqrt5"];
+}
+
+function setS2Mode(m) {
+  s2Mode = m;
+  if (m === "cpu_gate") s2Q = "hello";
+  else if (s2Q === "hello") s2Q = "sqrt5";
+  updateS2Buttons();
+  stopS2();
+  renderS2Static();
+}
+function setS2Q(q) {
+  s2Q = q;
+  if (q === "hello") s2Mode = "cpu_gate";
+  else if (s2Mode === "cpu_gate") s2Mode = "cpu_rtl";
+  updateS2Buttons();
+  stopS2();
+  renderS2Static();
+}
+function updateS2Buttons() {
+  const modes = ["cpu_rtl","gpu_rtl","cpu_gate"];
+  document.querySelectorAll("#s2PlatBtns .seg-btn").forEach((b, i) => b.classList.toggle("active", modes[i] === s2Mode));
+  const qs = ["sqrt5","add1","hello"];
+  document.querySelectorAll("#s2QBtns .seg-btn").forEach((b, i) => b.classList.toggle("active", qs[i] === s2Q));
+}
+
+function renderS2Static() {
+  const r = getS2Rec();
+  document.getElementById("s2PanelTitle").textContent = r.title;
+  document.getElementById("s2ChipTag").textContent = r.chipTag;
+  document.getElementById("s2ChipTag").className = "tag " + (s2Mode === "gpu_rtl" ? "gpu" : s2Mode === "cpu_gate" ? "pass" : "cpu");
+  document.getElementById("s2PromptText").textContent = `“${r.prompt}”`;
+  const unkCnt = r.inTokens.filter(t => t.type === "unk").length;
+  document.getElementById("s2TokNote").textContent = `${r.inTokens.length} 输入 token${unkCnt ? `（含 ${unkCnt} 个未知字 UNK）` : "（全部在词表内）"}`;
+
+  const inWrap = document.getElementById("s2InTokens");
+  inWrap.innerHTML = "";
+  r.inTokens.forEach(t => {
+    const d = document.createElement("div");
+    d.className = "tok-chip" + (t.type ? " " + t.type : "");
+    d.innerHTML = `<span class="tok-ch">${t.ch}</span><span class="tok-id">id ${t.id}</span>`;
+    bindTip(d, t.orig ? `原字 <b>“${t.orig}”</b> 不在词表 → 降级为 UNK (id ${t.id})` : `Token <b>${t.ch}</b> · id ${t.id}`);
+    inWrap.appendChild(d);
+  });
+
+  const outWrap = document.getElementById("s2OutTokens");
+  outWrap.innerHTML = "";
+  r.outTokens.forEach((t, i) => {
+    const d = document.createElement("div");
+    d.className = "tok-chip out" + (t.type === "sp" ? " sp" : "");
+    d.id = `s2-out-${i}`;
+    d.innerHTML = `<span class="tok-ch">${t.ch}</span><span class="tok-id">id ${t.id}</span>`;
+    outWrap.appendChild(d);
+  });
+
+  document.getElementById("s2ExplainBox").innerHTML = r.explain;
+  document.getElementById("s2WallBox").innerHTML = r.wallText;
+  const evTag = document.getElementById("s2EvidenceTag");
+  evTag.style.cursor = "pointer";
+  evTag.style.color = "var(--accent)";
+  evTag.textContent = "📄 查看原始收据";
+  evTag.onclick = () => openEvidence(r.evidenceKey);
+
+  // Metrics cards
+  const mc = document.getElementById("s2Metrics");
+  mc.innerHTML = `
+    <div class="m-card clickable-kpi" onclick="openEvidence('${r.evidenceKey}')"><div class="mk">TTFT 首 Token (P1主)</div><div class="mv" style="color:var(--cpu)">${(r.ttftCyc/1e5).toFixed(2)} ms</div><div class="ms">${r.ttftCyc.toLocaleString()} cycles</div></div>
+    <div class="m-card clickable-kpi" onclick="openEvidence('${r.evidenceKey}')"><div class="mk">TPOT 每 Token (P2主)</div><div class="mv" style="color:var(--warn)">${(r.tpotCyc/1e5).toFixed(2)} ms</div><div class="ms">${Math.round(r.tpotCyc).toLocaleString()} cycles/tok</div></div>
+    <div class="m-card clickable-kpi" onclick="openEvidence('${r.evidenceKey}')"><div class="mk">E2E 完整会话 (P3主)</div><div class="mv" style="color:var(--gpu)">${(r.e2eCyc/1e5).toFixed(2)} ms</div><div class="ms">${r.e2eCyc.toLocaleString()} cyc · ${r.throughput.toFixed(1)} tok/s</div></div>`;
+
+  s2Step = r.outTokens.length - 1;
+  applyS2Step(s2Step);
+  drawS2Timeline(r, s2Step);
+}
+
+function applyS2Step(step) {
+  const r = getS2Rec();
+  let txt = "";
+  r.outTokens.forEach((t, i) => {
+    const el = document.getElementById(`s2-out-${i}`);
+    if (!el) return;
+    el.classList.toggle("shown", i <= step);
+    el.classList.toggle("active-now", i === step);
+    if (i <= step && t.type !== "sp") txt += t.ch;
+  });
+  document.getElementById("s2OutText").textContent = step < 0 ? "（等待芯片预填充计算...）" : `「${txt}」${step === r.outTokens.length - 1 ? "  ✓ 生成结束" : " ▌"}`;
+  let curCyc = 0;
+  if (step === 0) curCyc = r.ttftCyc;
+  else if (step > 0) {
+    curCyc = r.ttftCyc;
+    for (let k = 0; k < step && k < r.itlCyc.length; k++) curCyc += r.itlCyc[k];
+    if (step === r.outTokens.length - 1) curCyc = r.e2eCyc;
+  }
+  const pct = r.e2eCyc ? Math.min(100, curCyc / r.e2eCyc * 100) : 0;
+  document.getElementById("s2ProgFill").style.width = pct + "%";
+  document.getElementById("s2CycleLive").textContent = `${curCyc.toLocaleString()} cycles (${(curCyc/1e5).toFixed(2)} ms @ 100 MHz)`;
+  document.getElementById("s2PhaseText").textContent = step < 0 ? "准备输入 Token..." : step === 0 ? `Prefill 预填充完成 → 吐出首 Token「${r.outTokens[0].ch}」` : step === r.outTokens.length - 1 ? `Decode 完成 · 共 ${r.outTokens.length} 个输出 Token` : `Decode 自回归生成第 ${step+1}/${r.outTokens.length} 个 Token...`;
+  drawS2Timeline(r, step);
+}
+
+function drawS2Timeline(r, activeStep) {
+  const svg = document.getElementById("s2TimelineSvg");
+  svg.innerHTML = "";
+  const L = 18, R = 538, W = R - L;
+  const sx = c => L + (c / r.e2eCyc) * W;
+  const col = s2Mode === "gpu_rtl" ? "#2563eb" : s2Mode === "cpu_gate" ? "#15803d" : "#d45d2a";
+
+  svgEl("text", {x:L, y:20, fill:"#3d4654", "font-size":"13", "font-weight":"700", text:`预填充 TTFT (${(r.ttftCyc/1e5).toFixed(2)} ms)`}, svg);
+  svgEl("text", {x:sx(r.ttftCyc)+8, y:20, fill:"#3d4654", "font-size":"13", "font-weight":"700", text:`逐 Token 解码 (${r.outTokens.length-1} 步)`}, svg);
+
+  // Main timeline bar
+  svgEl("rect", {x:L, y:34, width:sx(r.ttftCyc)-L, height:26, rx:6, fill:col, opacity:activeStep>=0?"0.9":"0.25"}, svg);
+  svgEl("rect", {x:sx(r.ttftCyc), y:34, width:R-sx(r.ttftCyc), height:26, rx:6, fill:col, opacity:"0.2"}, svg);
+
+  let acc = r.ttftCyc;
+  const pts = [r.ttftCyc];
+  r.itlCyc.forEach(d => { acc += d; pts.push(Math.min(r.e2eCyc, acc)); });
+  pts[pts.length - 1] = r.e2eCyc;
+
+  pts.forEach((c, i) => {
+    const x = sx(c);
+    const on = i <= activeStep;
+    svgEl("line", {x1:x, x2:x, y1:28, y2:72, stroke:on?"#14181f":"#cbd5e1", "stroke-width":i===0?"2.5":"1.5"}, svg);
+    const ch = r.outTokens[i] ? (r.outTokens[i].type==="sp"?"EOS":r.outTokens[i].ch) : "";
+    const g = svgEl("g", {}, svg);
+    svgEl("rect", {x:x-13, y:74, width:26, height:26, rx:6, fill:on?"#fdf1ee":"#f8fafc", stroke:on?col:"#cbd5e1", "stroke-width":"1.4"}, g);
+    svgEl("text", {x, y:91.5, "text-anchor":"middle", fill:on?"#14181f":"#94a3b8", "font-size":ch==="EOS"?"9.5":"13", "font-weight":"700", text:ch}, g);
+    bindTip(g, `<b>第 ${i+1} 个输出 Token「${ch}」</b><br>累计周期：${c.toLocaleString()}<br>硬件时刻：${(c/1e5).toFixed(2)} ms @ 100 MHz`);
+  });
+
+  // ITL mini bars below
+  const yBase = 186, hMax = 54, maxItl = Math.max(...r.itlCyc);
+  svgEl("text", {x:L, y:122, fill:"#687385", "font-size":"12", "font-weight":"700", text:`ITL 相邻 Token 间隔分布（均值 TPOT = ${(r.tpotCyc/1e5).toFixed(2)} ms）`}, svg);
+  const bw = Math.min(34, (W - 20) / r.itlCyc.length - 6);
+  r.itlCyc.forEach((v, i) => {
+    const x = L + i * (bw + 8);
+    const bh = (v / maxItl) * hMax;
+    const on = i + 1 <= activeStep;
+    const bar = svgEl("rect", {x, y:yBase-bh, width:bw, height:bh, rx:4, fill:col, opacity:on?"0.75":"0.18"}, svg);
+    svgEl("text", {x:x+bw/2, y:yBase+14, "text-anchor":"middle", fill:"#687385", "font-size":"10", text:`${i+1}→${i+2}`}, svg);
+    bindTip(bar, `第 ${i+1}→${i+2} 步 ITL：<b>${(v/1e5).toFixed(2)} ms</b>（${v.toLocaleString()} cycles）`);
+  });
+}
+
+function stopS2() {
+  if (s2Timer) { clearInterval(s2Timer); s2Timer = null; }
+  s2Playing = false;
+  document.getElementById("s2PlayBtn").textContent = "▶ 播放问答";
+}
+function toggleS2Play() {
+  if (s2Playing) { stopS2(); return; }
+  const r = getS2Rec();
+  if (s2Step >= r.outTokens.length - 1) s2Step = -1;
+  s2Playing = true;
+  document.getElementById("s2PlayBtn").textContent = "⏸ 暂停";
+  applyS2Step(s2Step);
+  s2Timer = setInterval(() => {
+    s2Step++;
+    applyS2Step(s2Step);
+    if (s2Step >= r.outTokens.length - 1) stopS2();
+  }, 520);
+}
+function replayS2() { stopS2(); s2Step = -1; toggleS2Play(); }
+function skipS2() { stopS2(); s2Step = getS2Rec().outTokens.length - 1; applyS2Step(s2Step); }
+
+/* =========================================================================
+   SLIDE 03: BOTTLENECK DATAFLOW & PROFILING
+   ========================================================================= */
+let s3Focus = "all", s3Chart = "cpu", s3Paused = false;
+
+function setS3Focus(f) {
+  s3Focus = f;
+  const fs = ["all","conv","move","comp"];
+  document.querySelectorAll("#s3FocusBtns .seg-btn").forEach((b, i) => b.classList.toggle("active", fs[i] === f));
+  ["conv","move","comp"].forEach(k => document.getElementById("dim-"+k).classList.toggle("active", f === k));
+  drawS3Flow();
+}
+function toggleS3Anim() {
+  s3Paused = !s3Paused;
+  document.getElementById("s3FlowSvg").classList.toggle("paused", s3Paused);
+  document.getElementById("s3AnimBtn").textContent = s3Paused ? "▶ 恢复数据流" : "⏸ 暂停数据流";
+}
+function setS3Chart(c) {
+  s3Chart = c;
+  document.querySelectorAll("#s3ChartMode .seg-btn").forEach((b, i) => b.classList.toggle("active", (i===0?"cpu":"gpu") === c));
+  drawS3Prof();
+}
+
+function drawS3Flow() {
+  const svg = document.getElementById("s3FlowSvg");
+  svg.innerHTML = "";
+  const defs = svgEl("defs", {}, svg);
+  [["g","#94a3b8"],["r","#c81e1e"],["b","#2563eb"],["o","#d45d2a"]].forEach(([k,c]) => {
+    const m = svgEl("marker", {id:"s3a-"+k, viewBox:"0 0 10 10", refX:8, refY:5, markerWidth:6.5, markerHeight:6.5, orient:"auto"}, defs);
+    svgEl("path", {d:"M0 1 L9 5 L0 9 Z", fill:c}, m);
+  });
+
+  const op = cat => (s3Focus === "all" || s3Focus === cat) ? "1" : "0.22";
+  const cols = [
+    {x:14, w:246, title:"P1 稀疏注意力 (Prefill)", sub:"主指标 TTFT", bg:"#eff6ff", stroke:"#93c5fd",
+     steps:[
+       {y:64, h:54, cat:"comp", t:"① Q·K INT8 点积打分", s:"dot8 / dot12 → INT32"},
+       {y:134, h:54, cat:"move", t:"② Top-K 筛选 (K≤4)", s:"原版 O(n²) 冒泡 → 选前 K"},
+       {y:204, h:60, cat:"conv", hot:true, t:"③ 在线 Softmax 换算", s:"rne_div(n,32768) 64位软除!"},
+       {y:280, h:56, cat:"move", t:"④ 分页读 V & 输出 BF16", s:"Q1.15 权重加权归约"}
+     ]},
+    {x:284, w:246, title:"P2 分段注意力 (Decode)", sub:"主指标 TPOT", bg:"#f5f3ff", stroke:"#c4b5fd",
+     steps:[
+       {y:64, h:54, cat:"move", t:"① 历史 KV 连续切段", s:"splits 1/2/4 访存搬运"},
+       {y:134, h:54, cat:"comp", t:"② 各段算局部 max & sum", s:"INT8 点积 + exp(-Δ) 查表"},
+       {y:204, h:60, cat:"conv", hot:true, t:"③ 跨段归并重标定", s:"高频调用 rne_div / O(b) 位扫描!"},
+       {y:280, h:56, cat:"comp", t:"④ 顺序合并 → BF16", s:"严格守住参考顺序逐位一致"}
+     ]},
+    {x:554, w:252, title:"P3 量化 MoE 层 (FFN)", sub:"主指标 E2E · 占比最大", bg:"#fef2f2", stroke:"#fca5a5",
+     steps:[
+       {y:64, h:54, cat:"comp", t:"① 路由 2 选 1 + gate/up", s:"16 通道 INT8×INT8→INT32"},
+       {y:134, h:64, cat:"conv", hot:true, t:"② 16× 重复解包换算!", s:"循环内反复拆 IEEE scale→Q5.11"},
+       {y:214, h:54, cat:"comp", t:"③ SiLU 查表 ⊙ up + down", s:"冻结 numeric_luts.h 查表"},
+       {y:284, h:60, cat:"conv", hot:true, t:"④ Q22→INT8 偶舍入重压缩", s:"O(b) shift扫描 + 88×1B 清零!"}
+     ]}
+  ];
+
+  cols.forEach(c => {
+    svgEl("rect", {x:c.x, y:10, width:c.w, height:358, rx:14, fill:c.bg, stroke:c.stroke, "stroke-width":"1.5"}, svg);
+    svgEl("text", {x:c.x+14, y:34, fill:"#14181f", "font-size":"15", "font-weight":"800", text:c.title}, svg);
+    svgEl("text", {x:c.x+14, y:51, fill:"#687385", "font-size":"11.5", "font-weight":"600", text:c.sub}, svg);
+    c.steps.forEach((st, idx) => {
+      const g = svgEl("g", {opacity:op(st.cat), style:"transition:opacity .2s"}, svg);
+      const fill = st.hot ? "#fef2f2" : "#ffffff";
+      const stroke = st.hot ? "#c81e1e" : st.cat === "move" ? "#b45309" : "#15803d";
+      svgEl("rect", {x:c.x+12, y:st.y, width:c.w-24, height:st.h, rx:10, fill, stroke, "stroke-width":st.hot?"2.2":"1.3"}, g);
+      svgEl("text", {x:c.x+22, y:st.y+23, fill:st.hot?"#991b1b":"#14181f", "font-size":"13.5", "font-weight":"800", text:st.t}, g);
+      svgEl("text", {x:c.x+22, y:st.y+42, fill:st.hot?"#b91c1c":"#475569", "font-size":"11.5", "font-weight":st.hot?"700":"500", text:st.s}, g);
+      if (idx < c.steps.length - 1) {
+        const ny = c.steps[idx+1].y;
+        svgEl("path", {d:`M${c.x+c.w/2} ${st.y+st.h+1} L${c.x+c.w/2} ${ny-4}`, stroke:st.hot?"#c81e1e":"#94a3b8", "stroke-width":"2", fill:"none", class:"flow-anim", "marker-end":`url(#s3a-${st.hot?"r":"g"})`}, g);
+      }
+      bindTip(g, `<b>${c.title} · ${st.t}</b><br>${st.s}<br>归类：${st.cat==="conv"?"数据类型转换（主瓶颈）":st.cat==="move"?"数据搬运":"数据计算"}`);
+    });
+  });
+}
+
+function drawS3Prof() {
+  const svg = document.getElementById("s3ProfSvg");
+  svg.innerHTML = "";
+  const box = document.getElementById("s3InsightBox");
+
+  if (s3Chart === "cpu") {
+    // CPU Nano "根号5等于几" & "1+1" real operator breakdown
+    svgEl("text", {x:8, y:20, fill:"#14181f", "font-size":"14", "font-weight":"800", text:"CPU NanoChat 实测周期去向（“一加一等于几？” 7,184,546 周期）"}, svg);
+    const segs = [
+      {name:"P1 注意力", v:293328, c:"#2563eb"},
+      {name:"P2 解码", v:342286, c:"#6d28d9"},
+      {name:"P3 MoE", v:1264956, c:"#c84b2c"},
+      {name:"非算子 (matmul / embedding / lm_head)", v:5283976, c:"#94a3b8"}
+    ];
+    const tot = 7184546;
+    let x = 8, W = 554;
+    segs.forEach(s => {
+      const w = (s.v / tot) * W;
+      const r = svgEl("rect", {x, y:32, width:Math.max(4, w-2), height:34, rx:5, fill:s.c}, svg);
+      if (w > 78) svgEl("text", {x:x+w/2, y:54, "text-anchor":"middle", fill:"#fff", "font-size":"11.5", "font-weight":"700", text:`${(s.v/tot*100).toFixed(1)}%`}, svg);
+      bindTip(r, `<b>${s.name}</b><br>实测：${s.v.toLocaleString()} cycles（占比 ${(s.v/tot*100).toFixed(1)}%）`);
+      x += w;
+    });
+    // Legend
+    let lx = 8;
+    segs.forEach(s => {
+      svgEl("rect", {x:lx, y:76, width:10, height:10, rx:2, fill:s.c}, svg);
+      svgEl("text", {x:lx+14, y:85, fill:"#475569", "font-size":"11", text:`${s.name.split(" ")[0]} ${(s.v/tot*100).toFixed(1)}%`}, svg);
+      lx += s.name.startsWith("非算子") ? 140 : 108;
+    });
+
+    // Bar chart: RNE15 operator cycle drop vs E2E drop
+    svgEl("text", {x:8, y:122, fill:"#14181f", "font-size":"14", "font-weight":"800", text:"为什么光优化注意力还不够？——单算子暴降 vs 端到端占比"}, svg);
+    const items = [
+      {name:"P1 算子 (改 rne15)", b:293328, o:206233, imp:"-29.7%", c:"#2563eb"},
+      {name:"P2 算子 (改 rne15)", b:342286, o:164012, imp:"-52.1%", c:"#6d28d9"},
+      {name:"P3 MoE 算子", b:1264956, o:1150360, imp:"-9.1%", c:"#c84b2c"},
+      {name:"仅改注意力 → E2E", b:7184546, o:7075832, imp:"仅 -1.5%", c:"#94a3b8"}
+    ];
+    items.forEach((it, i) => {
+      const y = 138 + i * 40, x0 = 152, maxW = 315;
+      svgEl("text", {x:8, y:y+19, fill:"#3d4654", "font-size":"12.5", "font-weight":"700", text:it.name}, svg);
+      const ratio = it.o / it.b;
+      svgEl("rect", {x:x0, y:y+2, width:maxW, height:11, rx:3, fill:"#e2e8f0"}, svg);
+      const b2 = svgEl("rect", {x:x0, y:y+16, width:maxW*ratio, height:11, rx:3, fill:it.c}, svg);
+      svgEl("text", {x:x0+maxW+10, y:y+22, fill:i===3?"#b45309":"#15803d", "font-size":"13.5", "font-weight":"800", text:it.imp}, svg);
+      bindTip(b2, `<b>${it.name}</b><br>优化前：${it.b.toLocaleString()} cyc<br>优化后：${it.o.toLocaleString()} cyc（${it.imp}）`);
+    });
+
+    box.innerHTML = `<b>CPU 瓶颈定位结论：</b>首先，反汇编发现 <code>rne_div(n,32768)</code> 调用了软件 64 位除法 <code>__udivdi3</code>，改移位后 <b>P1/P2 算子直降 30%–52%</b>！接着我们发现端到端只快了 1.5%，因为非算子 <code>matmul</code> 占了七成以上——所以后面必须把 <b>matmul 指针步进</b> 一起拿下！`;
+  } else {
+    svgEl("text", {x:8, y:20, fill:"#14181f", "font-size":"14", "font-weight":"800", text:"GPU 1000 题热点解剖：为什么锁定 P3 标量换算？（R1a 实测消融）"}, svg);
+    const ops = [
+      {name:"P3 量化 MoE (330 题)", base:100, opt:84.5, gain:"+18.32%", peak:"峰值 P3-MINI-13 -43.30%", col:"#c81e1e"},
+      {name:"P2 分段注意 (340 题)", base:100, opt:94.4, gain:"+5.91%", peak:"消除 O(b) 位扫描 & rne15", col:"#6d28d9"},
+      {name:"P1 稀疏注意 (330 题)", base:100, opt:95.2, gain:"+5.08%", peak:"部分选择排序 + rne15", col:"#2563eb"},
+      {name:"全 770 OK 动态指令数", base:100, opt:85.07, gain:"-14.93% 指令", peak:"实测因果归因铁证", col:"#15803d"}
+    ];
+    ops.forEach((it, i) => {
+      const y = 40 + i * 64, x0 = 165, maxW = 290;
+      svgEl("text", {x:8, y:y+18, fill:"#14181f", "font-size":"13", "font-weight":"700", text:it.name}, svg);
+      svgEl("text", {x:8, y:y+36, fill:"#687385", "font-size":"11", text:it.peak}, svg);
+      svgEl("rect", {x:x0, y:y+4, width:maxW, height:13, rx:4, fill:"#e2e8f0"}, svg);
+      svgEl("text", {x:x0+maxW+6, y:y+14, fill:"#687385", "font-size":"10.5", text:"基线 100%"}, svg);
+      const r = svgEl("rect", {x:x0, y:y+22, width:maxW*(it.opt/100), height:15, rx:4, fill:it.col}, svg);
+      svgEl("text", {x:x0+maxW*(it.opt/100)+8, y:y+34, fill:it.col, "font-size":"13.5", "font-weight":"800", text:it.gain}, svg);
+      bindTip(r, `<b>${it.name}</b><br>优化后相对基线：${it.opt.toFixed(1)}%<br>增益：${it.gain}`);
+    });
+
+    box.innerHTML = `<b>GPU 瓶颈定位结论：</b>旧版只改 Top-K 让 1000 题仅涨 <b>+0.356%</b>，P3 甚至回退。解剖源码后定位到 P3 在 <code>for(j=0..15)</code> 内重复拆解不变的浮点 <code>scale</code>，且 <code>gpu_round_even_u64</code> 用 <code>for</code> 循环逐位扫描移位量！这直接催生了 <b>R1a 方案 F</b>。`;
+  }
+}
+
+/* =========================================================================
+   SLIDE 04: ITERATION CONVERGENCE CURVE, DIFF & AI LOOP
+   ========================================================================= */
+let s4Tab = "conv", s4Track = "gpu", s4DrawCount = 99, s4SelIdx = 0, s4Timer = null;
+
+function setS4Tab(t) {
+  s4Tab = t;
+  const ts = ["conv","diff","ai"];
+  document.querySelectorAll("#s4MainTabs .seg-btn").forEach((b, i) => b.classList.toggle("active", ts[i] === t));
+  ts.forEach(k => document.getElementById("s4-tab-"+k).classList.toggle("active", k === t));
+  if (t === "conv") drawS4Curve(false);
+  if (t === "diff") drawS4Diffs();
+  if (t === "ai") drawS4Ai();
+}
+
+function setS4Track(tr) {
+  s4Track = tr;
+  const ts = ["gpu","cpu","phy"];
+  document.querySelectorAll("#s4TrackBtns .seg-btn").forEach((b, i) => b.classList.toggle("active", ts[i] === tr));
+  stopS4Timer();
+  const nodes = DATA.s4Tracks[tr].nodes;
+  s4DrawCount = nodes.length;
+  s4SelIdx = nodes.length - 1;
+  drawS4Curve(false);
+}
+
+function stopS4Timer() { if (s4Timer) { clearInterval(s4Timer); s4Timer = null; } document.getElementById("s4PlayBtn").textContent = "▶ 逐步播放"; }
+function playS4Curve() {
+  if (s4Timer) { stopS4Timer(); return; }
+  const n = DATA.s4Tracks[s4Track].nodes.length;
+  if (s4DrawCount >= n) s4DrawCount = 1;
+  document.getElementById("s4PlayBtn").textContent = "⏸ 暂停播放";
+  s4SelIdx = s4DrawCount - 1;
+  drawS4Curve(false);
+  s4Timer = setInterval(() => {
+    s4DrawCount++;
+    s4SelIdx = Math.min(n - 1, s4DrawCount - 1);
+    drawS4Curve(false);
+    if (s4DrawCount >= n) stopS4Timer();
+  }, 850);
+}
+function replayS4Curve() { stopS4Timer(); s4DrawCount = 1; playS4Curve(); }
+function skipS4Curve() {
+  stopS4Timer();
+  const n = DATA.s4Tracks[s4Track].nodes.length;
+  s4DrawCount = n; s4SelIdx = n - 1;
+  drawS4Curve(false);
+}
+
+function drawS4Curve(resetFull) {
+  const tr = DATA.s4Tracks[s4Track], nodes = tr.nodes;
+  if (resetFull) { stopS4Timer(); s4DrawCount = nodes.length; s4SelIdx = nodes.length - 1; }
+  document.getElementById("s4TrackSource").textContent = tr.source;
+
+  const svg = document.getElementById("s4CurveSvg");
+  svg.innerHTML = "";
+  const padL = 74, padR = 76, padT = 36, padB = 56, W = 850, H = 385;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const sx = i => padL + (nodes.length === 1 ? pw/2 : (i / (nodes.length - 1)) * pw);
+  const sy = v => padT + (1 - (v - tr.yMin) / (tr.yMax - tr.yMin)) * ph;
+
+  // Grid lines
+  for (let k = 0; k <= 4; k++) {
+    const v = tr.yMin + (tr.yMax - tr.yMin) * k / 4;
+    const y = sy(v);
+    svgEl("line", {x1:padL, x2:W-padR, y1:y, y2:y, stroke:"#e2e8f0", "stroke-width":"1"}, svg);
+    svgEl("text", {x:padL-10, y:y+4, "text-anchor":"end", fill:"#64748b", "font-size":"11.5", text:s4Track==="gpu"?v.toFixed(2)+"×":s4Track==="cpu"?v.toFixed(1)+"%":v.toFixed(1)+"ns"}, svg);
+  }
+  // Baseline/target reference line
+  const refV = s4Track === "gpu" ? 1.05 : s4Track === "cpu" ? 2.0 : 0.0;
+  const refTxt = s4Track === "gpu" ? "≥ 5% 算子满分线 (1.05×)" : s4Track === "cpu" ? "≥ 2% Nano 满分线" : "0 ns 时序达标线";
+  const ry = sy(refV);
+  svgEl("line", {x1:padL, x2:W-padR, y1:ry, y2:ry, stroke:"#15803d", "stroke-width":"1.8", "stroke-dasharray":"6 4"}, svg);
+  svgEl("text", {x:W-padR, y:ry-6, "text-anchor":"end", fill:"#15803d", "font-size":"12", "font-weight":"700", text:refTxt}, svg);
+
+  // Y axis title
+  svgEl("text", {x:padL, y:18, fill:"#3d4654", "font-size":"13", "font-weight":"800", text:tr.unit}, svg);
+
+  // Draw polyline up to s4DrawCount
+  const vis = nodes.slice(0, s4DrawCount);
+  if (vis.length > 1) {
+    for (let i = 0; i < vis.length - 1; i++) {
+      const a = vis[i], b = vis[i+1];
+      const isBad = b.failed;
+      svgEl("line", {
+        x1:sx(i), y1:sy(a.val), x2:sx(i+1), y2:sy(b.val),
+        stroke:isBad?"#c81e1e":"#2563eb", "stroke-width":"3",
+        "stroke-dasharray":isBad?"6 5":null
+      }, svg);
+    }
+  }
+
+  // Draw nodes
+  vis.forEach((nd, i) => {
+    const cx = sx(i), cy = sy(nd.val);
+    const col = nd.status === "pass" ? "#15803d" : nd.status === "fail" ? "#c81e1e" : nd.status === "warn" ? "#b45309" : "#64748b";
+    const sel = i === s4SelIdx;
+    const g = svgEl("g", {style:"cursor:pointer"}, svg);
+    if (sel) svgEl("circle", {cx, cy, r:17, fill:col, opacity:"0.18"}, g);
+    svgEl("circle", {cx, cy, r:sel?10.5:8.5, fill:col, stroke:"#fff", "stroke-width":"3"}, g);
+    if (nd.failed) svgEl("text", {x:cx, y:cy+4, "text-anchor":"middle", fill:"#fff", "font-size":"11", "font-weight":"900", text:"✕"}, g);
+
+    // Metric label above/below (stagger adjacent nodes on flat curves to avoid overlap)
+    const isPhyHigh = s4Track === "phy" && i >= 1;
+    const labelY = isPhyHigh ? (i % 2 === 1 ? cy - 22 : cy + 32) : (cy < padT + 44 ? cy + 28 : cy - 18);
+    const badgeTxt = nd.badge || nd.metric.split(" ")[0];
+    const bwPill = Math.max(96, badgeTxt.length * 8 + 20);
+    svgEl("rect", {x:cx-bwPill/2, y:labelY-13, width:bwPill, height:20, rx:6, fill:sel?col:"#ffffff", stroke:col, "stroke-width":"1.2"}, g);
+    svgEl("text", {x:cx, y:labelY+1, "text-anchor":"middle", fill:sel?"#fff":col, "font-size":"11", "font-weight":"800", text:badgeTxt}, g);
+
+    // X axis labels
+    svgEl("text", {x:cx, y:H-28, "text-anchor":"middle", fill:sel?"#14181f":"#475569", "font-size":"13", "font-weight":sel?"800":"700", text:nd.ver}, g);
+    svgEl("text", {x:cx, y:H-10, "text-anchor":"middle", fill:"#64748b", "font-size":"11", text:nd.label}, g);
+
+    g.onclick = () => { s4SelIdx = i; drawS4Curve(false); };
+    bindTip(g, `<b>${nd.ver} · ${nd.label}</b><br>实测：${nd.metric}<br>点击查看详情`);
+  });
+
+  // Update table & detail box
+  const tbl = document.getElementById("s4VerTable");
+  tbl.innerHTML = `<thead><tr><th style="width:76px">版本</th><th>发现的问题 / 措施</th><th style="width:128px">实测结果</th></tr></thead><tbody>` +
+    nodes.map((nd, i) => `<tr class="${i===s4SelIdx?'sel':''}" onclick="s4SelIdx=${i};s4DrawCount=Math.max(s4DrawCount,${i+1});drawS4Curve(false)">
+      <td><b>${nd.ver}</b></td><td>${nd.label}</td>
+      <td style="font-family:var(--mono);font-weight:700;color:${nd.status==='pass'?'var(--pass)':nd.status==='fail'?'var(--fail)':nd.status==='warn'?'var(--warn)':'var(--text2)'}">${nd.metric}</td>
+    </tr>`).join("") + `</tbody>`;
+
+  const cur = nodes[s4SelIdx] || nodes[0];
+  document.getElementById("s4NodeBadge").textContent = `${cur.ver} · ${cur.label}`;
+  document.getElementById("s4NodeBadge").className = "tag " + (cur.status === "pass" ? "pass" : cur.status === "fail" ? "fail" : cur.status === "warn" ? "warn" : "neutral");
+  document.getElementById("s4NodeDetail").innerHTML = `
+    <div style="font-size:13.5px;line-height:1.55"><b>🔍 发现的问题：</b>${cur.prob}</div>
+    <div style="font-size:13.5px;line-height:1.55"><b>🛠 采取的措施：</b>${cur.act}</div>
+    <div style="font-size:13.5px;line-height:1.55;padding:8px 10px;border-radius:8px;background:${cur.status==='fail'?'var(--fail-soft)':cur.status==='pass'?'var(--pass-soft)':'#fff'};border:1px solid var(--line)"><b>📊 实验结果与结论：</b>${cur.res}</div>`;
+}
+
+function drawS4Diffs() {
+  // GPU Diff SVG
+  const gsvg = document.getElementById("s4GpuDiffSvg");
+  gsvg.innerHTML = "";
+  const drawSide = (svg, x, y, w, h, title, col, bg, items) => {
+    svgEl("rect", {x, y, width:w, height:h, rx:12, fill:bg, stroke:col, "stroke-width":"1.6"}, svg);
+    svgEl("text", {x:x+14, y:y+25, fill:col, "font-size":"14", "font-weight":"800", text:title}, svg);
+    items.forEach((it, idx) => {
+      const yy = y + 40 + idx * 51;
+      svgEl("rect", {x:x+12, y:yy, width:w-24, height:42, rx:8, fill:"#fff", stroke:col, "stroke-opacity":"0.35"}, svg);
+      svgEl("text", {x:x+22, y:yy+18, fill:"#14181f", "font-size":"12.5", "font-weight":"700", text:it[0]}, svg);
+      svgEl("text", {x:x+22, y:yy+34, fill:"#64748b", "font-size":"11", text:it[1]}, svg);
+    });
+  };
+  drawSide(gsvg, 6, 8, 322, 248, "优化前 Baseline（高开销）", "#c81e1e", "#fef2f2", [
+    ["16 次循环内重复解包 IEEE 尺度","每次重拆符号/尾数/指数与越界检查"],
+    ["O(b) 位扫描求移位量","for(probe=denom; probe>1; probe>>=1)"],
+    ["动态长度 dot 循环","分支与计数指令占比高"],
+    ["88 次逐字节结构体清零","uint8_t 循环写 88 拍"]
+  ]);
+  svgEl("text", {x:350, y:138, "text-anchor":"middle", fill:"#2563eb", "font-size":"26", "font-weight":"900", text:"→"}, gsvg);
+  drawSide(gsvg, 372, 8, 322, 248, "优化后 R1a（零 RTL 改动）", "#15803d", "#ecfdf3", [
+    ["尺度预解包外提至循环外","每层仅拆 1 次，省去 15× 重复"],
+    ["O(1) 移位 RNE + 专用 rne15","单步右移 + 掩码判奇偶，逐位等价"],
+    ["定长展开 dot8 / dot12 / dot16","显著压低动态指令数 -14.93%"],
+    ["22 次 32b 字清零 + 部分选择排序","清零访存降 4×，Top-K 扫更少"]
+  ]);
+
+  // CPU Diff SVG
+  const csvg = document.getElementById("s4CpuDiffSvg");
+  csvg.innerHTML = "";
+  drawSide(csvg, 6, 8, 322, 248, "优化前 Baseline & 失败 matmul4", "#c81e1e", "#fef2f2", [
+    ["rne_div(n, 32768) 调软件除法","RV32IM 无 64 位除，调用 __udivdi3"],
+    ["matmul 内层 w[k*out + j]","每次乘加前重复计算地址乘法"],
+    ["仅 Top-K / matmul4 代码膨胀","冲刷 4 KiB I-Cache，TTFT 反退 -1.72%"],
+    ["总计：7,184,546 cycles","TTFT 38.59 ms · 吞吐 69.6 tok/s"]
+  ]);
+  svgEl("text", {x:350, y:138, "text-anchor":"middle", fill:"#d45d2a", "font-size":"26", "font-weight":"900", text:"→"}, csvg);
+  drawSide(csvg, 372, 8, 322, 248, "优化后 stride_rne15（紧凑最优）", "#15803d", "#ecfdf3", [
+    ["常数分母改为 rne15 移位","反汇编实证零 __udivdi3 调用"],
+    ["指针步进 p += stride 替代乘法","内层循环消除乘法，零代码膨胀"],
+    ["严格守住 4 KiB I-Cache 体积","TTFT 净降 -4.61%，绝不以解码换首字"],
+    ["总计：6,765,949 cycles","TTFT 36.82 ms · E2E -5.83%"]
+  ]);
+}
+
+function drawS4Ai() {
+  const svg = document.getElementById("s4AiSvg");
+  svg.innerHTML = "";
+  const steps = [
+    {t:"1. 提出工程问题", lines:["旧 GPU 候选仅 +0.356%，如何在零","RTL 改动下冲过 5% 满分线？"], c:"#2563eb", x:24, y:22},
+    {t:"2. AI 辅助静态剖析", lines:["通读 student_mini.cu，标出 P3 重复","scale 解包与 O(b) 位扫描循环"], c:"#6d28d9", x:424, y:22},
+    {t:"3. AI 提出双路方案", lines:["方案 A：标量外提 (r1a)；","方案 B：4 线程满 Warp 并行 (r1b)"], c:"#c84b2c", x:424, y:162},
+    {t:"4. 人工判断与边界把关", lines:["否决近似提速，验证 RNE 逐位等价；","给 r1b 建立独立对照消融"], c:"#b45309", x:24, y:162},
+    {t:"5. 实跑 RTLSIM 检验", lines:["r1b 撞 PoCL 共享内存缺陷与 rc=3 淘汰；","r1a 9 探针即达 +7.43%"], c:"#c81e1e", x:24, y:302},
+    {t:"6. 反馈迭代与全量封存", lines:["扩展 100 题 → 全 1000 题封存","+9.570%（P3 +18.32%，0 失配）"], c:"#15803d", x:424, y:302}
+  ];
+  const defs = svgEl("defs", {}, svg);
+  const mk = svgEl("marker", {id:"ai-arr", viewBox:"0 0 10 10", refX:8, refY:5, markerWidth:7, markerHeight:7, orient:"auto"}, defs);
+  svgEl("path", {d:"M0 1 L9 5 L0 9 Z", fill:"#64748b"}, mk);
+
+  // Connectors
+  const w = 368, h = 104;
+  svgEl("path", {d:`M${24+w} 74 L418 74`, stroke:"#64748b", "stroke-width":"2.5", class:"flow-anim", fill:"none", "marker-end":"url(#ai-arr)"}, svg);
+  svgEl("path", {d:`M${424+w/2} ${22+h} L${424+w/2} 156`, stroke:"#64748b", "stroke-width":"2.5", class:"flow-anim", fill:"none", "marker-end":"url(#ai-arr)"}, svg);
+  svgEl("path", {d:`M424 214 L${24+w+6} 214`, stroke:"#64748b", "stroke-width":"2.5", class:"flow-anim", fill:"none", "marker-end":"url(#ai-arr)"}, svg);
+  svgEl("path", {d:`M${24+w/2} ${162+h} L${24+w/2} 296`, stroke:"#64748b", "stroke-width":"2.5", class:"flow-anim", fill:"none", "marker-end":"url(#ai-arr)"}, svg);
+  svgEl("path", {d:`M${24+w} 354 L418 354`, stroke:"#15803d", "stroke-width":"2.8", class:"flow-anim", fill:"none", "marker-end":"url(#ai-arr)"}, svg);
+
+  steps.forEach(st => {
+    svgEl("rect", {x:st.x, y:st.y, width:w, height:h, rx:13, fill:"#fff", stroke:st.c, "stroke-width":"2"}, svg);
+    svgEl("rect", {x:st.x, y:st.y, width:8, height:h, rx:4, fill:st.c}, svg);
+    svgEl("text", {x:st.x+22, y:st.y+32, fill:st.c, "font-size":"16", "font-weight":"800", text:st.t}, svg);
+    svgEl("text", {x:st.x+22, y:st.y+60, fill:"#3d4654", "font-size":"13.5", text:st.lines[0]}, svg);
+    if (st.lines[1]) svgEl("text", {x:st.x+22, y:st.y+82, fill:"#3d4654", "font-size":"13.5", text:st.lines[1]}, svg);
+  });
+}
+
+/* =========================================================================
+   SLIDE 05: SYNCHRONIZED BEFORE/AFTER COMPARISON PLAYER
+   ========================================================================= */
+let s5Key = "add1", s5Speed = 2, s5Playing = false, s5Raf = null, s5SimMs = 0, s5LastTs = 0;
+
+function setS5Scenario(k) {
+  s5Key = k;
+  document.querySelectorAll("#s5QBtns .seg-btn").forEach((b, i) => b.classList.toggle("active", (i===0?"add1":"sqrt5") === k));
+  stopS5();
+  renderS5Static();
+}
+function setS5Speed(sp) {
+  s5Speed = sp;
+  const sps = [1, 2, 4];
+  document.querySelectorAll("#s5SpeedBtns .seg-btn").forEach((b, i) => b.classList.toggle("active", sps[i] === sp));
+}
+
+function renderS5Static() {
+  const sc = DATA.s5Scenarios[s5Key];
+  // Table
+  const tb = document.getElementById("s5Tbody");
+  tb.innerHTML = sc.tableRows.map(r => `<tr class="clickable-row" onclick="openEvidence('${r.ev}')">
+    <td>${r.name}</td><td style="font-family:var(--mono);color:var(--text2)">${r.base}</td>
+    <td style="font-family:var(--mono);font-weight:700">${r.opt}</td><td class="imp-pos">${r.imp}</td>
+  </tr>`).join("");
+
+  // Bar Chart
+  drawS5Bars(sc);
+
+  // Set to completed view initially so audience sees full result immediately, or play on click
+  s5SimMs = sc.gpuBase.e2e;
+  applyS5Frame(s5SimMs);
+}
+
+function drawS5Bars(sc) {
+  const svg = document.getElementById("s5BarSvg");
+  svg.innerHTML = "";
+  const maxV = Math.max(...sc.bars.map(x => x.b)) * 1.18;
+  const padL = 42, padB = 34, padT = 44, W = 600, H = 185;
+  const sy = v => H - padB - (v / maxV) * (H - padB - padT);
+  svgEl("line", {x1:padL, x2:W-12, y1:H-padB, y2:H-padB, stroke:"#cbd5e1"}, svg);
+  // Legend
+  svgEl("rect", {x:W-180, y:4, width:11, height:11, rx:3, fill:"#94a3b8"}, svg);
+  svgEl("text", {x:W-164, y:14, fill:"#475569", "font-size":"11.5", text:"Baseline"}, svg);
+  svgEl("rect", {x:W-96, y:4, width:11, height:11, rx:3, fill:"#2563eb"}, svg);
+  svgEl("text", {x:W-80, y:14, fill:"#14181f", "font-size":"11.5", "font-weight":"700", text:"Optimized"}, svg);
+
+  const slot = (W - padL - 20) / sc.bars.length;
+  sc.bars.forEach((b, i) => {
+    const cx = padL + 10 + i * slot + slot / 2;
+    const bw = 34;
+    const y1 = sy(b.b), y2 = sy(b.o);
+    const col = i < 2 ? "#2563eb" : "#d45d2a";
+    const r1 = svgEl("rect", {x:cx-bw-3, y:y1, width:bw, height:H-padB-y1, rx:4, fill:"#94a3b8"}, svg);
+    const r2 = svgEl("rect", {x:cx+3, y:y2, width:bw, height:H-padB-y2, rx:4, fill:col}, svg);
+    svgEl("text", {x:cx-bw/2-3, y:y1-5, "text-anchor":"middle", fill:"#64748b", "font-size":"10.5", "font-weight":"700", text:b.b.toFixed(1)}, svg);
+    svgEl("text", {x:cx+bw/2+3, y:y2-5, "text-anchor":"middle", fill:col, "font-size":"11", "font-weight":"800", text:b.o.toFixed(1)}, svg);
+    const pillTop = Math.min(y1, y2) - 36;
+    svgEl("rect", {x:cx-26, y:pillTop, width:52, height:17, rx:8.5, fill:"#ecfdf3", stroke:"#15803d"}, svg);
+    svgEl("text", {x:cx, y:pillTop+12, "text-anchor":"middle", fill:"#15803d", "font-size":"10", "font-weight":"800", text:b.imp}, svg);
+    const ls = b.g.split("\n");
+    svgEl("text", {x:cx, y:H-18, "text-anchor":"middle", fill:"#14181f", "font-size":"11.5", "font-weight":"700", text:ls[0]}, svg);
+    svgEl("text", {x:cx, y:H-4, "text-anchor":"middle", fill:"#64748b", "font-size":"10", text:ls[1]||""}, svg);
+    bindTip(r1, `<b>${ls[0]} Baseline</b><br>${b.b.toFixed(2)} ms @ 100 MHz`);
+    bindTip(r2, `<b>${ls[0]} Optimized</b><br>${b.o.toFixed(2)} ms (${b.imp})`);
+  });
+}
+
+function tokensAt(rec, sc, ms) {
+  let out = "", cnt = 0;
+  for (let i = 0; i < rec.steps.length; i++) {
+    if (ms >= rec.steps[i]) {
+      cnt++;
+      if (sc.tokens[i] !== "[EOS]") out += sc.tokens[i];
+    }
+  }
+  return {cnt, out, done: ms >= rec.e2e};
+}
+
+function applyS5Frame(ms) {
+  const sc = DATA.s5Scenarios[s5Key];
+  const g0 = tokensAt(sc.gpuBase, sc, ms);
+  const g1 = tokensAt(sc.gpuOpt, sc, ms);
+  const c0 = tokensAt(sc.cpuBase, sc, ms);
+  const c1 = tokensAt(sc.cpuOpt, sc, ms);
+
+  const cur0 = Math.min(ms, sc.gpuBase.e2e), cur1 = Math.min(ms, sc.gpuOpt.e2e);
+  document.getElementById("s5t0").textContent = `${cur0.toFixed(1)} / ${sc.gpuBase.e2e.toFixed(1)} ms`;
+  document.getElementById("s5o0").textContent = g0.cnt ? `「${g0.out}」${g0.done?" ✓":" ▌"}` : "Prefill 预填充计算中...";
+  document.getElementById("s5p0").style.width = (cur0 / sc.gpuBase.e2e * 100) + "%";
+  document.getElementById("s5m0").textContent = `TTFT ${sc.gpuBase.ttft} ms · TPOT ${sc.gpuBase.tpot} ms · ${sc.gpuBase.tps} tok/s`;
+
+  document.getElementById("s5t1").textContent = `${cur1.toFixed(1)} ms` + (g1.done && !g0.done ? " · 🏆 提前完成!" : ` / ${sc.gpuOpt.e2e.toFixed(1)} ms`);
+  document.getElementById("s5o1").textContent = g1.cnt ? `「${g1.out}」${g1.done?" ✓ 提前完成":" ▌"}` : "Prefill 预填充计算中...";
+  document.getElementById("s5p1").style.width = (cur1 / sc.gpuBase.e2e * 100) + "%";
+  document.getElementById("s5m1").textContent = `TTFT ${sc.gpuOpt.ttft} ms · TPOT ${sc.gpuOpt.tpot} ms · ${sc.gpuOpt.tps} tok/s`;
+
+  const curC0 = Math.min(ms, sc.cpuBase.e2e), curC1 = Math.min(ms, sc.cpuOpt.e2e);
+  document.getElementById("s5t2").textContent = `${curC0.toFixed(1)} → ${curC1.toFixed(1)} ms`;
+  document.getElementById("s5o2").textContent = c1.cnt ? `「${c1.out}」${c0.done?" ✓ 双版一致":" ▌"}` : "CPU Prefill 中...";
+  document.getElementById("s5p2a").style.width = (curC0 / sc.cpuBase.e2e * 100) + "%";
+  document.getElementById("s5p2b").style.width = (curC1 / sc.cpuBase.e2e * 100) + "%";
+  document.getElementById("s5m2").textContent = `TTFT ${sc.cpuBase.ttft}→${sc.cpuOpt.ttft} ms · E2E ${sc.cpuBase.e2e}→${sc.cpuOpt.e2e} ms`;
+}
+
+function stopS5() {
+  if (s5Raf) { cancelAnimationFrame(s5Raf); s5Raf = null; }
+  s5Playing = false;
+  document.getElementById("s5PlayBtn").textContent = "▶ 同步播放对比";
+}
+function toggleS5Play() {
+  if (s5Playing) { stopS5(); return; }
+  const maxMs = DATA.s5Scenarios[s5Key].gpuBase.e2e;
+  if (s5SimMs >= maxMs) s5SimMs = 0;
+  s5Playing = true;
+  s5LastTs = performance.now();
+  document.getElementById("s5PlayBtn").textContent = "⏸ 暂停对比";
+  const tick = ts => {
+    if (!s5Playing) return;
+    const dt = Math.min(80, ts - s5LastTs);
+    s5LastTs = ts;
+    // Scale real ms to ~4.5s visual playback at 1x
+    s5SimMs += (dt / 1000) * (maxMs / 5.5) * s5Speed;
+    if (s5SimMs >= maxMs) { s5SimMs = maxMs; applyS5Frame(s5SimMs); stopS5(); return; }
+    applyS5Frame(s5SimMs);
+    s5Raf = requestAnimationFrame(tick);
+  };
+  s5Raf = requestAnimationFrame(tick);
+}
+function replayS5() { stopS5(); s5SimMs = 0; toggleS5Play(); }
+function skipS5() { stopS5(); s5SimMs = DATA.s5Scenarios[s5Key].gpuBase.e2e; applyS5Frame(s5SimMs); }
+
+/* Init initial views */
+replayRoadmap();
+renderS2Static();
+drawS3Flow();
+drawS3Prof();
+drawS4Curve(true);
+drawS4Diffs();
+drawS4Ai();
+renderS5Static();
+</script>
+</body>
+</html>
